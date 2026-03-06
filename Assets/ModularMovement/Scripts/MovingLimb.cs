@@ -1,0 +1,46 @@
+using UnityEngine;
+
+public class MovingLimb : MonoBehaviour
+{
+    //Movement Stats
+    [SerializeField] MovingLimbObj movementObj;
+
+    //Change the Movement Stats
+    public void changeMovement(MovingLimbObj newMovement) { movementObj = newMovement; }
+
+    //Rotation Value
+    Vector3 targetEulerRot;
+
+    //Set Initial Rotation Value
+    private void Start()
+    {
+        targetEulerRot = transform.rotation.eulerAngles;
+    }
+
+    /* ROTATE   
+     * 1 - Calculate the movement of the limb
+     * 2 - Modify the target rotation value
+     * 3 - Limit the target rotation value
+     * 4 - Convert rotation value to Quaternion
+     * 5 - Rotate towards the target
+     */
+    public void Rotate(Vector2 input)
+    {
+        //1
+        Vector2 movement = new Vector2(input.x * movementObj.GetAngularV().x, input.y * movementObj.GetAngularV().y);
+        //2
+        targetEulerRot.x += movement.y;
+        targetEulerRot.y += movement.x;
+        if (movement.x != 0 && movement.y != 0)
+            targetEulerRot.z = -Mathf.Atan(movement.y / movement.x) * Mathf.Rad2Deg;
+        //3
+        targetEulerRot.x = Mathf.Clamp(targetEulerRot.x, movementObj.GetMin().x, movementObj.GetMax().x);
+        targetEulerRot.y = Mathf.Clamp(targetEulerRot.y, movementObj.GetMin().y, movementObj.GetMax().y);
+        targetEulerRot.z = Mathf.Clamp(targetEulerRot.z, movementObj.GetMin().z, movementObj.GetMax().z);
+        //4
+        Quaternion targetRot = Quaternion.Euler(targetEulerRot);
+        Quaternion curRot = transform.rotation;
+        //5
+        transform.rotation = Quaternion.Slerp(curRot, targetRot, movementObj.GetSmoothness());
+    }
+}
