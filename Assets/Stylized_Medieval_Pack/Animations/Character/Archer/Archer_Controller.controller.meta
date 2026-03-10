@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: c11abc3aee892674d86ae01d213e6b6e
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 9100000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 265667
+  packageName: Stylized Medieval Kingdom Assets
+  packageVersion: 1.0
+  assetPath: Assets/Stylized_Medieval_Pack/Animations/Character/Archer/Archer_Controller.controller
+  uploadId: 613988

@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: dec4cb57acae6c94980bf6402a1858a2
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 9100000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 265667
+  packageName: Stylized Medieval Kingdom Assets
+  packageVersion: 1.0
+  assetPath: Assets/Stylized_Medieval_Pack/Animations/Siege Engines/Catapult/Catapult_Controller.controller
+  uploadId: 613988

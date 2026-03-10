@@ -1,0 +1,17 @@
+fileFormatVersion: 2
+guid: 0abd0f24c5c767747b9ae2047303f2cb
+ScriptedImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 2
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+  script: {fileID: 11500000, guid: 60072b568d64c40a485e0fc55012dc9f, type: 3}
+AssetOrigin:
+  serializedVersion: 1
+  productId: 265667
+  packageName: Stylized Medieval Kingdom Assets
+  packageVersion: 1.0
+  assetPath: Assets/Stylized_Medieval_Pack/Materials/Shader/StylizedWater/DepthFade.shadersubgraph
+  uploadId: 613988
