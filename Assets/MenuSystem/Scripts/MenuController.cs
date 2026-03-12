@@ -14,20 +14,28 @@ public class MenuController : MonoBehaviour
     [SerializeField] GameObject start;
     [SerializeField] GameObject main;
     [SerializeField] GameObject events;
+    [SerializeField] GameObject options;
+    [SerializeField] GameObject kneel;
 
     [SerializeField] ButtonBehaviour mainBtn;
     [SerializeField] ButtonBehaviour eventsBtn;
+    [SerializeField] ButtonBehaviour optionsBtn;
 
 
     //Differrent Camera Positions
     [SerializeField] Transform startPos;
     [SerializeField] Transform mainPos;
     [SerializeField] Transform eventsPos;
+    [SerializeField] Transform optionsPos;
+    [SerializeField] Transform kneelPos;
 
     //Next Camera Position
     Transform targetPos;
     float startingHeight;
     float startingX;
+
+    [SerializeField] float posMargin;
+    [SerializeField] float rotMargin;
 
     //Camera Speeds
     [SerializeField] float rotationSpeed = 5;
@@ -37,7 +45,7 @@ public class MenuController : MonoBehaviour
     //Menu State Machine
     public enum Menus
     {
-        start, main, events
+        start, main, events, options, kneel
     }
     Menus menu;
 
@@ -72,16 +80,33 @@ public class MenuController : MonoBehaviour
             Navigate(navigate.ReadValue<Vector2>());
         }
         
-        if((transform.position - targetPos.position).magnitude > 0.1f)
+        if(!CloseVectors(transform.position, targetPos.position, posMargin) || !CloseVectors(transform.rotation.eulerAngles, targetPos.rotation.eulerAngles, rotMargin))
         {
-            transform.position = Vector3.Slerp(transform.position, targetPos.position, moveSpeed * Time.deltaTime);
-            transform.position = transform.position - Vector3.up * (transform.position.y - startingHeight) - Vector3.right * (transform.position.x - startingX);
+            Vector3 newPos = Vector3.Slerp(transform.position, targetPos.position, moveSpeed * Time.deltaTime);
+
+            float y = newPos.y;
+            y = Mathf.Clamp(y, 1, startingHeight);
+            float x = transform.position.x;
+            transform.position = new Vector3(x, y, newPos.z);
+
             transform.rotation = Quaternion.Slerp(transform.rotation, targetPos.rotation, rotationSpeed * Time.deltaTime);
         }
         else if(!show)
         {
             ShowMenu();
         }
+    }
+
+    private string levelToOpen;
+    public string GetLevel() { return levelToOpen; }
+    public void SetLevel(string level)
+    {
+        levelToOpen = level;
+    }
+
+    bool CloseVectors(Vector3 first, Vector3 second, float distance)
+    {
+        return (first - second).magnitude < distance;
     }
 
     void Submit()
@@ -100,6 +125,7 @@ public class MenuController : MonoBehaviour
         start.SetActive(false);
         main.SetActive(false);
         events.SetActive(false);
+        options.SetActive(false);
 
         switch (menu)
         {
@@ -112,11 +138,18 @@ public class MenuController : MonoBehaviour
             case Menus.events:
                 targetPos = eventsPos;
                 break;
+            case Menus.options:
+                targetPos = optionsPos;
+                break;
+            case Menus.kneel:
+                targetPos = kneelPos;
+                break;
             default:
                 Debug.LogError("No Menu");
                 ChangeMenu(Menus.start);
                 break;
         }
+        Debug.Log(targetPos.position);
     }
 
     void ShowMenu()
@@ -137,31 +170,18 @@ public class MenuController : MonoBehaviour
                 button = eventsBtn;
                 button.ChangeState(ButtonBehaviour.BtnStates.selected);
                 break;
+            case Menus.options:
+                options.SetActive(true);
+                button = optionsBtn;
+                button.ChangeState(ButtonBehaviour.BtnStates.selected);
+                break;
+            case Menus.kneel:
+                kneel.SetActive(true);
+                break;
             default:
                 break;
         }
     }
-
-
-    //void MoveTo(Menus newMenu)
-    //{
-    //    show = false;
-    //    switch (newMenu)
-    //    {
-    //        case Menus.start:
-    //            targetPos = startPos;
-    //            break;
-    //        case Menus.main:
-    //            targetPos = mainPos;
-    //            break;
-    //        case Menus.events:
-    //            targetPos = eventsPos;
-    //            break;
-    //        default:
-    //            Debug.LogError("No Menu");
-    //            break;
-    //    }
-    //}
 
     void Navigate(Vector2 direction)
     {
