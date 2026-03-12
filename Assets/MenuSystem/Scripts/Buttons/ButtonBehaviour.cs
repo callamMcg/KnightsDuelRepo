@@ -3,31 +3,45 @@ using UnityEngine.UI;
 
 public abstract class ButtonBehaviour : MonoBehaviour
 {
+    //Colours of button
     [SerializeField] Color passiveColour;
     [SerializeField] Color selectedColour;
-    [SerializeField] Color clickedColour;
 
+    //Images of button
+    [SerializeField] Sprite passiveImage;
+    [SerializeField] Sprite selectedImage;
 
+    //Neighbouring buttons
     [SerializeField] ButtonBehaviour up;
     [SerializeField] ButtonBehaviour down;
     [SerializeField] ButtonBehaviour left;
     [SerializeField] ButtonBehaviour right;
 
+    //Background
+    private Image background;
+
+    //Get the background
     void Awake()
     {
         background = GetComponent<Image>();
     }
 
-    private Image background;
+    void OnEnable()
+    {
+        ChangeState(BtnStates.passive);
+    }
 
+    //Button state machine
     public enum BtnStates
     {
-        passive, selected, clicked
+        passive, selected
     }
     private BtnStates state;
 
+    //Function to be called when the button is clicked
     public abstract void Clicked();
 
+    //Change the background based on the state
     public void ChangeState(BtnStates newState)
     {
         state = newState;
@@ -35,12 +49,12 @@ public abstract class ButtonBehaviour : MonoBehaviour
         {
             case BtnStates.passive:
                 background.color = passiveColour;
+                background.sprite = passiveImage;
+
                 break;
             case BtnStates.selected:
                 background.color = selectedColour;
-                break;
-            case BtnStates.clicked:
-                background.color = clickedColour;
+                background.sprite = selectedImage;
                 break;
             default:
                 Debug.LogError("No Btn State");
@@ -49,14 +63,20 @@ public abstract class ButtonBehaviour : MonoBehaviour
         }
     }
 
+    /* GET NEXT BUTTON
+     * 1 - get the different directions
+     * 2 - calculate the size of the axis
+     * 3 - using whichever axis is larger, move
+     */
     public ButtonBehaviour GetNextBtn(Vector2 direction)
     {
+        //1
         float x = direction.x;
         float y = direction.y;
 
+        //2
         float xSize;
         float ySize;
-
         if(x < 0)
             xSize = x * -1;
         else
@@ -67,12 +87,11 @@ public abstract class ButtonBehaviour : MonoBehaviour
         else
             ySize = y;
 
+        //3
         if (xSize > ySize)
         {
             if (x > 0)
-            {
                 return right;
-            }
             else
                 return left;
         }

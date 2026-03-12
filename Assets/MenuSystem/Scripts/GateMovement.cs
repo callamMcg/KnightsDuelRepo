@@ -2,22 +2,27 @@ using UnityEngine;
 
 public class GateMovement : MonoBehaviour
 {
-    //Differrent Camera Positions
+    //Different positions
     [SerializeField] Transform upPos;
     [SerializeField] Transform downPos;
+    //Speed of movement
     [SerializeField] float speed;
+    
     Transform targetPos;
 
+    //Set target position to the up position
     public void MoveUp()
     {
         targetPos = upPos;
     }
 
+    //Set target position to the down position
     public void MoveDown() 
     {
         targetPos = downPos;
     }
 
+    //If not near the target position, move towards the target position
     void Update()
     {
         if (targetPos != null)

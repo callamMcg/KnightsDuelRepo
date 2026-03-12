@@ -3,7 +3,7 @@ using System.Collections;
 
 public class ExitBtn : ButtonBehaviour
 {
-
+    //Exit the game
     public override void Clicked()
     {
 #if UNITY_EDITOR
