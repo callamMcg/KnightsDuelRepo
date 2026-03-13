@@ -1,0 +1,17 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f57daf31403589d479e36e96e04949be, type: 3}
+  m_Name: SwordOff
+  m_EditorClassIdentifier: Assembly-CSharp::SwordFightingMovement
+  shoulder: {fileID: 11400000, guid: c5be3ea51f29cbe42b5b4238d26234bb, type: 2}
+  elbow: {fileID: 11400000, guid: c68a2d3d6f5a30a47ba9f53693ac55db, type: 2}
+  wrist: {fileID: 11400000, guid: 16aee11e0f22bb44c823bbc013f89af9, type: 2}
