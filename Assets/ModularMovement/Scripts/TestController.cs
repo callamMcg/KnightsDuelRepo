@@ -50,8 +50,8 @@ public class TestController : MonoBehaviour
     void Update()
     {
         //1
-        wristMovement.Rotate(moveWeapon.ReadValue<Vector2>());
-        shoulderMovement.Rotate(moveWeapon.ReadValue<Vector2>());
+        wristMovement.Rotate(moveWeapon.ReadValue<Vector2>(), transform.eulerAngles);
+        shoulderMovement.Rotate(moveWeapon.ReadValue<Vector2>(), transform.eulerAngles);
 
         //2
         if (stance == Stances.basic)
@@ -66,7 +66,7 @@ public class TestController : MonoBehaviour
             if ((defensive.WasReleasedThisFrame() && stance == Stances.defensive) || (offensive.WasReleasedThisFrame() && stance == Stances.offensive))
                 SetStance(Stances.basic);
         }
-
+        Debug.Log(stance);
     }
 
     /* SET STANCE
