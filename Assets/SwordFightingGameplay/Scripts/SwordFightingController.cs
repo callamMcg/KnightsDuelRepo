@@ -116,13 +116,9 @@ public class SwordFightingController : MonoBehaviour
         shoulderMovement.Rotate(input, transform.eulerAngles);
 
         if (input.magnitude > swingThreshold)
-        {
             stamina -= input.magnitude * Time.deltaTime * swingCost;
-        }else
-        {
-            Debug.Log("Gaining");
+        else
             stamina += Time.deltaTime * staminaRecovery;
-        }
 
         stamina = Mathf.Clamp(stamina, 0, maxStmina);
 
@@ -218,18 +214,12 @@ public class SwordFightingController : MonoBehaviour
             case Stances.left:
                 ChangeStance(leftStance);
                 if(shoulder.transform.localPosition.x > 0)
-                {
-                    Debug.Log(transform.localPosition.x);
                     shoulder.transform.position += shoulder.transform.localPosition.x * transform.right * -2;
-                }
                 break;
             case Stances.right:
                 ChangeStance(rightStance);
                 if (shoulder.transform.localPosition.x < 0)
-                {
-                    Debug.Log("On the Left"); 
                     shoulder.transform.position += shoulder.transform.localPosition.x * transform.right * -2;
-                }
                 break;
             //3
             default:
@@ -250,7 +240,6 @@ public class SwordFightingController : MonoBehaviour
 
     void MoveBody(Vector2 movement)
     {
-        Debug.Log(targetPosition);
         targetPosition = targetPosition + transform.forward * movement.y * stepDistance + transform.right * movement.x * stepDistance;
 
         stamina -= stepCost;
