@@ -209,7 +209,7 @@ public partial class @InputSystem_Actions: IInputActionCollection2, IDisposable
                     ""id"": ""f16262ba-7d68-4f28-857c-884804a85413"",
                     ""path"": ""<Gamepad>/dpad"",
                     ""interactions"": """",
-                    ""processors"": """",
+                    ""processors"": ""NormalizeVector2"",
                     ""groups"": """",
                     ""action"": ""MoveBody"",
                     ""isComposite"": false,

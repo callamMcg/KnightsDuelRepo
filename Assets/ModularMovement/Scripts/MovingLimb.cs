@@ -24,7 +24,7 @@ public class MovingLimb : MonoBehaviour
      * 4 - Convert rotation value to Quaternion
      * 5 - Rotate towards the target
      */
-    public void Rotate(Vector2 input)
+    public void Rotate(Vector2 input, Vector3 forwardEuler)
     {
         //1
         Vector2 movement = new Vector2(input.x * movementObj.GetAngularV().x, input.y * movementObj.GetAngularV().y);
@@ -35,7 +35,7 @@ public class MovingLimb : MonoBehaviour
             targetEulerRot.z = -Mathf.Atan(movement.y / movement.x) * Mathf.Rad2Deg;
         //3
         targetEulerRot.x = Mathf.Clamp(targetEulerRot.x, movementObj.GetMin().x, movementObj.GetMax().x);
-        targetEulerRot.y = Mathf.Clamp(targetEulerRot.y, movementObj.GetMin().y, movementObj.GetMax().y);
+        targetEulerRot.y = Mathf.Clamp(targetEulerRot.y, forwardEuler.y + movementObj.GetMin().y, forwardEuler.y + movementObj.GetMax().y);
         targetEulerRot.z = Mathf.Clamp(targetEulerRot.z, movementObj.GetMin().z, movementObj.GetMax().z);
         //4
         Quaternion targetRot = Quaternion.Euler(targetEulerRot);

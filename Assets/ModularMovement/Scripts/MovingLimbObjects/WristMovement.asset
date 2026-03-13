@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: WristMovement
   m_EditorClassIdentifier: Assembly-CSharp::MovingLimbObj
   minRot: {x: -90, y: -75, z: -180}
-  maxRot: {x: 45, y: 75, z: 180}
+  maxRot: {x: 90, y: 75, z: 180}
   angularV: {x: 1.5, y: -1.5}
   zRotSpeed: 0
-  smoothness: 0.01
+  smoothness: 0.05
