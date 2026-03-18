@@ -127,6 +127,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Hitable
   maxHealth: 10
+  damageThreshold: 10
   joint: {fileID: 1355060280118431689}
   blood: {fileID: 3553302800625401390}
 --- !u!54 &2026217010319172366
@@ -1956,6 +1957,7 @@ MonoBehaviour:
   shoulder: {fileID: 4049833372385768874}
   elbow: {fileID: 4456342452106250629}
   wrist: {fileID: 5310789868296907827}
+  swordObj: {fileID: 1382198789119683839}
   healthUI: {fileID: 595405300566592407}
   staminaUI: {fileID: 5218098101435721537}
   armourUI: {fileID: 1717084056266834812}
@@ -3297,7 +3299,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0015475c76b9ea74098a9a1f818814f3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Hitable
-  maxHealth: 10
+  maxHealth: 2000
+  damageThreshold: 1000
   joint: {fileID: 4745499180499653662}
   blood: {fileID: 1195039468982217255}
 --- !u!54 &2123474855692752323
@@ -3902,7 +3905,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0015475c76b9ea74098a9a1f818814f3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Hitable
-  maxHealth: 10
+  maxHealth: 2000
+  damageThreshold: 1000
   joint: {fileID: 4745499180499653662}
   blood: {fileID: 1195039468982217255}
 --- !u!54 &6994757273451003856
@@ -4670,6 +4674,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8c9b384ed8f150249a96441d7eaf0564, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Sword
+  wrist: {fileID: 5310789868296907827}
+  standardDamage: 100
+  damageModifier: 1
+  forceDirection: {x: 1, y: 0, z: 0}
+  player: {fileID: 0}
+  controller: {fileID: 5504938950298015694}
 --- !u!54 &5245288594878952731
 Rigidbody:
   m_ObjectHideFlags: 0

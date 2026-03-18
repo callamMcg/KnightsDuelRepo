@@ -8,6 +8,9 @@ public class SwordFightingController : MonoBehaviour
     [SerializeField] GameObject shoulder;
     [SerializeField] GameObject elbow;
     [SerializeField] GameObject wrist;
+    [SerializeField] GameObject swordObj;
+
+    private Sword sword;
 
     [SerializeField] GameObject healthUI;
     [SerializeField] GameObject staminaUI;
@@ -50,6 +53,8 @@ public class SwordFightingController : MonoBehaviour
     private InputAction yeild;
     private InputAction pause;
 
+    private bool bounce = false;
+    private float bounceTimer = 0;
 
     //Stance State Machine
     private enum Stances
@@ -63,6 +68,8 @@ public class SwordFightingController : MonoBehaviour
         health, stamina, armour, none
     }
 
+
+    Vector2 input;
     [SerializeField] float movementSpeed = 1.5f;
     [SerializeField] float stepDistance = 1.5f;
     Vector2 movement;
@@ -95,6 +102,8 @@ public class SwordFightingController : MonoBehaviour
         stamina = maxStmina;
 
         SetStance(Stances.basic);
+
+        sword = swordObj.GetComponent<Sword>();
     }
 
     /* UPDATE
@@ -104,12 +113,25 @@ public class SwordFightingController : MonoBehaviour
     void Update()
     {
         //1
-        Vector2 input = moveWeapon.ReadValue<Vector2>();
+        if (!bounce)
+            input = moveWeapon.ReadValue<Vector2>();
+        else
+        {
+            bounceTimer -= Time.deltaTime;
+            if (bounceTimer < 0)
+                bounce = false;
+        }
 
-        if(stamina < staminaThreshold)
+        sword.damageModifier = input.magnitude;
+        if (input.x < 0) sword.forceDirection = Vector3.right * -1;
+        else sword.forceDirection = Vector3.right;
+
+        //Temporary
+        if (stamina < staminaThreshold)
         {
             input /= tiredMod;
         }
+        //End
 
         wristMovement.Rotate(input, elbow.transform.eulerAngles);
         elbowMovement.Rotate(input, shoulder.transform.eulerAngles);
@@ -243,5 +265,12 @@ public class SwordFightingController : MonoBehaviour
         targetPosition = targetPosition + transform.forward * movement.y * stepDistance + transform.right * movement.x * stepDistance;
 
         stamina -= stepCost;
+    }
+
+    public void Bounce()
+    {
+        input *= -1;
+        bounceTimer = 0.5f;
+        bounce = true;
     }
 }
