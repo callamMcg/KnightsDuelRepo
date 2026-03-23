@@ -267,9 +267,9 @@ public class SwordFightingController : MonoBehaviour
         stamina -= stepCost;
     }
 
-    public void Bounce()
+    public void Bounce(float magnitude)
     {
-        input *= -1;
+        input *= -magnitude;
         bounceTimer = 0.5f;
         bounce = true;
     }

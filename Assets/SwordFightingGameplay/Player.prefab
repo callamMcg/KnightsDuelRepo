@@ -12,8 +12,8 @@ GameObject:
   - component: {fileID: 2387881532344016267}
   - component: {fileID: 5086949923459086365}
   - component: {fileID: 6039202983579138090}
-  - component: {fileID: 3881585673743466519}
   - component: {fileID: 2026217010319172366}
+  - component: {fileID: 162948763533703370}
   m_Layer: 0
   m_Name: Head
   m_TagString: Untagged
@@ -29,12 +29,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 180936585880575866}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: 0.7071068, z: -0, w: 0.7071068}
-  m_LocalPosition: {x: 0, y: 2.1, z: 0}
-  m_LocalScale: {x: 0.8, y: 0.8, z: 0.8}
+  m_LocalRotation: {x: -0, y: -0.7071068, z: -0, w: 0.7071068}
+  m_LocalPosition: {x: 0, y: 2, z: 0}
+  m_LocalScale: {x: 4, y: 4, z: 4}
   m_ConstrainProportionsScale: 1
   m_Children: []
-  m_Father: {fileID: 3731191053005143428}
+  m_Father: {fileID: 5176153683828735372}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!33 &2387881532344016267
 MeshFilter:
@@ -114,22 +114,6 @@ SphereCollider:
   serializedVersion: 3
   m_Radius: 0.50000024
   m_Center: {x: -0.0000019073495, y: 0, z: 0}
---- !u!114 &3881585673743466519
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 180936585880575866}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0015475c76b9ea74098a9a1f818814f3, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Hitable
-  maxHealth: 10
-  damageThreshold: 10
-  joint: {fileID: 1355060280118431689}
-  blood: {fileID: 3553302800625401390}
 --- !u!54 &2026217010319172366
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -157,6 +141,24 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 126
   m_CollisionDetection: 0
+--- !u!114 &162948763533703370
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 180936585880575866}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 005feea363d6c7b4ca5cefdc4f308ecd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Head
+  maxHealth: 10
+  damageThreshold: 10
+  joint: {fileID: 1355060280118431689}
+  rb: {fileID: 0}
+  armour: {fileID: 0}
+  blood: {fileID: 3553302800625401390}
 --- !u!1 &215333979354763082
 GameObject:
   m_ObjectHideFlags: 0
@@ -169,7 +171,7 @@ GameObject:
   - component: {fileID: 3553302800625401390}
   - component: {fileID: 5059267026107115865}
   m_Layer: 0
-  m_Name: Visual Effect (1)
+  m_Name: Neck
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -187,7 +189,8 @@ Transform:
   m_LocalPosition: {x: 0, y: 1.7, z: 0}
   m_LocalScale: {x: 0.2, y: 0.19999999, z: 0.2}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 1355060280118431689}
   m_Father: {fileID: 3731191053005143428}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!2083052967 &3553302800625401390
@@ -1935,10 +1938,8 @@ Transform:
   m_Children:
   - {fileID: 514689297077914481}
   - {fileID: 7101627178293103751}
-  - {fileID: 4745499180499653662}
   - {fileID: 7693043489116060098}
   - {fileID: 2465902537402584094}
-  - {fileID: 1355060280118431689}
   - {fileID: 5176153683828735372}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: -90, z: 0}
@@ -2190,14 +2191,14 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4049833372385768874}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0.3, y: 1.5, z: 0.2}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalRotation: {x: -0.7071068, y: -0.7071068, z: -0, w: 0}
+  m_LocalPosition: {x: 0, y: 0, z: -1}
+  m_LocalScale: {x: 5, y: 1.2499996, z: 5}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 2618521954847013876}
   - {fileID: 5347572330839698625}
-  m_Father: {fileID: 3731191053005143428}
+  m_Father: {fileID: 7101627178293103751}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &12887407250690701
 MonoBehaviour:
@@ -3206,8 +3207,8 @@ GameObject:
   - component: {fileID: 8409649112616296286}
   - component: {fileID: 9003873590756206452}
   - component: {fileID: 6915333446642913583}
-  - component: {fileID: 4388043510649042264}
   - component: {fileID: 2123474855692752323}
+  - component: {fileID: 1406208548399669367}
   m_Layer: 0
   m_Name: ForeArm
   m_TagString: Untagged
@@ -3287,22 +3288,6 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!114 &4388043510649042264
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6114892609522186110}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0015475c76b9ea74098a9a1f818814f3, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Hitable
-  maxHealth: 2000
-  damageThreshold: 1000
-  joint: {fileID: 4745499180499653662}
-  blood: {fileID: 1195039468982217255}
 --- !u!54 &2123474855692752323
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -3330,6 +3315,24 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 126
   m_CollisionDetection: 0
+--- !u!114 &1406208548399669367
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6114892609522186110}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b64919fe8c51bb6488a44dcbe80ca9ba, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Arm
+  maxHealth: 10
+  damageThreshold: 10
+  joint: {fileID: 4745499180499653662}
+  rb: {fileID: 0}
+  armour: {fileID: 0}
+  blood: {fileID: 1195039468982217255}
 --- !u!1 &6180406869226496824
 GameObject:
   m_ObjectHideFlags: 0
@@ -3791,8 +3794,8 @@ GameObject:
   - component: {fileID: 7863106559178807478}
   - component: {fileID: 6412846770832927449}
   - component: {fileID: 6442196532671366191}
-  - component: {fileID: 6610449378301804909}
   - component: {fileID: 6994757273451003856}
+  - component: {fileID: 4049098438934544487}
   m_Layer: 0
   m_Name: UpperArm
   m_TagString: Untagged
@@ -3893,22 +3896,6 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1, y: 1, z: 1}
   m_Center: {x: 0, y: 0, z: 0}
---- !u!114 &6610449378301804909
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6990991102278307153}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0015475c76b9ea74098a9a1f818814f3, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Hitable
-  maxHealth: 2000
-  damageThreshold: 1000
-  joint: {fileID: 4745499180499653662}
-  blood: {fileID: 1195039468982217255}
 --- !u!54 &6994757273451003856
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -3936,6 +3923,24 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 126
   m_CollisionDetection: 0
+--- !u!114 &4049098438934544487
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6990991102278307153}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b64919fe8c51bb6488a44dcbe80ca9ba, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Arm
+  maxHealth: 10
+  damageThreshold: 10
+  joint: {fileID: 4745499180499653662}
+  rb: {fileID: 0}
+  armour: {fileID: 0}
+  blood: {fileID: 1195039468982217255}
 --- !u!1 &7143628811487960874
 GameObject:
   m_ObjectHideFlags: 0
@@ -3948,7 +3953,7 @@ GameObject:
   - component: {fileID: 1195039468982217255}
   - component: {fileID: 5998515538945749837}
   m_Layer: 0
-  m_Name: Visual Effect
+  m_Name: Socket
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -3962,13 +3967,14 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7143628811487960874}
   serializedVersion: 2
-  m_LocalRotation: {x: -0.7071068, y: 0.7071068, z: -0, w: 0}
-  m_LocalPosition: {x: -0.3000004, y: 1.5, z: 0.1}
-  m_LocalScale: {x: 0.8, y: 0.19999999, z: 0.19999997}
+  m_LocalRotation: {x: 0.7071068, y: 0.7071068, z: -0, w: 0}
+  m_LocalPosition: {x: 0.30000007, y: 1.5, z: 0}
+  m_LocalScale: {x: 0.8, y: 0.20000002, z: 0.2}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 4745499180499653662}
   m_Father: {fileID: 3731191053005143428}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: -90}
+  m_LocalEulerAnglesHint: {x: 0, y: 180, z: 90}
 --- !u!2083052967 &1195039468982217255
 VisualEffect:
   m_ObjectHideFlags: 0
@@ -4678,7 +4684,7 @@ MonoBehaviour:
   standardDamage: 100
   damageModifier: 1
   forceDirection: {x: 1, y: 0, z: 0}
-  player: {fileID: 0}
+  player: {fileID: 3809477021549797934}
   controller: {fileID: 5504938950298015694}
 --- !u!54 &5245288594878952731
 Rigidbody:

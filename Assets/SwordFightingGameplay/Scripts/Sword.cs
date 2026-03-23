@@ -20,15 +20,9 @@ public class Sword : MonoBehaviour
 
         if(hit != null)
         {
-            if (hit.Hit(force))
-            {
-                Debug.Log("Carry On");
-            }
-            else
-            {
-                Debug.Log("Bounce");
-                controller.Bounce();
-            }
+            float recoil = hit.Hit(force);
+            if (recoil != 0)
+                controller.Bounce(recoil);
         }
     }
 }
