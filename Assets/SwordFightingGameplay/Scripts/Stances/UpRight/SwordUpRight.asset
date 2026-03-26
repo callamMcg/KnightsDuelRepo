@@ -10,8 +10,9 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f57daf31403589d479e36e96e04949be, type: 3}
-  m_Name: SwordRight
+  m_Name: SwordUpRight
   m_EditorClassIdentifier: Assembly-CSharp::SwordFightingMovement
-  shoulder: {fileID: 11400000, guid: 29809cd967e46b243816aad9a7d14e3c, type: 2}
-  elbow: {fileID: 11400000, guid: 817a1d2cea5233d49b1f10f2cdb6b98d, type: 2}
-  wrist: {fileID: 11400000, guid: 74f3cf53d21c4fb4c82e7ff68edc9332, type: 2}
+  shoulder: {fileID: 11400000, guid: 97902f4817db46344a481ee815c61633, type: 2}
+  elbow: {fileID: 11400000, guid: 7de9e015dcd6b6642aea9621a3f32167, type: 2}
+  wrist: {fileID: 11400000, guid: 8b892c6e7ffdbb54b9628a5a3be0ac15, type: 2}
+  damageMod: 0

@@ -7,7 +7,7 @@ public class HitLimb : Hitable
     [SerializeField] VisualEffect blood;
 
     private Renderer renderer;
-    private float health;
+    public float health;
     public float armour;
 
     void Awake()
@@ -21,19 +21,20 @@ public class HitLimb : Hitable
     public override Vector3 Hit(Vector3 force)
     {
         float damage = force.magnitude;
+        player.TakeDamage((damage) * (1 - (armour / maxArmour)));
 
-        if(armour < 0)
+        if (armour == 0)
         {
             health -= damage;
             armour = 0;
         }
         else
             armour -= damage;
-
-        player.TakeDamage((damage) / (armour / maxArmour));
+        armour = Mathf.Clamp(armour, 0, maxArmour);
 
         if (health < 0)
         {
+            Debug.Log("Fall");
             Break(force);
             return -force * 0.2f;
         }
@@ -47,7 +48,7 @@ public class HitLimb : Hitable
         rb.AddForce(force);
         joint.parent = null;
         blood.SetBool("Start", true);
-        player.TakeDamage(10000);
+        player.TakeDamage(500);
         return true;
     }
 

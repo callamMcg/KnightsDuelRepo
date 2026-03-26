@@ -1,24 +1,50 @@
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class SwordMode: MonoBehaviour
 {
     [SerializeField] SwordFightingController player1;
     [SerializeField] SwordFightingController player2;
+    SwordFightingController winner;
+    SwordFightingController loser;
 
-    public void EndGame(SwordFightingController winner)
+    bool end = false;
+    float endTimer = 0;
+
+    public void EndGame(SwordFightingController survivor)
     {
         player1.StopControl();
         player2.StopControl();
+        end = true;
+        endTimer = 1;
 
-        if (player1 == winner)
+        if (player1 == survivor)
         {
-            player1.SetUI(SwordFightingController.Screens.win);
-            player2.SetUI(SwordFightingController.Screens.lose);
+            winner = player1;
+            loser = player2;
         }
         else
         {
-            player2.SetUI(SwordFightingController.Screens.win);
-            player1.SetUI(SwordFightingController.Screens.lose);
+            winner = player2;
+            loser = player1;
+        }
+
+        winner.SetUI(SwordFightingController.Screens.win);
+        loser.SetUI(SwordFightingController.Screens.lose);
+        loser.End(false);
+    }
+
+    private void Update()
+    {
+        if (end)
+            endTimer -= Time.deltaTime;
+
+        if(endTimer < 0)
+        {
+            winner.End(true);
+
+            if (endTimer < -3)
+                SceneManager.LoadScene("Menu");
         }
     }
 }
