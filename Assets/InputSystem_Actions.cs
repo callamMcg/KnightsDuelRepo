@@ -147,7 +147,7 @@ public partial class @InputSystem_Actions: IInputActionCollection2, IDisposable
                     ""initialStateCheck"": false
                 },
                 {
-                    ""name"": ""CheckStamina"",
+                    ""name"": ""TopLeft"",
                     ""type"": ""Button"",
                     ""id"": ""a17d5734-b06c-4b5b-82b0-6b10f0fec44a"",
                     ""expectedControlType"": """",
@@ -156,7 +156,7 @@ public partial class @InputSystem_Actions: IInputActionCollection2, IDisposable
                     ""initialStateCheck"": false
                 },
                 {
-                    ""name"": ""CheckHealth"",
+                    ""name"": ""BottomLeft"",
                     ""type"": ""Button"",
                     ""id"": ""1ac59d38-7f57-4cf1-961e-60ba6d1b0724"",
                     ""expectedControlType"": """",
@@ -165,7 +165,7 @@ public partial class @InputSystem_Actions: IInputActionCollection2, IDisposable
                     ""initialStateCheck"": false
                 },
                 {
-                    ""name"": ""CheckArmour"",
+                    ""name"": ""BottomRight"",
                     ""type"": ""Button"",
                     ""id"": ""7f7939a9-5cb7-41cb-a80b-e9906e44fc51"",
                     ""expectedControlType"": """",
@@ -174,18 +174,9 @@ public partial class @InputSystem_Actions: IInputActionCollection2, IDisposable
                     ""initialStateCheck"": false
                 },
                 {
-                    ""name"": ""Yeild"",
+                    ""name"": ""TopRight"",
                     ""type"": ""Button"",
                     ""id"": ""32e2c6cd-04a8-4e27-aa87-6406975359b1"",
-                    ""expectedControlType"": """",
-                    ""processors"": """",
-                    ""interactions"": """",
-                    ""initialStateCheck"": false
-                },
-                {
-                    ""name"": ""Pause"",
-                    ""type"": ""Button"",
-                    ""id"": ""ca889efb-3178-4485-8fe4-a55f1c59525e"",
                     ""expectedControlType"": """",
                     ""processors"": """",
                     ""interactions"": """",
@@ -216,77 +207,11 @@ public partial class @InputSystem_Actions: IInputActionCollection2, IDisposable
                     ""isPartOfComposite"": false
                 },
                 {
-                    ""name"": ""2D Vector"",
-                    ""id"": ""b1c3b3e4-3d30-4e0d-96d5-aa570a1ae15c"",
-                    ""path"": ""2DVector"",
-                    ""interactions"": """",
-                    ""processors"": ""NormalizeVector2"",
-                    ""groups"": """",
-                    ""action"": ""MoveBody"",
-                    ""isComposite"": true,
-                    ""isPartOfComposite"": false
-                },
-                {
-                    ""name"": ""up"",
-                    ""id"": ""b4eb2969-3a26-475e-aa96-6f97aad331aa"",
-                    ""path"": ""<Keyboard>/w"",
-                    ""interactions"": """",
-                    ""processors"": """",
-                    ""groups"": """",
-                    ""action"": ""MoveBody"",
-                    ""isComposite"": false,
-                    ""isPartOfComposite"": true
-                },
-                {
-                    ""name"": ""down"",
-                    ""id"": ""b5238612-a224-46d6-b3a7-3b4999f32951"",
-                    ""path"": ""<Keyboard>/s"",
-                    ""interactions"": """",
-                    ""processors"": """",
-                    ""groups"": """",
-                    ""action"": ""MoveBody"",
-                    ""isComposite"": false,
-                    ""isPartOfComposite"": true
-                },
-                {
-                    ""name"": ""left"",
-                    ""id"": ""7a855395-db98-497c-a277-162243e62ab4"",
-                    ""path"": ""<Keyboard>/a"",
-                    ""interactions"": """",
-                    ""processors"": """",
-                    ""groups"": """",
-                    ""action"": ""MoveBody"",
-                    ""isComposite"": false,
-                    ""isPartOfComposite"": true
-                },
-                {
-                    ""name"": ""right"",
-                    ""id"": ""2aaa0c72-656f-4e2f-a8f8-810a5e5093a8"",
-                    ""path"": ""<Keyboard>/d"",
-                    ""interactions"": """",
-                    ""processors"": """",
-                    ""groups"": """",
-                    ""action"": ""MoveBody"",
-                    ""isComposite"": false,
-                    ""isPartOfComposite"": true
-                },
-                {
                     ""name"": """",
                     ""id"": ""b4bf2b9c-f50e-415e-b167-ddd4d6406ade"",
                     ""path"": ""<Gamepad>/rightStick"",
                     ""interactions"": """",
-                    ""processors"": """",
-                    ""groups"": """",
-                    ""action"": ""MoveWeapon"",
-                    ""isComposite"": false,
-                    ""isPartOfComposite"": false
-                },
-                {
-                    ""name"": """",
-                    ""id"": ""68d524c3-5556-4afc-97df-a894cb938743"",
-                    ""path"": ""<Mouse>/delta"",
-                    ""interactions"": """",
-                    ""processors"": ""NormalizeVector2,ScaleVector2(x=5,y=5)"",
+                    ""processors"": ""ScaleVector2(x=5,y=5)"",
                     ""groups"": """",
                     ""action"": ""MoveWeapon"",
                     ""isComposite"": false,
@@ -296,17 +221,6 @@ public partial class @InputSystem_Actions: IInputActionCollection2, IDisposable
                     ""name"": """",
                     ""id"": ""ff9eae93-9f38-4b4f-ac91-2e9866a168a9"",
                     ""path"": ""<Gamepad>/leftTrigger"",
-                    ""interactions"": """",
-                    ""processors"": """",
-                    ""groups"": """",
-                    ""action"": ""Defensive"",
-                    ""isComposite"": false,
-                    ""isPartOfComposite"": false
-                },
-                {
-                    ""name"": """",
-                    ""id"": ""667ad67a-bd6a-4908-90f4-fc2eb9621e46"",
-                    ""path"": ""<Mouse>/leftButton"",
                     ""interactions"": """",
                     ""processors"": """",
                     ""groups"": """",
@@ -327,30 +241,8 @@ public partial class @InputSystem_Actions: IInputActionCollection2, IDisposable
                 },
                 {
                     ""name"": """",
-                    ""id"": ""bfd9258d-aecf-4064-858f-b5b701996c30"",
-                    ""path"": ""<Mouse>/rightButton"",
-                    ""interactions"": """",
-                    ""processors"": """",
-                    ""groups"": """",
-                    ""action"": ""Offensive"",
-                    ""isComposite"": false,
-                    ""isPartOfComposite"": false
-                },
-                {
-                    ""name"": """",
                     ""id"": ""137d5e62-c4fb-439c-9631-6422e5cbcb3c"",
                     ""path"": ""<Gamepad>/leftShoulder"",
-                    ""interactions"": """",
-                    ""processors"": """",
-                    ""groups"": """",
-                    ""action"": ""MoveToLeft"",
-                    ""isComposite"": false,
-                    ""isPartOfComposite"": false
-                },
-                {
-                    ""name"": """",
-                    ""id"": ""3831c7c6-6a49-4f28-b742-aa4db136183c"",
-                    ""path"": ""<Keyboard>/q"",
                     ""interactions"": """",
                     ""processors"": """",
                     ""groups"": """",
@@ -371,34 +263,12 @@ public partial class @InputSystem_Actions: IInputActionCollection2, IDisposable
                 },
                 {
                     ""name"": """",
-                    ""id"": ""83f07acf-f99f-4cfd-8091-329998f6ce37"",
-                    ""path"": ""<Keyboard>/e"",
-                    ""interactions"": """",
-                    ""processors"": """",
-                    ""groups"": """",
-                    ""action"": ""MoveToRight"",
-                    ""isComposite"": false,
-                    ""isPartOfComposite"": false
-                },
-                {
-                    ""name"": """",
                     ""id"": ""32ca4e71-9b07-47f0-9de2-ee5968b2b749"",
                     ""path"": ""<Gamepad>/buttonWest"",
                     ""interactions"": """",
                     ""processors"": """",
                     ""groups"": """",
-                    ""action"": ""CheckStamina"",
-                    ""isComposite"": false,
-                    ""isPartOfComposite"": false
-                },
-                {
-                    ""name"": """",
-                    ""id"": ""b4bfdf8a-432d-4090-9d10-ff6268ab9fe5"",
-                    ""path"": ""<Keyboard>/2"",
-                    ""interactions"": """",
-                    ""processors"": """",
-                    ""groups"": """",
-                    ""action"": ""CheckStamina"",
+                    ""action"": ""TopLeft"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
                 },
@@ -409,18 +279,7 @@ public partial class @InputSystem_Actions: IInputActionCollection2, IDisposable
                     ""interactions"": """",
                     ""processors"": """",
                     ""groups"": """",
-                    ""action"": ""CheckHealth"",
-                    ""isComposite"": false,
-                    ""isPartOfComposite"": false
-                },
-                {
-                    ""name"": """",
-                    ""id"": ""abe7b227-a9f9-45ec-8472-d08b229a0ed6"",
-                    ""path"": ""<Keyboard>/1"",
-                    ""interactions"": """",
-                    ""processors"": """",
-                    ""groups"": """",
-                    ""action"": ""CheckHealth"",
+                    ""action"": ""BottomLeft"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
                 },
@@ -431,18 +290,7 @@ public partial class @InputSystem_Actions: IInputActionCollection2, IDisposable
                     ""interactions"": """",
                     ""processors"": """",
                     ""groups"": """",
-                    ""action"": ""CheckArmour"",
-                    ""isComposite"": false,
-                    ""isPartOfComposite"": false
-                },
-                {
-                    ""name"": """",
-                    ""id"": ""fb39df36-c8a2-4b7a-8131-ac83d13c694b"",
-                    ""path"": ""<Keyboard>/3"",
-                    ""interactions"": """",
-                    ""processors"": """",
-                    ""groups"": """",
-                    ""action"": ""CheckArmour"",
+                    ""action"": ""BottomRight"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
                 },
@@ -453,40 +301,7 @@ public partial class @InputSystem_Actions: IInputActionCollection2, IDisposable
                     ""interactions"": ""Hold(duration=2,pressPoint=2)"",
                     ""processors"": """",
                     ""groups"": """",
-                    ""action"": ""Yeild"",
-                    ""isComposite"": false,
-                    ""isPartOfComposite"": false
-                },
-                {
-                    ""name"": """",
-                    ""id"": ""2c67e79e-c29d-484a-bebb-37a3130dd8c5"",
-                    ""path"": ""<Keyboard>/shift"",
-                    ""interactions"": """",
-                    ""processors"": """",
-                    ""groups"": """",
-                    ""action"": ""Yeild"",
-                    ""isComposite"": false,
-                    ""isPartOfComposite"": false
-                },
-                {
-                    ""name"": """",
-                    ""id"": ""7ae14c26-52e5-414d-9eba-ca7cd43e9aec"",
-                    ""path"": ""<Gamepad>/select"",
-                    ""interactions"": """",
-                    ""processors"": """",
-                    ""groups"": """",
-                    ""action"": ""Pause"",
-                    ""isComposite"": false,
-                    ""isPartOfComposite"": false
-                },
-                {
-                    ""name"": """",
-                    ""id"": ""d7081451-aa87-40a4-9b62-4cb4f4191b01"",
-                    ""path"": ""<Keyboard>/p"",
-                    ""interactions"": """",
-                    ""processors"": """",
-                    ""groups"": """",
-                    ""action"": ""Pause"",
+                    ""action"": ""TopRight"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
                 }
@@ -1091,11 +906,10 @@ public partial class @InputSystem_Actions: IInputActionCollection2, IDisposable
         m_Player_Offensive = m_Player.FindAction("Offensive", throwIfNotFound: true);
         m_Player_MoveToLeft = m_Player.FindAction("MoveToLeft", throwIfNotFound: true);
         m_Player_MoveToRight = m_Player.FindAction("MoveToRight", throwIfNotFound: true);
-        m_Player_CheckStamina = m_Player.FindAction("CheckStamina", throwIfNotFound: true);
-        m_Player_CheckHealth = m_Player.FindAction("CheckHealth", throwIfNotFound: true);
-        m_Player_CheckArmour = m_Player.FindAction("CheckArmour", throwIfNotFound: true);
-        m_Player_Yeild = m_Player.FindAction("Yeild", throwIfNotFound: true);
-        m_Player_Pause = m_Player.FindAction("Pause", throwIfNotFound: true);
+        m_Player_TopLeft = m_Player.FindAction("TopLeft", throwIfNotFound: true);
+        m_Player_BottomLeft = m_Player.FindAction("BottomLeft", throwIfNotFound: true);
+        m_Player_BottomRight = m_Player.FindAction("BottomRight", throwIfNotFound: true);
+        m_Player_TopRight = m_Player.FindAction("TopRight", throwIfNotFound: true);
         // UI
         m_UI = asset.FindActionMap("UI", throwIfNotFound: true);
         m_UI_Navigate = m_UI.FindAction("Navigate", throwIfNotFound: true);
@@ -1195,11 +1009,10 @@ public partial class @InputSystem_Actions: IInputActionCollection2, IDisposable
     private readonly InputAction m_Player_Offensive;
     private readonly InputAction m_Player_MoveToLeft;
     private readonly InputAction m_Player_MoveToRight;
-    private readonly InputAction m_Player_CheckStamina;
-    private readonly InputAction m_Player_CheckHealth;
-    private readonly InputAction m_Player_CheckArmour;
-    private readonly InputAction m_Player_Yeild;
-    private readonly InputAction m_Player_Pause;
+    private readonly InputAction m_Player_TopLeft;
+    private readonly InputAction m_Player_BottomLeft;
+    private readonly InputAction m_Player_BottomRight;
+    private readonly InputAction m_Player_TopRight;
     /// <summary>
     /// Provides access to input actions defined in input action map "Player".
     /// </summary>
@@ -1236,25 +1049,21 @@ public partial class @InputSystem_Actions: IInputActionCollection2, IDisposable
         /// </summary>
         public InputAction @MoveToRight => m_Wrapper.m_Player_MoveToRight;
         /// <summary>
-        /// Provides access to the underlying input action "Player/CheckStamina".
+        /// Provides access to the underlying input action "Player/TopLeft".
         /// </summary>
-        public InputAction @CheckStamina => m_Wrapper.m_Player_CheckStamina;
+        public InputAction @TopLeft => m_Wrapper.m_Player_TopLeft;
         /// <summary>
-        /// Provides access to the underlying input action "Player/CheckHealth".
+        /// Provides access to the underlying input action "Player/BottomLeft".
         /// </summary>
-        public InputAction @CheckHealth => m_Wrapper.m_Player_CheckHealth;
+        public InputAction @BottomLeft => m_Wrapper.m_Player_BottomLeft;
         /// <summary>
-        /// Provides access to the underlying input action "Player/CheckArmour".
+        /// Provides access to the underlying input action "Player/BottomRight".
         /// </summary>
-        public InputAction @CheckArmour => m_Wrapper.m_Player_CheckArmour;
+        public InputAction @BottomRight => m_Wrapper.m_Player_BottomRight;
         /// <summary>
-        /// Provides access to the underlying input action "Player/Yeild".
+        /// Provides access to the underlying input action "Player/TopRight".
         /// </summary>
-        public InputAction @Yeild => m_Wrapper.m_Player_Yeild;
-        /// <summary>
-        /// Provides access to the underlying input action "Player/Pause".
-        /// </summary>
-        public InputAction @Pause => m_Wrapper.m_Player_Pause;
+        public InputAction @TopRight => m_Wrapper.m_Player_TopRight;
         /// <summary>
         /// Provides access to the underlying input action map instance.
         /// </summary>
@@ -1299,21 +1108,18 @@ public partial class @InputSystem_Actions: IInputActionCollection2, IDisposable
             @MoveToRight.started += instance.OnMoveToRight;
             @MoveToRight.performed += instance.OnMoveToRight;
             @MoveToRight.canceled += instance.OnMoveToRight;
-            @CheckStamina.started += instance.OnCheckStamina;
-            @CheckStamina.performed += instance.OnCheckStamina;
-            @CheckStamina.canceled += instance.OnCheckStamina;
-            @CheckHealth.started += instance.OnCheckHealth;
-            @CheckHealth.performed += instance.OnCheckHealth;
-            @CheckHealth.canceled += instance.OnCheckHealth;
-            @CheckArmour.started += instance.OnCheckArmour;
-            @CheckArmour.performed += instance.OnCheckArmour;
-            @CheckArmour.canceled += instance.OnCheckArmour;
-            @Yeild.started += instance.OnYeild;
-            @Yeild.performed += instance.OnYeild;
-            @Yeild.canceled += instance.OnYeild;
-            @Pause.started += instance.OnPause;
-            @Pause.performed += instance.OnPause;
-            @Pause.canceled += instance.OnPause;
+            @TopLeft.started += instance.OnTopLeft;
+            @TopLeft.performed += instance.OnTopLeft;
+            @TopLeft.canceled += instance.OnTopLeft;
+            @BottomLeft.started += instance.OnBottomLeft;
+            @BottomLeft.performed += instance.OnBottomLeft;
+            @BottomLeft.canceled += instance.OnBottomLeft;
+            @BottomRight.started += instance.OnBottomRight;
+            @BottomRight.performed += instance.OnBottomRight;
+            @BottomRight.canceled += instance.OnBottomRight;
+            @TopRight.started += instance.OnTopRight;
+            @TopRight.performed += instance.OnTopRight;
+            @TopRight.canceled += instance.OnTopRight;
         }
 
         /// <summary>
@@ -1343,21 +1149,18 @@ public partial class @InputSystem_Actions: IInputActionCollection2, IDisposable
             @MoveToRight.started -= instance.OnMoveToRight;
             @MoveToRight.performed -= instance.OnMoveToRight;
             @MoveToRight.canceled -= instance.OnMoveToRight;
-            @CheckStamina.started -= instance.OnCheckStamina;
-            @CheckStamina.performed -= instance.OnCheckStamina;
-            @CheckStamina.canceled -= instance.OnCheckStamina;
-            @CheckHealth.started -= instance.OnCheckHealth;
-            @CheckHealth.performed -= instance.OnCheckHealth;
-            @CheckHealth.canceled -= instance.OnCheckHealth;
-            @CheckArmour.started -= instance.OnCheckArmour;
-            @CheckArmour.performed -= instance.OnCheckArmour;
-            @CheckArmour.canceled -= instance.OnCheckArmour;
-            @Yeild.started -= instance.OnYeild;
-            @Yeild.performed -= instance.OnYeild;
-            @Yeild.canceled -= instance.OnYeild;
-            @Pause.started -= instance.OnPause;
-            @Pause.performed -= instance.OnPause;
-            @Pause.canceled -= instance.OnPause;
+            @TopLeft.started -= instance.OnTopLeft;
+            @TopLeft.performed -= instance.OnTopLeft;
+            @TopLeft.canceled -= instance.OnTopLeft;
+            @BottomLeft.started -= instance.OnBottomLeft;
+            @BottomLeft.performed -= instance.OnBottomLeft;
+            @BottomLeft.canceled -= instance.OnBottomLeft;
+            @BottomRight.started -= instance.OnBottomRight;
+            @BottomRight.performed -= instance.OnBottomRight;
+            @BottomRight.canceled -= instance.OnBottomRight;
+            @TopRight.started -= instance.OnTopRight;
+            @TopRight.performed -= instance.OnTopRight;
+            @TopRight.canceled -= instance.OnTopRight;
         }
 
         /// <summary>
@@ -1701,40 +1504,33 @@ public partial class @InputSystem_Actions: IInputActionCollection2, IDisposable
         /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
         void OnMoveToRight(InputAction.CallbackContext context);
         /// <summary>
-        /// Method invoked when associated input action "CheckStamina" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// Method invoked when associated input action "TopLeft" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
         /// </summary>
         /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
         /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
         /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
-        void OnCheckStamina(InputAction.CallbackContext context);
+        void OnTopLeft(InputAction.CallbackContext context);
         /// <summary>
-        /// Method invoked when associated input action "CheckHealth" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// Method invoked when associated input action "BottomLeft" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
         /// </summary>
         /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
         /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
         /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
-        void OnCheckHealth(InputAction.CallbackContext context);
+        void OnBottomLeft(InputAction.CallbackContext context);
         /// <summary>
-        /// Method invoked when associated input action "CheckArmour" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// Method invoked when associated input action "BottomRight" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
         /// </summary>
         /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
         /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
         /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
-        void OnCheckArmour(InputAction.CallbackContext context);
+        void OnBottomRight(InputAction.CallbackContext context);
         /// <summary>
-        /// Method invoked when associated input action "Yeild" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// Method invoked when associated input action "TopRight" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
         /// </summary>
         /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
         /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
         /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
-        void OnYeild(InputAction.CallbackContext context);
-        /// <summary>
-        /// Method invoked when associated input action "Pause" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
-        /// </summary>
-        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
-        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
-        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
-        void OnPause(InputAction.CallbackContext context);
+        void OnTopRight(InputAction.CallbackContext context);
     }
     /// <summary>
     /// Interface to implement callback methods for all input action callbacks associated with input actions defined by "UI" which allows adding and removing callbacks.

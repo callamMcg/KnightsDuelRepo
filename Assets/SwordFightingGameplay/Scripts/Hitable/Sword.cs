@@ -4,6 +4,7 @@ using System.Collections;
 public class Sword : MonoBehaviour
 {
     private Hitable hit;
+    private Sword clash;
     [SerializeField] GameObject wrist;
     [SerializeField] float standardDamage;
     public float damageModifier = 1;
@@ -15,14 +16,21 @@ public class Sword : MonoBehaviour
     void OnCollisionEnter(Collision collision)
     {
         hit = collision.gameObject.GetComponent<Hitable>();
-        Vector3 force = wrist.transform.TransformDirection(standardDamage * damageModifier * forceDirection);
+        clash = collision.gameObject.GetComponent<Sword>();
+
+        Vector3 force = wrist.transform.TransformDirection(standardDamage * damageModifier * forceDirection * controller.GetDamageMod());
 
 
         if(hit != null)
         {
-            float recoil = hit.Hit(force);
-            if (recoil != 0)
+            Vector3 recoil = hit.Hit(force);
+            if (recoil.magnitude != 0)
                 controller.Bounce(recoil);
+        }
+        if(clash != null)
+        {
+            Vector3 recoil = -force;
+            controller.Bounce(recoil);
         }
     }
 }

@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7755b48bc3cc25344a2c58254df0ee01, type: 3}
   m_Name: WriDef
   m_EditorClassIdentifier: Assembly-CSharp::MovingLimbObj
-  minRot: {x: -90, y: -10, z: -90}
-  maxRot: {x: -45, y: 10, z: 90}
-  angularV: {x: 2, y: -2}
+  minRot: {x: -75, y: -10, z: 0}
+  maxRot: {x: -70, y: 10, z: 0}
+  angularV: {x: 1, y: -1}
   zRotSpeed: 1
-  smoothness: 0.1
+  smoothness: 0.075
