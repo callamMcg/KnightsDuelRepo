@@ -159,6 +159,7 @@ MonoBehaviour:
   player: {fileID: 5504938950298015694}
   maxArmour: 80
   blood: {fileID: 3553302800625401390}
+  health: 0
   armour: 0
 --- !u!1 &215333979354763082
 GameObject:
@@ -1624,6 +1625,7 @@ MonoBehaviour:
   player: {fileID: 5504938950298015694}
   maxArmour: 150
   blood: {fileID: 824624525864807638}
+  health: 0
   armour: 0
 --- !u!54 &6685894617079638562
 Rigidbody:
@@ -2885,11 +2887,11 @@ MonoBehaviour:
   lookSpeed: 1.5
   maxStmina: 100
   stepCost: 3
-  swingCost: 5
+  swingCost: 2.5
   swingThreshold: 2.5
   staminaThreshold: 10
-  staminaRecovery: 20
-  maxStaminaTimer: 0.5
+  staminaRecovery: 40
+  maxStaminaTimer: 0.02
   maxHealth: 500
   headHit: {fileID: 4489953631325121708}
   bodyHit: {fileID: 5896465593423906273}
@@ -2906,7 +2908,7 @@ MonoBehaviour:
   bottomRightStance: {fileID: 11400000, guid: 9704c8f949e6790419762bbf75c17137, type: 2}
   tiredStance: {fileID: 11400000, guid: d825527c554931f4bab548b3d223e22a, type: 2}
   actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
-  maxBounceTimer: 0.015
+  maxBounceTimer: 0.01
   movementSpeed: 4
   stepDistance: 1
 --- !u!1 &4049833372385768874
@@ -4666,6 +4668,7 @@ MonoBehaviour:
   player: {fileID: 5504938950298015694}
   maxArmour: 20
   blood: {fileID: 5507067022139710804}
+  health: 0
   armour: 0
 --- !u!1 &6236711296876415661
 GameObject:
@@ -5296,6 +5299,7 @@ MonoBehaviour:
   player: {fileID: 5504938950298015694}
   maxArmour: 30
   blood: {fileID: 1195039468982217255}
+  health: 0
   armour: 0
 --- !u!1 &6992390283158191861
 GameObject:

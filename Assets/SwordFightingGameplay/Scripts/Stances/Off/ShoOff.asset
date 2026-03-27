@@ -14,6 +14,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::MovingLimbObj
   minRot: {x: -20, y: -20, z: 0}
   maxRot: {x: 20, y: 20, z: 0}
-  angularV: {x: 4, y: -4}
+  angularV: {x: 2, y: -2}
   zRotSpeed: 0
   smoothness: 0.025
