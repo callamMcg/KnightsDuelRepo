@@ -82,16 +82,16 @@ public class TestController : MonoBehaviour
         switch(stance)
         {
             case Stances.basic:
-                shoulderMovement.changeMovement(basicStance.GetShoulderMovement());
-                wristMovement.changeMovement(basicStance.GetWristMovement());
+                shoulderMovement.ChangeMovement(basicStance.GetShoulderMovement());
+                wristMovement.ChangeMovement(basicStance.GetWristMovement());
                 break;
             case Stances.offensive:
-                shoulderMovement.changeMovement(offensiveStance.GetShoulderMovement());
-                wristMovement.changeMovement(offensiveStance.GetWristMovement());
+                shoulderMovement.ChangeMovement(offensiveStance.GetShoulderMovement());
+                wristMovement.ChangeMovement(offensiveStance.GetWristMovement());
                 break;
             case Stances.defensive:
-                shoulderMovement.changeMovement(defensiveStance.GetShoulderMovement());
-                wristMovement.changeMovement(defensiveStance.GetWristMovement());
+                shoulderMovement.ChangeMovement(defensiveStance.GetShoulderMovement());
+                wristMovement.ChangeMovement(defensiveStance.GetWristMovement());
                 break;
         //3
             default:

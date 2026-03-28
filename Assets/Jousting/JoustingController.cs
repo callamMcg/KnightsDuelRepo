@@ -225,9 +225,9 @@ public class JoustingController : MonoBehaviour
 
     void ChangeStance(SwordFightingMovement mov)
     {
-        shoulderMovement.changeMovement(mov.GetShoulderMovement());
-        elbowMovement.changeMovement(mov.GetElbowMovement());
-        wristMovement.changeMovement(mov.GetWristMovement());
+        shoulderMovement.ChangeMovement(mov.GetShoulderMovement());
+        elbowMovement.ChangeMovement(mov.GetElbowMovement());
+        wristMovement.ChangeMovement(mov.GetWristMovement());
     }
 
     float targetXRotation;

@@ -3,6 +3,8 @@ using UnityEngine.InputSystem;
 
 public class SwordController : MonoBehaviour
 {
+    //-------------VARIABLES-------------\\
+
     //Stats Object
     [SerializeField] SwordFighterStats stats;
     
@@ -14,11 +16,10 @@ public class SwordController : MonoBehaviour
     private float staminaTimer;
     private float stamina;
     private float health;
-    private Vector2 stepMovement;
-    private Vector2 swordMovement;
     private Vector3 targetPosition;
+    private Vector2 swordMovement;
 
-    //Hit Limbs
+    //Hit Boxes
     [SerializeField] HitLimb helm;
     [SerializeField] HitLimb brestPlate;
     [SerializeField] HitLimb lShoulderPlate;
@@ -34,18 +35,19 @@ public class SwordController : MonoBehaviour
     [SerializeField] MovingLimb lElbow;
     [SerializeField] MovingLimb lWrist;
 
-    //Movements
-    [SerializeField] SwordFightingMovement basicStance;
-    [SerializeField] SwordFightingMovement offensiveStance;
-    [SerializeField] SwordFightingMovement defensiveStance;
-    [SerializeField] SwordFightingMovement topLeftStance;
-    [SerializeField] SwordFightingMovement topRightStance;
-    [SerializeField] SwordFightingMovement bottomLeftStance;
-    [SerializeField] SwordFightingMovement bottomRightStance;
-    [SerializeField] SwordFightingMovement tiredStance;
+    //Stances
+    [SerializeField] SwordStance basicStance;
+    [SerializeField] SwordStance offensiveStance;
+    [SerializeField] SwordStance defensiveStance;
+    [SerializeField] SwordStance topLeftStance;
+    [SerializeField] SwordStance topRightStance;
+    [SerializeField] SwordStance bottomLeftStance;
+    [SerializeField] SwordStance bottomRightStance;
+    [SerializeField] SwordStance tiredStance;
 
     //Sword
     [SerializeField] Sword sword;
+    private Vector2 weaponInput;
 
     //Body
     [SerializeField] GameObject body;
@@ -56,7 +58,18 @@ public class SwordController : MonoBehaviour
     private bool stepping;
     private bool recoiling;
 
-    //Get Functions
+    //State Machines 
+    private enum Stances { basic, offensive, defensive, topLeft, topRight, bottomLeft, bottomRight, tired }
+    private Stances stance;
+    private enum States { ready, fighting, dead, won }
+    private States state;
+
+
+
+
+    //-------------FUNCTIONS------------\\
+
+    //Get Function
     public float GetStamina() { return 100 * stamina / stats.GetMaxStamina(); }
     public float GetHealth() { return 100 * health / stats.GetMaxHealth(); }
     public float GetHelm() { return 100 * helm.armour / helm.maxArmour; }
@@ -66,11 +79,144 @@ public class SwordController : MonoBehaviour
     public float GetRightShoulder() { return 100 * rShoulderPlate.armour / rShoulderPlate.maxArmour; }
     public float GetRightBracer() { return 100 * rBracer.armour / rBracer.maxArmour; }
 
-    //Set Functions
+    //Set Function
     public void SetControl(bool inControl = true) { controlling = inControl; }
+    public void TakeDamage(float damage) { health -= damage; if (health < 0) SetState(States.dead); }
 
-    //State Machines 
-    private enum Stances { basic, offensive, defensive, topLeft, topRight, bottomLeft, bottomRight, tired }
-    private enum State { ready, fighting, tired, dead, won }
+    //State Change Function
+    private void SetStance(Stances newStance) 
+    {
+        stance = newStance;
 
+        switch (stance)
+        {
+            case Stances.basic:
+                ManageLimbMovements(basicStance);
+                break;
+            case Stances.offensive:
+                ManageLimbMovements(offensiveStance);
+                break;
+            case Stances.defensive:
+                ManageLimbMovements(defensiveStance);
+                break;
+            case Stances.topLeft:
+                ManageLimbMovements(topLeftStance);
+                break;
+            case Stances.topRight:
+                ManageLimbMovements(topRightStance);
+                break;
+            case Stances.bottomLeft:
+                ManageLimbMovements(bottomLeftStance);
+                break;
+            case Stances.bottomRight:
+                ManageLimbMovements(bottomRightStance);
+                break;
+            case Stances.tired:
+                ManageLimbMovements(tiredStance);
+                break;
+            default:
+                Debug.LogError("Stance not recognised");
+                SetStance(Stances.basic);
+                break;
+        }
+    }
+    private void SetState(States newState)
+    {
+        state = newState;
+
+        switch (state)
+        {
+            case States.ready:
+                Debug.Log("Ready");
+                break;
+            case States.fighting:
+                Debug.Log("Fighting");
+                break;
+            case States.dead:
+                Debug.Log("Die");
+                break;
+            case States.won:
+                Debug.Log("Won");
+                break;
+        }
+    }
+
+
+
+
+    //-------------CUSTOM METHODS------------\\
+
+    //Modify the rotation of the limbs and the direction of the swords force
+    void RotateLimbs()
+    {
+        //1
+        if (weaponInput.x < 0) sword.forceDirection = Vector3.right * -1;
+        else sword.forceDirection = Vector3.right;
+        //2
+        rWrist.Rotate(weaponInput, rElbow.transform.eulerAngles);
+        rElbow.Rotate(weaponInput, rShoulder.transform.eulerAngles);
+        rShoulder.Rotate(weaponInput, transform.eulerAngles);
+        lWrist.Rotate(weaponInput, lElbow.transform.eulerAngles);
+        lElbow.Rotate(weaponInput, lShoulder.transform.eulerAngles);
+        lShoulder.Rotate(weaponInput, transform.eulerAngles);
+    }
+
+    //If the stance was cancled set stance to basic, otherwise set stance to new stance
+    void HandleStanceChange(InputAction.CallbackContext action, Stances newStance) { if (action.canceled) SetStance(Stances.basic); else SetStance(newStance); }
+
+    //Set the limits and the speed of the limbs using the new stance
+    void ManageLimbMovements(SwordStance newStance)
+    {
+        rShoulder.ChangeMovement(newStance.GetRShoulderMovement());
+        rElbow.ChangeMovement(newStance.GetRElbowMovement());
+        rWrist.ChangeMovement(newStance.GetRWristMovement());
+        lShoulder.ChangeMovement(newStance.GetLShoulderMovement());
+        lElbow.ChangeMovement(newStance.GetLElbowMovement());
+        lWrist.ChangeMovement(newStance.GetLWristMovement());
+    }
+
+    //Set the target position to match the direction of the input at the size of the characters step distance relative to the player
+    void Step(Vector2 movement) { movement *= stats.GetStepDistance();  targetPosition = transform.position + transform.forward * movement.y + transform.right * movement.x; stepping = true; }
+
+    //Smoothly move towards the target and, if near the target, stop stepping
+    void MoveBody() { transform.position = Vector3.Lerp(transform.position, targetPosition, stats.GetStepSpeed() * Time.deltaTime); if ((transform.position - targetPosition).magnitude < 0.1f) stepping = false; }
+
+
+
+
+    //-------------INPUT METHODS------------\\
+    
+    //Change the weapon input
+    public void OnMoveWeapon(InputAction.CallbackContext action) { weaponInput = action.ReadValue<Vector2>(); }
+    
+    //When first pressed, step
+    public void OnMoveBody(InputAction.CallbackContext action) { if(action.started) Step(action.ReadValue<Vector2>()); }
+
+    //Change to the right stance
+    public void OnOffensive(InputAction.CallbackContext action) { HandleStanceChange(action, Stances.offensive); }
+    public void OnDefensive(InputAction.CallbackContext action) { HandleStanceChange(action, Stances.defensive); }
+    public void OnTopLeft(InputAction.CallbackContext action) { HandleStanceChange(action, Stances.topLeft); }
+    public void OnTopRight(InputAction.CallbackContext action) { HandleStanceChange(action, Stances.topRight); }
+    public void OnBottomLeft(InputAction.CallbackContext action) { HandleStanceChange(action, Stances.bottomLeft); }
+    public void OnBottomRight(InputAction.CallbackContext action) { HandleStanceChange(action, Stances.bottomRight); }
+
+
+
+
+    //-------------UNITY METHODS------------\\
+    void Awake()
+    {
+        SetState(States.ready);
+        SetStance(Stances.basic);
+        health = stats.GetMaxHealth();
+        stamina = stats.GetMaxStamina();
+    }
+
+    void Update()
+    {
+        RotateLimbs();
+
+        if (stepping)
+            MoveBody();
+    }
 }

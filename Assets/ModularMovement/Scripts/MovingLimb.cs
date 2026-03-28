@@ -6,7 +6,7 @@ public class MovingLimb : MonoBehaviour
     [SerializeField] MovingLimbObj movementObj;
 
     //Change the Movement Stats
-    public void changeMovement(MovingLimbObj newMovement) { movementObj = newMovement; }
+    public void ChangeMovement(MovingLimbObj newMovement) { movementObj = newMovement; }
 
     //Rotation Value
     Vector3 targetEulerRot;
@@ -34,7 +34,7 @@ public class MovingLimb : MonoBehaviour
         if (movement.x != 0 && movement.y != 0)
             targetEulerRot.z = -Mathf.Atan(movement.y / movement.x) * Mathf.Rad2Deg;
         //3
-        targetEulerRot.x = Mathf.Clamp(targetEulerRot.x, movementObj.GetMin().x, movementObj.GetMax().x);
+        targetEulerRot.x = Mathf.Clamp(targetEulerRot.x, forwardEuler.x + movementObj.GetMin().x, forwardEuler.x + movementObj.GetMax().x);
         targetEulerRot.y = Mathf.Clamp(targetEulerRot.y, forwardEuler.y + movementObj.GetMin().y, forwardEuler.y + movementObj.GetMax().y);
         targetEulerRot.z = Mathf.Clamp(targetEulerRot.z, movementObj.GetMin().z, movementObj.GetMax().z);
         //4

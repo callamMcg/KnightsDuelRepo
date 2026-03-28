@@ -9,10 +9,16 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f57daf31403589d479e36e96e04949be, type: 3}
+  m_Script: {fileID: 11500000, guid: 92277f9ef33d2204b9be126c1fe67a9b, type: 3}
   m_Name: SwordOff
-  m_EditorClassIdentifier: Assembly-CSharp::SwordFightingMovement
-  shoulder: {fileID: 11400000, guid: c5be3ea51f29cbe42b5b4238d26234bb, type: 2}
-  elbow: {fileID: 11400000, guid: c68a2d3d6f5a30a47ba9f53693ac55db, type: 2}
-  wrist: {fileID: 11400000, guid: 16aee11e0f22bb44c823bbc013f89af9, type: 2}
-  damageMod: 5
+  m_EditorClassIdentifier: Assembly-CSharp::SwordStance
+  lShoulder: {fileID: 11400000, guid: d902ef6feec5d934cb47afbaa4d62ec0, type: 2}
+  lElbow: {fileID: 11400000, guid: d2d5a39cfa0b07b4e85ef12f6e887d83, type: 2}
+  lWrist: {fileID: 11400000, guid: 143aa87d9fad0444c80a661e3fee74b3, type: 2}
+  rShoulder: {fileID: 11400000, guid: 3ee7b2a477a5b28498d050bfbf2efa53, type: 2}
+  rElbow: {fileID: 11400000, guid: f68bd5c850f049445bef5a12ce271588, type: 2}
+  rWrist: {fileID: 11400000, guid: 1ea6691cef6dce44db60792a2f864bdf, type: 2}
+  force: 8
+  damage: 10
+  speed: 2
+  staminaDrain: 2

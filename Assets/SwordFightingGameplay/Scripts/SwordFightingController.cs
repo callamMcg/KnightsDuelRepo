@@ -378,9 +378,9 @@ public class SwordFightingController : MonoBehaviour
     void ChangeStance(SwordFightingMovement mov)
     {
         //1
-        shoulderMovement.changeMovement(mov.GetShoulderMovement());
-        elbowMovement.changeMovement(mov.GetElbowMovement());
-        wristMovement.changeMovement(mov.GetWristMovement());
+        shoulderMovement.ChangeMovement(mov.GetShoulderMovement());
+        elbowMovement.ChangeMovement(mov.GetElbowMovement());
+        wristMovement.ChangeMovement(mov.GetWristMovement());
         //2
         damageMod = mov.GetDamageMod();
     }
