@@ -19,6 +19,7 @@ MonoBehaviour:
   staminaRechargeBuffer: 0.2
   swingCost: 2.5
   swingThreshold: 0.5
-  stepDistance: 2
-  stepSpeed: 5
+  stepDistance: 1
+  stepSpeed: 3
   stepCost: 2.5
+  lookSpeed: 0

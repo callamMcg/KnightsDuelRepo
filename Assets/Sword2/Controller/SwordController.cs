@@ -20,12 +20,19 @@ public class SwordController : MonoBehaviour
     private Vector2 swordMovement;
 
     //Hit Boxes
-    [SerializeField] HitLimb helm;
-    [SerializeField] HitLimb brestPlate;
-    [SerializeField] HitLimb lShoulderPlate;
-    [SerializeField] HitLimb lBracer;
-    [SerializeField] HitLimb rShoulderPlate;
-    [SerializeField] HitLimb rBracer;
+    //[SerializeField] HitLimb helm;
+    //[SerializeField] HitLimb brestPlate;
+    //[SerializeField] HitLimb lShoulderPlate;
+    //[SerializeField] HitLimb lBracer;
+    //[SerializeField] HitLimb rShoulderPlate;
+    //[SerializeField] HitLimb rBracer;
+
+    [SerializeField] Limb helm;
+    [SerializeField] Limb brestPlate;
+    [SerializeField] Limb lShoulderPlate;
+    [SerializeField] Limb lBracer;
+    [SerializeField] Limb rShoulderPlate;
+    [SerializeField] Limb rBracer;
 
     //Moving Limbs
     [SerializeField] MovingLimb rShoulder;
@@ -46,8 +53,12 @@ public class SwordController : MonoBehaviour
     [SerializeField] SwordStance tiredStance;
 
     //Sword
-    [SerializeField] Sword sword;
+    [SerializeField] Sword2 sword;
     private Vector2 weaponInput;
+    private Vector2 reboundInput;
+    private float reboundTimer;
+    private bool rRebound;
+    private bool lRebound;
 
     //Body
     [SerializeField] GameObject body;
@@ -61,7 +72,7 @@ public class SwordController : MonoBehaviour
     //State Machines 
     private enum Stances { basic, offensive, defensive, topLeft, topRight, bottomLeft, bottomRight, tired }
     private Stances stance;
-    private enum States { ready, fighting, dead, won }
+    public enum States { ready, fighting, rebounding, dead, won }
     private States state;
 
 
@@ -72,12 +83,12 @@ public class SwordController : MonoBehaviour
     //Get Function
     public float GetStamina() { return 100 * stamina / stats.GetMaxStamina(); }
     public float GetHealth() { return 100 * health / stats.GetMaxHealth(); }
-    public float GetHelm() { return 100 * helm.armour / helm.maxArmour; }
-    public float GetBrest() { return 100 * brestPlate.armour / brestPlate.maxArmour; }
-    public float GetLeftShoulder() { return 100 * lShoulderPlate.armour / lShoulderPlate.maxArmour; }
-    public float GetLeftBracer() { return 100 * lBracer.armour / lBracer.maxArmour; }
-    public float GetRightShoulder() { return 100 * rShoulderPlate.armour / rShoulderPlate.maxArmour; }
-    public float GetRightBracer() { return 100 * rBracer.armour / rBracer.maxArmour; }
+    public float GetHelm() { return 100; }// * helm.armour / helm.maxArmour; }
+    public float GetBrest() { return 100; }// * brestPlate.armour / brestPlate.maxArmour; }
+    public float GetLeftShoulder() { return 100; } //* lShoulderPlate.armour / lShoulderPlate.maxArmour; }
+    public float GetLeftBracer() { return 100; }// * lBracer.armour / lBracer.maxArmour; }
+    public float GetRightShoulder() { return 100; }//* rShoulderPlate.armour / rShoulderPlate.maxArmour; }
+    public float GetRightBracer() { return 100; }//* rBracer.armour / rBracer.maxArmour; }
 
     //Set Function
     public void SetControl(bool inControl = true) { controlling = inControl; }
@@ -120,7 +131,7 @@ public class SwordController : MonoBehaviour
                 break;
         }
     }
-    private void SetState(States newState)
+    public void SetState(States newState)
     {
         state = newState;
 
@@ -131,6 +142,9 @@ public class SwordController : MonoBehaviour
                 break;
             case States.fighting:
                 Debug.Log("Fighting");
+                break;
+            case States.rebounding:
+                Debug.Log("Rebounding");
                 break;
             case States.dead:
                 Debug.Log("Die");
@@ -146,19 +160,57 @@ public class SwordController : MonoBehaviour
 
     //-------------CUSTOM METHODS------------\\
 
-    //Modify the rotation of the limbs and the direction of the swords force
+    //Manage how the limbs are rotated depending on the control of the character
     void RotateLimbs()
     {
-        //1
-        if (weaponInput.x < 0) sword.forceDirection = Vector3.right * -1;
-        else sword.forceDirection = Vector3.right;
-        //2
-        rWrist.Rotate(weaponInput, rElbow.transform.eulerAngles);
-        rElbow.Rotate(weaponInput, rShoulder.transform.eulerAngles);
-        rShoulder.Rotate(weaponInput, transform.eulerAngles);
-        lWrist.Rotate(weaponInput, lElbow.transform.eulerAngles);
-        lElbow.Rotate(weaponInput, lShoulder.transform.eulerAngles);
-        lShoulder.Rotate(weaponInput, transform.eulerAngles);
+        switch (state)
+        {
+            case States.ready:
+                SetState(States.fighting);
+                break;
+            
+            case States.fighting:
+                if (weaponInput.x < 0) sword.SetForceDirection(Vector3.right * -1);
+                else sword.SetForceDirection(Vector3.right);
+                
+                RotateRight(weaponInput);
+                RotateLeft(weaponInput);
+                break;
+            
+            case States.rebounding:
+                reboundTimer -= Time.deltaTime;
+                
+                if (reboundTimer < 0)
+                    SetState(States.fighting);
+                
+                if (rRebound)
+                    RotateRight(reboundInput);
+                else
+                    RotateRight(weaponInput);
+                
+                if (lRebound)
+                    RotateLeft(reboundInput);
+                else
+                    RotateLeft(weaponInput);
+                break;
+
+            default:
+                break;
+        }
+    }
+
+    //Rotate limbs using a 2D Vector
+    void RotateRight(Vector2 rotation)
+    {
+        rWrist.Rotate(rotation, rElbow.transform.eulerAngles);
+        rElbow.Rotate(rotation, rShoulder.transform.eulerAngles);
+        rShoulder.Rotate(rotation, transform.eulerAngles);
+    }
+    void RotateLeft(Vector2 rotation)
+    {
+        lWrist.Rotate(rotation, lElbow.transform.eulerAngles);
+        lElbow.Rotate(rotation, lShoulder.transform.eulerAngles);
+        lShoulder.Rotate(rotation, transform.eulerAngles);
     }
 
     //If the stance was cancled set stance to basic, otherwise set stance to new stance
@@ -173,6 +225,8 @@ public class SwordController : MonoBehaviour
         lShoulder.ChangeMovement(newStance.GetLShoulderMovement());
         lElbow.ChangeMovement(newStance.GetLElbowMovement());
         lWrist.ChangeMovement(newStance.GetLWristMovement());
+        sword.coefficiency = newStance.GetForce();
+        sword.damage = newStance.GetDamage();
     }
 
     //Set the target position to match the direction of the input at the size of the characters step distance relative to the player
@@ -181,6 +235,20 @@ public class SwordController : MonoBehaviour
     //Smoothly move towards the target and, if near the target, stop stepping
     void MoveBody() { transform.position = Vector3.Lerp(transform.position, targetPosition, stats.GetStepSpeed() * Time.deltaTime); if ((transform.position - targetPosition).magnitude < 0.1f) stepping = false; }
 
+    //Stop limb rotation and rebound off of something
+    public void Rebound(Vector3 normal, float coefficiency, float time, bool right, bool left)
+    {
+        SetControl(false);
+
+        SetState(States.rebounding);
+        
+        Vector3 relativeNormal = transform.TransformDirection(normal);
+        reboundInput = new Vector2(relativeNormal.x, relativeNormal.y) * coefficiency;
+
+        reboundTimer = time;
+        rRebound = right;
+        lRebound = left;
+    }
 
 
 
