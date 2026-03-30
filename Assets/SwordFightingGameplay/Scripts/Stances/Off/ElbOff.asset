@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7755b48bc3cc25344a2c58254df0ee01, type: 3}
   m_Name: ElbOff
   m_EditorClassIdentifier: Assembly-CSharp::MovingLimbObj
-  minRot: {x: -30, y: -20, z: 0}
-  maxRot: {x: 20, y: 20, z: 0}
-  angularV: {x: 0.75, y: -1}
+  minRot: {x: -80, y: -30, z: 0}
+  maxRot: {x: 0, y: 30, z: 0}
+  angularV: {x: 2, y: -2}
   zRotSpeed: 0
-  smoothness: 0.125
+  smoothness: 0.0375

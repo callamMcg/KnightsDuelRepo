@@ -15,3 +15,4 @@ MonoBehaviour:
   shoulder: {fileID: 11400000, guid: b6360489230d6384fae85942f3d3aa22, type: 2}
   elbow: {fileID: 11400000, guid: dce6f5af4962be44d9d2464373dfdfc3, type: 2}
   wrist: {fileID: 11400000, guid: ed6dea02005e69841b80a2defd8addbb, type: 2}
+  damageMod: 3

@@ -15,6 +15,9 @@ EditorBuildSettings:
     path: Assets/SwordFightingGameplay/SwordFighting.unity
     guid: 026455656b8e924438c0980bd07377e5
   - enabled: 1
+    path: Assets/Jousting/Jousting.unity
+    guid: 1591b160de553c4448b1ed9e50ffeb18
+  - enabled: 1
     path: Assets/MenuSystem/SwordTest.unity
     guid: bbb9528782c8ec84398e53d615dad0eb
   - enabled: 1
