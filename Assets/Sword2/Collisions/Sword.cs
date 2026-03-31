@@ -8,7 +8,9 @@ public class Sword2 : CollisionManager
     private Vector3 forceDirection;
     public void SetForceDirection(Vector3 direction) { forceDirection = direction; }
 
-    public float damage;
+    public float GetDamage() { return damage; }
+    public void SetDamage(float newDamage) { damage = newDamage; }
+    private float damage;
 
     void Start() { collisionType = collisionTypes.sword; reboundTimer = 0.05f; sparks.SetBool("Start", false);}
 

@@ -226,7 +226,7 @@ public class SwordController : MonoBehaviour
         lElbow.ChangeMovement(newStance.GetLElbowMovement());
         lWrist.ChangeMovement(newStance.GetLWristMovement());
         sword.coefficiency = newStance.GetForce();
-        sword.damage = newStance.GetDamage();
+        sword.SetDamage(newStance.GetDamage());
     }
 
     //Set the target position to match the direction of the input at the size of the characters step distance relative to the player
