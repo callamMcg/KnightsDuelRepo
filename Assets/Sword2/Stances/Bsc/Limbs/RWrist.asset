@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7755b48bc3cc25344a2c58254df0ee01, type: 3}
   m_Name: RWrist
   m_EditorClassIdentifier: Assembly-CSharp::MovingLimbObj
-  minRot: {x: -60, y: -45, z: -90}
-  maxRot: {x: 30, y: 45, z: 90}
-  angularV: {x: 0.5, y: -0.5}
+  minRot: {x: -15, y: -15, z: -90}
+  maxRot: {x: -15, y: 15, z: 90}
+  angularV: {x: 5, y: -5}
   zRotSpeed: 1
-  smoothness: 0.01
+  smoothness: 0.1

@@ -25,6 +25,8 @@ public abstract class Hit : CollisionManager
         armour = maxArmour;
     }
 
+    public float GetHealth() { return health; } 
+
     public abstract void HandleHit(Collision hit);
 
     public override void HandleCollisionEnter(Collision hit)
@@ -66,7 +68,6 @@ public abstract class Hit : CollisionManager
             if (health - damage < 0)
             {
                 health = 0;
-                Sever();
                 controller.TakeDamage(damage * 2);
             }
             else

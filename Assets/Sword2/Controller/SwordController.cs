@@ -20,13 +20,6 @@ public class SwordController : MonoBehaviour
     private Vector2 swordMovement;
 
     //Hit Boxes
-    //[SerializeField] HitLimb helm;
-    //[SerializeField] HitLimb brestPlate;
-    //[SerializeField] HitLimb lShoulderPlate;
-    //[SerializeField] HitLimb lBracer;
-    //[SerializeField] HitLimb rShoulderPlate;
-    //[SerializeField] HitLimb rBracer;
-
     [SerializeField] Limb helm;
     [SerializeField] Limb brestPlate;
     [SerializeField] Limb lShoulderPlate;
@@ -64,6 +57,10 @@ public class SwordController : MonoBehaviour
     [SerializeField] GameObject body;
     private Rigidbody rb;
 
+    //Camera
+    private Camera eyes;
+    public GameObject focus;
+
     //Control logic variables
     private bool controlling;
     private bool stepping;
@@ -92,6 +89,7 @@ public class SwordController : MonoBehaviour
 
     //Set Function
     public void SetControl(bool inControl = true) { controlling = inControl; }
+    public void SetFocus(GameObject newFocus) { focus = newFocus; }
     public void TakeDamage(float damage) { health -= damage; if (health < 0) SetState(States.dead); }
 
     //State Change Function
@@ -233,7 +231,17 @@ public class SwordController : MonoBehaviour
     void Step(Vector2 movement) { movement *= stats.GetStepDistance();  targetPosition = transform.position + transform.forward * movement.y + transform.right * movement.x; stepping = true; }
 
     //Smoothly move towards the target and, if near the target, stop stepping
-    void MoveBody() { transform.position = Vector3.Lerp(transform.position, targetPosition, stats.GetStepSpeed() * Time.deltaTime); if ((transform.position - targetPosition).magnitude < 0.1f) stepping = false; }
+    void MoveBody() 
+    {
+        transform.position = Vector3.Lerp(transform.position, targetPosition, stats.GetStepSpeed() * Time.deltaTime); 
+        if ((transform.position - targetPosition).magnitude < 0.1f) stepping = false;
+        if (focus != null)
+        {
+            Vector3 look = focus.transform.position;
+            look.y = transform.position.y;
+            transform.LookAt(look);
+        }
+    }
 
     //Stop limb rotation and rebound off of something
     public void Rebound(Vector3 normal, float coefficiency, float time, bool right, bool left)

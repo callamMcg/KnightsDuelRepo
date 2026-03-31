@@ -8,5 +8,7 @@ public class Limb : Hit
     {
         CollisionManager otherManager = hit.gameObject.GetComponent<CollisionManager>();
         controller.Rebound(hit.contacts[0].normal, otherManager.coefficiency, otherManager.reboundTimer, right, !right);
+        if (GetHealth() <= 0)
+            Sever();
     }
 }
