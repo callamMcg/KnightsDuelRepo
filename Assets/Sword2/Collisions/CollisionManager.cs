@@ -18,6 +18,7 @@ public abstract class CollisionManager : MonoBehaviour
     public abstract void HandleCollisionStay(Collision hit);
     public abstract void HandleCollisionExit(Collision hit);
 
+    public abstract bool FriendlyFire(SwordController attacker);
 
     private CollisionManager hit;
 

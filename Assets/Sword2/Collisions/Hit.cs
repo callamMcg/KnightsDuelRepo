@@ -9,7 +9,7 @@ public abstract class Hit : CollisionManager
     [SerializeField] GameObject joint;
     [SerializeField] float maxHealth;
     [SerializeField] float maxArmour;
-    [SerializeField] Rigidbody armourRb;
+    public Rigidbody armourRb;
     private bool severed = false;
     private float health;
     private float armour;
@@ -25,9 +25,13 @@ public abstract class Hit : CollisionManager
         armour = maxArmour;
     }
 
-    public float GetHealth() { return health; } 
+    public float GetHealth() { return health; }
+    public float GetArmourPercent() { return armour * 100 / maxArmour; }
 
     public abstract void HandleHit(Collision hit);
+    public abstract void DamageArmour();
+
+    public override bool FriendlyFire(SwordController attacker) { return true; }
 
     public override void HandleCollisionEnter(Collision hit)
     {
@@ -54,7 +58,7 @@ public abstract class Hit : CollisionManager
         if (rb != null) 
             rb.constraints = RigidbodyConstraints.None;
         blood.SetBool("Start", true);
-        StartCoroutine(Die(2));
+        StartCoroutine(Die(10));
         severed = true;
     }
 
@@ -64,7 +68,8 @@ public abstract class Hit : CollisionManager
         {
             damage -= armour;
             armour = 0;
-            armourRb.constraints = RigidbodyConstraints.None;
+            DamageArmour();
+            //armourRb.constraints = RigidbodyConstraints.None;
             if (health - damage < 0)
             {
                 health = 0;

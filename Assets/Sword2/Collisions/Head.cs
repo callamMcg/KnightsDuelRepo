@@ -7,4 +7,9 @@ public class Head : Hit
         if (GetHealth() <= 0)
             Sever();
     }
+
+    public override void DamageArmour()
+    {
+        armourRb.constraints = RigidbodyConstraints.None;
+    }
 }

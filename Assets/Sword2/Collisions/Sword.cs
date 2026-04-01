@@ -4,7 +4,7 @@ using UnityEngine.VFX;
 public class Sword2 : CollisionManager
 {
     [SerializeField] VisualEffect sparks;
-    [SerializeField] SwordController controller;
+    public SwordController controller;
     private Vector3 forceDirection;
     public void SetForceDirection(Vector3 direction) { forceDirection = direction; }
 
@@ -17,6 +17,7 @@ public class Sword2 : CollisionManager
     public override void HandleCollisionEnter(Collision hit)
     {
         CollisionManager otherManager = hit.gameObject.GetComponent<CollisionManager>();
+        if (otherManager.FriendlyFire(controller)) return;
         controller.Rebound(hit.contacts[0].normal, otherManager.coefficiency, otherManager.reboundTimer, true, false);
 
         switch (otherManager.collisionType)
@@ -39,6 +40,7 @@ public class Sword2 : CollisionManager
     public override void HandleCollisionStay(Collision hit)
     {
         CollisionManager otherManager = hit.gameObject.GetComponent<CollisionManager>();
+        if (otherManager.FriendlyFire(controller)) return;
         controller.Rebound(hit.contacts[0].normal, otherManager.coefficiency/2, otherManager.reboundTimer, true, false);
 
         switch (otherManager.collisionType)
@@ -58,4 +60,6 @@ public class Sword2 : CollisionManager
     {
         sparks.SetBool("Start", false);
     }
+
+    public override bool FriendlyFire(SwordController attacker) { return false; }
 }

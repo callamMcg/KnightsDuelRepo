@@ -12,12 +12,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e23cc436926f8974e8a9c333052f8f73, type: 3}
   m_Name: BasicStats
   m_EditorClassIdentifier: Assembly-CSharp::SwordFighterStats
-  maxHealth: 300
+  maxHealth: 100
   maxStamina: 100
   minStamina: 10
   staminaRechargeRate: 50
   staminaRechargeBuffer: 0.2
-  swingCost: 2.5
+  swingCost: 10
   swingThreshold: 0.5
   stepDistance: 1
   stepSpeed: 3

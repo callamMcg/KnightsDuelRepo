@@ -26,6 +26,7 @@ public class SwordFighterStats : ScriptableObject
     public float GetStaminaRechargeRate() {  return staminaRechargeRate; }
     public float GetStaminaRechargeBuffer() {  return staminaRechargeBuffer; }
     public float GetSwingCost() { return swingCost; }
+    public float GetSwingThreshold() { return swingThreshold; }
     public float GetStepDistance() {  return stepDistance; }
     public float GetStepSpeed() { return stepSpeed; }
     public float GetStepCost() { return stepCost; }

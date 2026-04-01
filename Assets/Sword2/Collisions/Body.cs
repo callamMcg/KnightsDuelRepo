@@ -7,4 +7,9 @@ public class Body : Hit
         CollisionManager otherManager = hit.gameObject.GetComponent<CollisionManager>();
         controller.Rebound(hit.contacts[0].normal, otherManager.coefficiency, otherManager.reboundTimer, true, true);
     }
+
+    public override void DamageArmour()
+    {
+        Debug.Log("No Body Armour");
+    }
 }

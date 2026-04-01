@@ -7,6 +7,8 @@ public class Shield : CollisionManager
 
     void Start() { collisionType = collisionTypes.shield; reboundTimer = 0.08f; }
 
+    public override bool FriendlyFire(SwordController attacker) { return attacker == controller; }
+
     public override void HandleCollisionEnter(Collision hit)
     {
         CollisionManager otherManager = hit.gameObject.GetComponent<CollisionManager>();
