@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7755b48bc3cc25344a2c58254df0ee01, type: 3}
   m_Name: RElbow
   m_EditorClassIdentifier: Assembly-CSharp::MovingLimbObj
-  minRot: {x: -80, y: -20, z: 0}
-  maxRot: {x: -20, y: 20, z: 0}
-  angularV: {x: 0.5, y: -0.5}
+  minRot: {x: -80, y: 0, z: 0}
+  maxRot: {x: -20, y: 0, z: 0}
+  angularV: {x: 5, y: 3}
   zRotSpeed: 0
-  smoothness: 0.02
+  smoothness: 0.05

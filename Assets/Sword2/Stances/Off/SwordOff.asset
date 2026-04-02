@@ -20,5 +20,6 @@ MonoBehaviour:
   rWrist: {fileID: 11400000, guid: 1ea6691cef6dce44db60792a2f864bdf, type: 2}
   force: 8
   damage: 10
-  speed: 2
-  staminaDrain: 2
+  speed: 5
+  swingCost: 15
+  staminaCooldown: 0.7

@@ -12,6 +12,7 @@ public class SwordUI : MonoBehaviour
     [SerializeField] GameObject leftShoulderUI;
     [SerializeField] GameObject rightBracerUI;
     [SerializeField] GameObject rightShoulderUI;
+    [SerializeField] GameObject staminaSignalUI;
     [SerializeField] GameObject winUI;
     [SerializeField] GameObject loseUI;
 
@@ -34,7 +35,8 @@ public class SwordUI : MonoBehaviour
     //Update each UI using the values in the controller
     void Update()
     {
-        staminaUI.GetComponent<Slider>().value = controller.GetStamina();
+        float sta = controller.GetStamina();
+        staminaUI.GetComponent<Slider>().value = sta;
         healthUI.GetComponent<Slider>().value = controller.GetHealth();
         helmUI.GetComponent<Slider>().value = controller.GetHelm();
         brestUI.GetComponent<Slider>().value = controller.GetBrest();
@@ -42,6 +44,37 @@ public class SwordUI : MonoBehaviour
         leftShoulderUI.GetComponent<Slider>().value = controller.GetLeftShoulder();
         rightBracerUI.GetComponent<Slider>().value = controller.GetRightBracer();
         rightShoulderUI.GetComponent<Slider>().value = controller.GetRightShoulder();
+        SignalStamina(sta);
+
+        if(controller.GetHealth() <= 0)
+            SetUI(Screens.lose);
+    }
+
+    float alpha = 0;
+    void SignalStamina(float sta)
+    {
+        
+        float alphaTarget;
+
+        if (sta == 0)
+            alphaTarget = 0.6f;
+        else if (sta < 10)
+            alphaTarget = 0.4f;
+        else if (sta < 20)
+            alphaTarget = 0.25f;
+        else if (sta < 30)
+            alphaTarget = 0.15f;
+        else if (sta < 35)
+            alphaTarget = 0.05f;
+        else
+            alphaTarget = 0;
+
+        alpha = Mathf.Lerp(alpha, alphaTarget, Time.deltaTime);
+
+        Color newColor = staminaSignalUI.GetComponent<Image>().color;
+        newColor.a = alpha;
+        staminaSignalUI.GetComponent<Image>().color = newColor;
+
     }
 
     /* SET UI

@@ -12,13 +12,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 92277f9ef33d2204b9be126c1fe67a9b, type: 3}
   m_Name: SwordTired
   m_EditorClassIdentifier: Assembly-CSharp::SwordStance
-  lShoulder: {fileID: 11400000, guid: 8b19a21276dd34f4ca209e65012a76da, type: 2}
-  lElbow: {fileID: 11400000, guid: 02f3aa021d5ed42418a3902d52771d90, type: 2}
-  lWrist: {fileID: 11400000, guid: 7d49042d1776d5d47bf044f95315e31b, type: 2}
-  rShoulder: {fileID: 11400000, guid: b9305875bae47d947a7c66fcea0044c4, type: 2}
-  rElbow: {fileID: 11400000, guid: 13a490938f818684b987a29c4457b626, type: 2}
-  rWrist: {fileID: 11400000, guid: 62caf479f488bc14690d98bbd862d276, type: 2}
-  force: 0
+  lShoulder: {fileID: 11400000, guid: cfaf701df8a1ce14483f6c8bab9cb90f, type: 2}
+  lElbow: {fileID: 11400000, guid: a9d866b972a6dc34e9de135748bd3044, type: 2}
+  lWrist: {fileID: 11400000, guid: b61d1e638597e8b4dbd414fac0057c8b, type: 2}
+  rShoulder: {fileID: 11400000, guid: 55043d6a8d3439140beafe1fb63d29f6, type: 2}
+  rElbow: {fileID: 11400000, guid: 3887e8bb46dd73b48bf848f705735365, type: 2}
+  rWrist: {fileID: 11400000, guid: 868c902fefa731c4598b274846b5aa9b, type: 2}
+  force: 2
   damage: 2
-  speed: 4
-  staminaDrain: 0
+  speed: 0.5
+  swingCost: 10
+  staminaCooldown: 1.2

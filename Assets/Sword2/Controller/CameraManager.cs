@@ -8,16 +8,16 @@ public class CameraManager : MonoBehaviour
 
     void Start()
     {
-        if(player1 != null)
-        {
-            if(player2 != null)
-            {
-                player1.SetFocus(player2.gameObject);
-                player2.SetFocus(player1.gameObject);
-            }
-            else 
-                player1.SetFocus(King);
-        }
+        //if(player1 != null)
+        //{
+        //    if(player2 != null)
+        //    {
+        //        player1.SetFocus(player2.gameObject);
+        //        player2.SetFocus(player1.gameObject);
+        //    }
+        //    else 
+        //        player1.SetFocus(King);
+        //}
     }
 
     public void SetFocusOnKing(SwordController player)

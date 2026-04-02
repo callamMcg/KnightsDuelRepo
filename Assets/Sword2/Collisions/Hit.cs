@@ -57,7 +57,8 @@ public abstract class Hit : CollisionManager
         joint.transform.parent = null;
         if (rb != null) 
             rb.constraints = RigidbodyConstraints.None;
-        blood.SetBool("Start", true);
+        if(blood != null)
+            blood.SetBool("Start", true);
         StartCoroutine(Die(10));
         severed = true;
     }
@@ -69,7 +70,6 @@ public abstract class Hit : CollisionManager
             damage -= armour;
             armour = 0;
             DamageArmour();
-            //armourRb.constraints = RigidbodyConstraints.None;
             if (health - damage < 0)
             {
                 health = 0;
