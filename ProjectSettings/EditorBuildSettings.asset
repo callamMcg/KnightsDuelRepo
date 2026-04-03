@@ -11,21 +11,24 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/MenuSystem/Menu.unity
     guid: 10d06117b02a3084c9fe032a67638055
-  - enabled: 1
+  - enabled: 0
     path: Assets/SwordFightingGameplay/SwordFighting.unity
     guid: 026455656b8e924438c0980bd07377e5
-  - enabled: 1
+  - enabled: 0
     path: Assets/Jousting/Jousting.unity
     guid: 1591b160de553c4448b1ed9e50ffeb18
-  - enabled: 1
+  - enabled: 0
     path: Assets/MenuSystem/SwordTest.unity
     guid: bbb9528782c8ec84398e53d615dad0eb
-  - enabled: 1
+  - enabled: 0
     path: Assets/MenuSystem/JoustTest.unity
     guid: c619e8895d896f2409bb975d00073422
-  - enabled: 1
+  - enabled: 0
     path: Assets/MenuSystem/ArcheryTest.unity
     guid: c1b5a4c8ffd41494695c07758a919a0e
+  - enabled: 1
+    path: Assets/Sword2/SwordFighting.unity
+    guid: b07e4c9ba1560b04c89ac8a365f82a70
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   m_UseUCBPForAssetBundles: 0

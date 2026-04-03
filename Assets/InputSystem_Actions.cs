@@ -129,54 +129,9 @@ public partial class @InputSystem_Actions: IInputActionCollection2, IDisposable
                     ""initialStateCheck"": false
                 },
                 {
-                    ""name"": ""MoveToLeft"",
-                    ""type"": ""Button"",
-                    ""id"": ""22a50b41-49b7-4e22-b602-3913abeeef00"",
-                    ""expectedControlType"": """",
-                    ""processors"": """",
-                    ""interactions"": """",
-                    ""initialStateCheck"": false
-                },
-                {
-                    ""name"": ""MoveToRight"",
-                    ""type"": ""Button"",
-                    ""id"": ""1a0b0eac-0b73-4798-93d5-dc2337cc7e3f"",
-                    ""expectedControlType"": """",
-                    ""processors"": """",
-                    ""interactions"": """",
-                    ""initialStateCheck"": false
-                },
-                {
-                    ""name"": ""TopLeft"",
-                    ""type"": ""Button"",
-                    ""id"": ""a17d5734-b06c-4b5b-82b0-6b10f0fec44a"",
-                    ""expectedControlType"": """",
-                    ""processors"": """",
-                    ""interactions"": """",
-                    ""initialStateCheck"": false
-                },
-                {
                     ""name"": ""BottomLeft"",
                     ""type"": ""Button"",
                     ""id"": ""1ac59d38-7f57-4cf1-961e-60ba6d1b0724"",
-                    ""expectedControlType"": """",
-                    ""processors"": """",
-                    ""interactions"": """",
-                    ""initialStateCheck"": false
-                },
-                {
-                    ""name"": ""BottomRight"",
-                    ""type"": ""Button"",
-                    ""id"": ""7f7939a9-5cb7-41cb-a80b-e9906e44fc51"",
-                    ""expectedControlType"": """",
-                    ""processors"": """",
-                    ""interactions"": """",
-                    ""initialStateCheck"": false
-                },
-                {
-                    ""name"": ""TopRight"",
-                    ""type"": ""Button"",
-                    ""id"": ""32e2c6cd-04a8-4e27-aa87-6406975359b1"",
                     ""expectedControlType"": """",
                     ""processors"": """",
                     ""interactions"": """",
@@ -241,67 +196,12 @@ public partial class @InputSystem_Actions: IInputActionCollection2, IDisposable
                 },
                 {
                     ""name"": """",
-                    ""id"": ""137d5e62-c4fb-439c-9631-6422e5cbcb3c"",
-                    ""path"": ""<Gamepad>/leftShoulder"",
-                    ""interactions"": """",
-                    ""processors"": """",
-                    ""groups"": """",
-                    ""action"": ""MoveToLeft"",
-                    ""isComposite"": false,
-                    ""isPartOfComposite"": false
-                },
-                {
-                    ""name"": """",
-                    ""id"": ""857c59ea-71a9-446c-8d46-920bf2b98232"",
-                    ""path"": ""<Gamepad>/rightShoulder"",
-                    ""interactions"": """",
-                    ""processors"": """",
-                    ""groups"": """",
-                    ""action"": ""MoveToRight"",
-                    ""isComposite"": false,
-                    ""isPartOfComposite"": false
-                },
-                {
-                    ""name"": """",
-                    ""id"": ""32ca4e71-9b07-47f0-9de2-ee5968b2b749"",
-                    ""path"": ""<Gamepad>/buttonWest"",
-                    ""interactions"": """",
-                    ""processors"": """",
-                    ""groups"": """",
-                    ""action"": ""TopLeft"",
-                    ""isComposite"": false,
-                    ""isPartOfComposite"": false
-                },
-                {
-                    ""name"": """",
                     ""id"": ""cb223cca-0067-436f-9947-afd9d16c865f"",
                     ""path"": ""<Gamepad>/buttonSouth"",
                     ""interactions"": """",
                     ""processors"": """",
                     ""groups"": """",
                     ""action"": ""BottomLeft"",
-                    ""isComposite"": false,
-                    ""isPartOfComposite"": false
-                },
-                {
-                    ""name"": """",
-                    ""id"": ""1a12535e-be26-42ad-9d94-68767fc7e038"",
-                    ""path"": ""<Gamepad>/buttonEast"",
-                    ""interactions"": """",
-                    ""processors"": """",
-                    ""groups"": """",
-                    ""action"": ""BottomRight"",
-                    ""isComposite"": false,
-                    ""isPartOfComposite"": false
-                },
-                {
-                    ""name"": """",
-                    ""id"": ""805c46f4-7945-4292-aaff-863f85cbc9cb"",
-                    ""path"": ""<Gamepad>/buttonNorth"",
-                    ""interactions"": ""Hold(duration=2,pressPoint=2)"",
-                    ""processors"": """",
-                    ""groups"": """",
-                    ""action"": ""TopRight"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
                 }
@@ -904,12 +804,7 @@ public partial class @InputSystem_Actions: IInputActionCollection2, IDisposable
         m_Player_MoveWeapon = m_Player.FindAction("MoveWeapon", throwIfNotFound: true);
         m_Player_Defensive = m_Player.FindAction("Defensive", throwIfNotFound: true);
         m_Player_Offensive = m_Player.FindAction("Offensive", throwIfNotFound: true);
-        m_Player_MoveToLeft = m_Player.FindAction("MoveToLeft", throwIfNotFound: true);
-        m_Player_MoveToRight = m_Player.FindAction("MoveToRight", throwIfNotFound: true);
-        m_Player_TopLeft = m_Player.FindAction("TopLeft", throwIfNotFound: true);
         m_Player_BottomLeft = m_Player.FindAction("BottomLeft", throwIfNotFound: true);
-        m_Player_BottomRight = m_Player.FindAction("BottomRight", throwIfNotFound: true);
-        m_Player_TopRight = m_Player.FindAction("TopRight", throwIfNotFound: true);
         // UI
         m_UI = asset.FindActionMap("UI", throwIfNotFound: true);
         m_UI_Navigate = m_UI.FindAction("Navigate", throwIfNotFound: true);
@@ -1007,12 +902,7 @@ public partial class @InputSystem_Actions: IInputActionCollection2, IDisposable
     private readonly InputAction m_Player_MoveWeapon;
     private readonly InputAction m_Player_Defensive;
     private readonly InputAction m_Player_Offensive;
-    private readonly InputAction m_Player_MoveToLeft;
-    private readonly InputAction m_Player_MoveToRight;
-    private readonly InputAction m_Player_TopLeft;
     private readonly InputAction m_Player_BottomLeft;
-    private readonly InputAction m_Player_BottomRight;
-    private readonly InputAction m_Player_TopRight;
     /// <summary>
     /// Provides access to input actions defined in input action map "Player".
     /// </summary>
@@ -1041,29 +931,9 @@ public partial class @InputSystem_Actions: IInputActionCollection2, IDisposable
         /// </summary>
         public InputAction @Offensive => m_Wrapper.m_Player_Offensive;
         /// <summary>
-        /// Provides access to the underlying input action "Player/MoveToLeft".
-        /// </summary>
-        public InputAction @MoveToLeft => m_Wrapper.m_Player_MoveToLeft;
-        /// <summary>
-        /// Provides access to the underlying input action "Player/MoveToRight".
-        /// </summary>
-        public InputAction @MoveToRight => m_Wrapper.m_Player_MoveToRight;
-        /// <summary>
-        /// Provides access to the underlying input action "Player/TopLeft".
-        /// </summary>
-        public InputAction @TopLeft => m_Wrapper.m_Player_TopLeft;
-        /// <summary>
         /// Provides access to the underlying input action "Player/BottomLeft".
         /// </summary>
         public InputAction @BottomLeft => m_Wrapper.m_Player_BottomLeft;
-        /// <summary>
-        /// Provides access to the underlying input action "Player/BottomRight".
-        /// </summary>
-        public InputAction @BottomRight => m_Wrapper.m_Player_BottomRight;
-        /// <summary>
-        /// Provides access to the underlying input action "Player/TopRight".
-        /// </summary>
-        public InputAction @TopRight => m_Wrapper.m_Player_TopRight;
         /// <summary>
         /// Provides access to the underlying input action map instance.
         /// </summary>
@@ -1102,24 +972,9 @@ public partial class @InputSystem_Actions: IInputActionCollection2, IDisposable
             @Offensive.started += instance.OnOffensive;
             @Offensive.performed += instance.OnOffensive;
             @Offensive.canceled += instance.OnOffensive;
-            @MoveToLeft.started += instance.OnMoveToLeft;
-            @MoveToLeft.performed += instance.OnMoveToLeft;
-            @MoveToLeft.canceled += instance.OnMoveToLeft;
-            @MoveToRight.started += instance.OnMoveToRight;
-            @MoveToRight.performed += instance.OnMoveToRight;
-            @MoveToRight.canceled += instance.OnMoveToRight;
-            @TopLeft.started += instance.OnTopLeft;
-            @TopLeft.performed += instance.OnTopLeft;
-            @TopLeft.canceled += instance.OnTopLeft;
             @BottomLeft.started += instance.OnBottomLeft;
             @BottomLeft.performed += instance.OnBottomLeft;
             @BottomLeft.canceled += instance.OnBottomLeft;
-            @BottomRight.started += instance.OnBottomRight;
-            @BottomRight.performed += instance.OnBottomRight;
-            @BottomRight.canceled += instance.OnBottomRight;
-            @TopRight.started += instance.OnTopRight;
-            @TopRight.performed += instance.OnTopRight;
-            @TopRight.canceled += instance.OnTopRight;
         }
 
         /// <summary>
@@ -1143,24 +998,9 @@ public partial class @InputSystem_Actions: IInputActionCollection2, IDisposable
             @Offensive.started -= instance.OnOffensive;
             @Offensive.performed -= instance.OnOffensive;
             @Offensive.canceled -= instance.OnOffensive;
-            @MoveToLeft.started -= instance.OnMoveToLeft;
-            @MoveToLeft.performed -= instance.OnMoveToLeft;
-            @MoveToLeft.canceled -= instance.OnMoveToLeft;
-            @MoveToRight.started -= instance.OnMoveToRight;
-            @MoveToRight.performed -= instance.OnMoveToRight;
-            @MoveToRight.canceled -= instance.OnMoveToRight;
-            @TopLeft.started -= instance.OnTopLeft;
-            @TopLeft.performed -= instance.OnTopLeft;
-            @TopLeft.canceled -= instance.OnTopLeft;
             @BottomLeft.started -= instance.OnBottomLeft;
             @BottomLeft.performed -= instance.OnBottomLeft;
             @BottomLeft.canceled -= instance.OnBottomLeft;
-            @BottomRight.started -= instance.OnBottomRight;
-            @BottomRight.performed -= instance.OnBottomRight;
-            @BottomRight.canceled -= instance.OnBottomRight;
-            @TopRight.started -= instance.OnTopRight;
-            @TopRight.performed -= instance.OnTopRight;
-            @TopRight.canceled -= instance.OnTopRight;
         }
 
         /// <summary>
@@ -1490,47 +1330,12 @@ public partial class @InputSystem_Actions: IInputActionCollection2, IDisposable
         /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
         void OnOffensive(InputAction.CallbackContext context);
         /// <summary>
-        /// Method invoked when associated input action "MoveToLeft" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
-        /// </summary>
-        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
-        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
-        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
-        void OnMoveToLeft(InputAction.CallbackContext context);
-        /// <summary>
-        /// Method invoked when associated input action "MoveToRight" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
-        /// </summary>
-        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
-        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
-        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
-        void OnMoveToRight(InputAction.CallbackContext context);
-        /// <summary>
-        /// Method invoked when associated input action "TopLeft" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
-        /// </summary>
-        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
-        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
-        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
-        void OnTopLeft(InputAction.CallbackContext context);
-        /// <summary>
         /// Method invoked when associated input action "BottomLeft" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
         /// </summary>
         /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
         /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
         /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
         void OnBottomLeft(InputAction.CallbackContext context);
-        /// <summary>
-        /// Method invoked when associated input action "BottomRight" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
-        /// </summary>
-        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
-        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
-        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
-        void OnBottomRight(InputAction.CallbackContext context);
-        /// <summary>
-        /// Method invoked when associated input action "TopRight" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
-        /// </summary>
-        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
-        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
-        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
-        void OnTopRight(InputAction.CallbackContext context);
     }
     /// <summary>
     /// Interface to implement callback methods for all input action callbacks associated with input actions defined by "UI" which allows adding and removing callbacks.

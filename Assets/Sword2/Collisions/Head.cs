@@ -1,72 +1,15 @@
 using UnityEngine;
-using UnityEngine.VFX;
-using System.Collections;
 
-public class Head : CollisionManager
+public class Head : Hit
 {
-    [SerializeField] VisualEffect blood;
-    [SerializeField] SwordController controller;
-    [SerializeField] GameObject joint;
-    [SerializeField] float health;
-
-    private Rigidbody rb;
-
-    void Start() { collisionType = collisionTypes.limb; reboundTimer = 0.025f; blood.SetBool("Start", false); rb = joint.GetComponent<Rigidbody>(); }
-
-    public override void HandleCollisionEnter(Collision hit)
+    public override void HandleHit(Collision hit)
     {
-        CollisionManager otherManager = hit.gameObject.GetComponent<CollisionManager>();
-
-        switch (otherManager.collisionType)
-        {
-            case collisionTypes.sword:
-                health -= otherManager.gameObject.GetComponent<Sword2>().damage;
-                if (health < 0)
-                    Sever();
-                break;
-            case collisionTypes.shield:
-                Debug.Log("shield");
-                break;
-            case collisionTypes.limb:
-                Debug.Log("limb");
-                break;
-            default:
-                break;
-        }
+        if (GetHealth() <= 0)
+            Sever();
     }
 
-    public override void HandleCollisionStay(Collision hit)
+    public override void DamageArmour()
     {
-        CollisionManager otherManager = hit.gameObject.GetComponent<CollisionManager>();
-
-        switch (otherManager.collisionType)
-        {
-            case collisionTypes.sword:
-                break;
-            case collisionTypes.shield:
-                break;
-            case collisionTypes.limb:
-                break;
-            default:
-                break;
-        }
-    }
-
-    public override void HandleCollisionExit(Collision hit)
-    {
-    }
-
-    private void Sever()
-    {
-        joint.transform.parent = null;
-        rb.constraints = RigidbodyConstraints.None;
-        blood.SetBool("Start", true); 
-        StartCoroutine(Die(1f));
-    }
-
-    IEnumerator Die(float delay)
-    {
-        yield return new WaitForSeconds(delay);
-        controller.SetState(SwordController.States.dead);
+        armourRb.constraints = RigidbodyConstraints.None;
     }
 }

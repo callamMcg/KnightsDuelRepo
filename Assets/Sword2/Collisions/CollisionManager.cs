@@ -5,7 +5,7 @@ public abstract class CollisionManager : MonoBehaviour
     //State Machine to handle collision types
     public enum collisionTypes
     {
-        sword, shield, limb
+        sword, shield, limb, armour
     }
     public collisionTypes collisionType;
 
@@ -17,7 +17,6 @@ public abstract class CollisionManager : MonoBehaviour
     public abstract void HandleCollisionEnter(Collision hit);
     public abstract void HandleCollisionStay(Collision hit);
     public abstract void HandleCollisionExit(Collision hit);
-
 
     private CollisionManager hit;
 

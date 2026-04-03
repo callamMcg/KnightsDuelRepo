@@ -13,7 +13,8 @@ public class SwordStance : ScriptableObject
     [SerializeField] float force;
     [SerializeField] float damage;
     [SerializeField] float speed;
-    [SerializeField] float staminaDrain;
+    [SerializeField] float swingCost = 2;
+    [SerializeField] float staminaCooldown = 0.5f;
 
     //Get functions
     public MovingLimbObj GetLShoulderMovement() { return lShoulder; }
@@ -25,5 +26,6 @@ public class SwordStance : ScriptableObject
     public float GetForce() { return force; }
     public float GetDamage() { return damage; }
     public float GetSpeed() { return speed; }
-    public float GetStaminaDrain() { return staminaDrain; }
+    public float GetSwingCost() { return swingCost; }
+    public float GetStaminaCooldown() { return staminaCooldown; }
 }
