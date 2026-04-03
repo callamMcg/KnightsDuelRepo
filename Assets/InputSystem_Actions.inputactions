@@ -43,54 +43,9 @@
                     "initialStateCheck": false
                 },
                 {
-                    "name": "MoveToLeft",
-                    "type": "Button",
-                    "id": "22a50b41-49b7-4e22-b602-3913abeeef00",
-                    "expectedControlType": "",
-                    "processors": "",
-                    "interactions": "",
-                    "initialStateCheck": false
-                },
-                {
-                    "name": "MoveToRight",
-                    "type": "Button",
-                    "id": "1a0b0eac-0b73-4798-93d5-dc2337cc7e3f",
-                    "expectedControlType": "",
-                    "processors": "",
-                    "interactions": "",
-                    "initialStateCheck": false
-                },
-                {
-                    "name": "TopLeft",
-                    "type": "Button",
-                    "id": "a17d5734-b06c-4b5b-82b0-6b10f0fec44a",
-                    "expectedControlType": "",
-                    "processors": "",
-                    "interactions": "",
-                    "initialStateCheck": false
-                },
-                {
                     "name": "BottomLeft",
                     "type": "Button",
                     "id": "1ac59d38-7f57-4cf1-961e-60ba6d1b0724",
-                    "expectedControlType": "",
-                    "processors": "",
-                    "interactions": "",
-                    "initialStateCheck": false
-                },
-                {
-                    "name": "BottomRight",
-                    "type": "Button",
-                    "id": "7f7939a9-5cb7-41cb-a80b-e9906e44fc51",
-                    "expectedControlType": "",
-                    "processors": "",
-                    "interactions": "",
-                    "initialStateCheck": false
-                },
-                {
-                    "name": "TopRight",
-                    "type": "Button",
-                    "id": "32e2c6cd-04a8-4e27-aa87-6406975359b1",
                     "expectedControlType": "",
                     "processors": "",
                     "interactions": "",
@@ -155,67 +110,12 @@
                 },
                 {
                     "name": "",
-                    "id": "137d5e62-c4fb-439c-9631-6422e5cbcb3c",
-                    "path": "<Gamepad>/leftShoulder",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": "",
-                    "action": "MoveToLeft",
-                    "isComposite": false,
-                    "isPartOfComposite": false
-                },
-                {
-                    "name": "",
-                    "id": "857c59ea-71a9-446c-8d46-920bf2b98232",
-                    "path": "<Gamepad>/rightShoulder",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": "",
-                    "action": "MoveToRight",
-                    "isComposite": false,
-                    "isPartOfComposite": false
-                },
-                {
-                    "name": "",
-                    "id": "32ca4e71-9b07-47f0-9de2-ee5968b2b749",
-                    "path": "<Gamepad>/buttonWest",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": "",
-                    "action": "TopLeft",
-                    "isComposite": false,
-                    "isPartOfComposite": false
-                },
-                {
-                    "name": "",
                     "id": "cb223cca-0067-436f-9947-afd9d16c865f",
                     "path": "<Gamepad>/buttonSouth",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
                     "action": "BottomLeft",
-                    "isComposite": false,
-                    "isPartOfComposite": false
-                },
-                {
-                    "name": "",
-                    "id": "1a12535e-be26-42ad-9d94-68767fc7e038",
-                    "path": "<Gamepad>/buttonEast",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": "",
-                    "action": "BottomRight",
-                    "isComposite": false,
-                    "isPartOfComposite": false
-                },
-                {
-                    "name": "",
-                    "id": "805c46f4-7945-4292-aaff-863f85cbc9cb",
-                    "path": "<Gamepad>/buttonNorth",
-                    "interactions": "Hold(duration=2,pressPoint=2)",
-                    "processors": "",
-                    "groups": "",
-                    "action": "TopRight",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }

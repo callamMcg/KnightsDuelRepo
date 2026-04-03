@@ -1,5 +1,7 @@
 using UnityEngine;
+using System.Collections;
 using UnityEngine.InputSystem;
+using UnityEngine.SceneManagement;
 
 public class SwordController : MonoBehaviour
 {
@@ -22,12 +24,12 @@ public class SwordController : MonoBehaviour
     private Vector2 swordMovement;
 
     //Hit Boxes
-    [SerializeField] Head helm;
-    [SerializeField] Body brestPlate;
-    [SerializeField] Limb lShoulderPlate;
-    [SerializeField] Limb lBracer;
-    [SerializeField] Limb rShoulderPlate;
-    [SerializeField] Limb rBracer;
+    [SerializeField] Armour helm;
+    [SerializeField] Armour brestPlate;
+    [SerializeField] Armour rShoulderPlate;
+    [SerializeField] Armour rBracer;
+    [SerializeField] Armour lShoulderPlate;
+    [SerializeField] Armour lBracer;
 
     //Moving Limbs
     [SerializeField] MovingLimb rShoulder;
@@ -96,7 +98,7 @@ public class SwordController : MonoBehaviour
 
     //Set Function
     public void SetControl(bool inControl = true) { controlling = inControl; }
-    public void SetFocus(GameObject newFocus) { focus = newFocus; Debug.Log(focus.name); }
+    public void SetFocus(GameObject newFocus) { focus = newFocus; }
     public void TakeDamage(float damage) { health -= damage; if (health < 0) SetState(States.dead); }
     public void LoseStamina(float loss) { stamina -= loss; staminaTimer = staminaCooldown; if (stamina < stats.GetMinStamina()) SetStance(Stances.tired); }
 
@@ -117,6 +119,7 @@ public class SwordController : MonoBehaviour
                 ManageLimbMovements(defensiveStance);
                 break;
             case Stances.topLeft:
+                Debug.Log("TopLeft");
                 ManageLimbMovements(topLeftStance);
                 break;
             case Stances.topRight:
@@ -153,18 +156,19 @@ public class SwordController : MonoBehaviour
             case States.fighting:
                 if (enemy != null)
                     SetFocus(enemy.gameObject);
-                if (stance == Stances.bottomLeft) SetStance(Stances.basic);
+                if (stance == Stances.bottomLeft) SetStance(Stances.basic); 
                 break;
             case States.rebounding:
                 break;
             case States.dead:
                 health = 0;
+                StartCoroutine(Dying());
+                if (bodyAngle == Vector3.zero) bodyAngle = transform.rotation.eulerAngles + Vector3.right * -90;
                 enemy.SetState(States.won);
                 break;
             case States.won:
                 if (king != null)
-                    SetFocus(king);
-                SetStance(Stances.bottomLeft);
+                    StartCoroutine(Winning());
                 break;
         }
     }
@@ -186,6 +190,7 @@ public class SwordController : MonoBehaviour
                 readyTimer = Mathf.Clamp(readyTimer, -0.1f, readyTimerMax);
                 RotateRight(weaponInput);
                 RotateLeft(weaponInput);
+                gameMode.StartRecording();
                 break;
             
             case States.fighting:
@@ -268,27 +273,31 @@ public class SwordController : MonoBehaviour
     }
 
     //Smoothly move towards the target and, if near the target, stop stepping
-    void MoveBody() 
+    void MoveBody()
     {
-        transform.position = Vector3.Lerp(transform.position, targetPosition, stats.GetStepSpeed() * Time.deltaTime); 
-        if ((transform.position - targetPosition).magnitude < 0.1f) stepping = false;
+            transform.position = Vector3.Lerp(transform.position, targetPosition, stats.GetStepSpeed() * Time.deltaTime);
+            if ((transform.position - targetPosition).magnitude < 0.1f) stepping = false;
     }
 
+    void DeadBody()
+    {
+        transform.rotation = Quaternion.Lerp(transform.rotation, Quaternion.Euler(bodyAngle), Time.deltaTime);
+    }
     void MoveFocus()
     {
-
-            look = Vector3.Lerp(look, focus.transform.position, stats.GetLookSpeed() * Time.deltaTime); ;
-            look.y = transform.position.y;
-            transform.LookAt(look);
+        look = Vector3.Lerp(look, focus.transform.position, stats.GetLookSpeed() * Time.deltaTime); ;
+        look.y = transform.position.y;
+        transform.LookAt(look);
     }
 
     //Stop limb rotation and rebound off of something
     public void Rebound(Vector3 normal, float coefficiency, float time, bool right, bool left)
     {
+        SetState(States.rebounding);
+
+        if (state != States.rebounding) return;
         SetControl(false);
 
-        SetState(States.rebounding);
-        
         Vector3 relativeNormal = transform.TransformDirection(normal);
         reboundInput = new Vector2(relativeNormal.x, relativeNormal.y) * coefficiency;
 
@@ -307,17 +316,26 @@ public class SwordController : MonoBehaviour
             SetStance(Stances.basic);
     }
 
-    void Die()
+    IEnumerator Dying()
     {
-        transform.rotation = Quaternion.Lerp(transform.rotation, Quaternion.Euler(bodyAngle), 1 * Time.deltaTime);
-    }
-
-
-    IEnumerator Die(float delay)
-    {
-        yield return new WaitForSeconds(3);
+        yield return new WaitForSeconds(6);
         gameMode.EndGame();
     }
+
+    IEnumerator Winning()
+    {
+        Debug.Log("Winning");
+        SetStance(Stances.topRight);
+        yield return new WaitForSeconds(2);
+        SetFocus(king);
+        Debug.Log("Bow");
+        yield return new WaitForSeconds(2);
+        SetStance(Stances.bottomLeft);
+    }
+
+
+
+
 
 
     //-------------INPUT METHODS------------\\
@@ -331,10 +349,9 @@ public class SwordController : MonoBehaviour
     //Change to the right stance
     public void OnOffensive(InputAction.CallbackContext action) { HandleStanceChange(action, Stances.offensive); }
     public void OnDefensive(InputAction.CallbackContext action) { HandleStanceChange(action, Stances.defensive); }
-    public void OnTopLeft(InputAction.CallbackContext action) { HandleStanceChange(action, Stances.topLeft); }
-    public void OnTopRight(InputAction.CallbackContext action) { HandleStanceChange(action, Stances.topRight); }
-    public void OnBottomLeft(InputAction.CallbackContext action) { HandleStanceChange(action, Stances.bottomLeft); }
-    public void OnBottomRight(InputAction.CallbackContext action) { HandleStanceChange(action, Stances.bottomRight); }
+
+    //Restart Game
+    public void OnBottomLeft(InputAction.CallbackContext action) { if((state == States.dead || state == States.won) && action.performed) SceneManager.LoadScene("Menu"); }
 
 
 
@@ -357,26 +374,22 @@ public class SwordController : MonoBehaviour
     {
         if (state == States.dead)
         {
-            if(bodyAngle == Vector3.zero) bodyAngle = transform.rotation.eulerAngles + Vector3.right * -90;
-            Die();
+            DeadBody();
             return;
         }
 
-
+        MoveFocus();
         RotateLimbs();
 
-        if (state == States.won && stance != Stances.bottomLeft)
-        {
-            SetFocus(king);
-            SetStance(Stances.bottomLeft);
-        }
+        if (state == States.won )
+            return;
+
 
         if (readyTimer > 0 && state != States.ready)
             SetState(States.ready);
         if (stepping)
             MoveBody();
 
-        MoveFocus();
 
         RegainStamina();
 

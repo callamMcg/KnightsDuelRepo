@@ -18,9 +18,11 @@ public abstract class Hit : CollisionManager
 
     void Start() 
     { 
-        collisionType = collisionTypes.limb; 
-        reboundTimer = 0.025f; blood.SetBool("Start", false); 
-        rb = joint.GetComponent<Rigidbody>();
+        reboundTimer = 0.025f; 
+        if(blood != null)
+            blood.SetBool("Start", false);
+        if(joint != null)
+            rb = joint.GetComponent<Rigidbody>();
         health = maxHealth;
         armour = maxArmour;
     }
@@ -31,17 +33,16 @@ public abstract class Hit : CollisionManager
     public abstract void HandleHit(Collision hit);
     public abstract void DamageArmour();
 
-    public override bool FriendlyFire(SwordController attacker) { return true; }
 
     public override void HandleCollisionEnter(Collision hit)
     {
-        CollisionManager otherManager = hit.gameObject.GetComponent<CollisionManager>();
-        if(otherManager.collisionType == collisionTypes.sword)
-        {
-            float damage = hit.gameObject.GetComponent<Sword2>().GetDamage();
-            CalculateDamage(damage);
-            HandleHit(hit);
-        }
+        //CollisionManager otherManager = hit.gameObject.GetComponent<CollisionManager>();
+        //if(otherManager.collisionType == collisionTypes.sword && hit != null)
+        //{
+        //    float damage = hit.gameObject.GetComponent<Sword2>().GetDamage();
+        //    CalculateDamage(damage);
+        //    HandleHit(hit);
+        //}
     }
 
     public override void HandleCollisionStay(Collision hit)

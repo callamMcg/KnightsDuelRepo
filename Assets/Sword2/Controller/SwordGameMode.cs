@@ -2,20 +2,23 @@ using UnityEngine;
 
 public class SwordGameMode : MonoBehaviour
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    [SerializeField] CameraManager replayCam;
+    [SerializeField] GameObject replayView;
+    [SerializeField] CameraManager cameraManager;
+
+    public void EndGame()
     {
-        
+        replayView.SetActive(true);
+        replayCam.StopRecording();
+        replayCam.StartPlayback();
     }
 
-    // Update is called once per frame
-    void Update()
+    public void StartRecording()
     {
-        
-    }
-
-    public void Win(SwordController winner)
-    {
-        Debug.Log("Winner");
+        if (!cameraManager.isRecording)
+        {
+            Debug.Log("recording");
+            cameraManager.StartRecording();
+        }
     }
 }
