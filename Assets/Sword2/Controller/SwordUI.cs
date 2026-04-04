@@ -15,6 +15,7 @@ public class SwordUI : MonoBehaviour
     [SerializeField] GameObject staminaSignalUI;
     [SerializeField] GameObject winUI;
     [SerializeField] GameObject loseUI;
+    [SerializeField] GameObject getReadyUI;
 
     //Controller
     SwordController controller;
@@ -48,6 +49,9 @@ public class SwordUI : MonoBehaviour
 
         if(controller.GetHealth() <= 0)
             SetUI(Screens.lose);
+
+        if(!controller.sheathed)
+            getReadyUI.SetActive(false);
     }
 
     float alpha = 0;

@@ -14,12 +14,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SwordFighterStats
   maxHealth: 100
   maxStamina: 200
-  minStamina: 25
-  staminaRechargeRate: 40
+  minStamina: 20
+  staminaRechargeRate: 50
   staminaRechargeBuffer: 0.2
   swingCost: 10
   swingThreshold: 0.75
-  stepDistance: 1
-  stepSpeed: 3
-  stepCost: 2.5
-  lookSpeed: 0.5
+  stepDistance: 1.5
+  stepSpeed: 5
+  stepCost: 1
+  lookSpeed: 10
