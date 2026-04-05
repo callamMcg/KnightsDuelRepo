@@ -28,7 +28,7 @@ public class CameraManager : MonoBehaviour
 
     public void StopRecording()
     {
-        for (int i = 0; i < 50 * 2; i++)
+        for (int i = 0; i < 50; i++)
             frames.RemoveAt(frames.Count - (i + 1));
         isRecording = false;
     }
@@ -39,7 +39,7 @@ public class CameraManager : MonoBehaviour
         transform.LookAt(look);
         if (isRecording)
             frames.Add(CaptureFrame());
-        if (frames.Count > 50 * 25)
+        if (frames.Count > 50 * 11)
             frames.RemoveAt(0);
     }
 

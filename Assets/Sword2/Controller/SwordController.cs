@@ -9,7 +9,10 @@ public class SwordController : MonoBehaviour
 
     //Stats Object
     [SerializeField] SwordFighterStats stats;
-    
+
+    //UI Assignment
+    [SerializeField] Canvas UI;
+
     //Game World References
     [SerializeField] SwordGameMode gameMode;
     [SerializeField] SwordController enemy;
@@ -59,6 +62,8 @@ public class SwordController : MonoBehaviour
     private bool lRebound;
     [SerializeField] float readyTimerMax;
     private float readyTimer = 0;
+    private float swordSpeed;
+    public bool sheathed = true;
 
     //Body
     [SerializeField] GameObject body;
@@ -154,6 +159,7 @@ public class SwordController : MonoBehaviour
                     SetFocus(king);
                 break;
             case States.fighting:
+                if (sheathed) sheathed = false;
                 if (enemy != null)
                     SetFocus(enemy.gameObject);
                 if (stance == Stances.bottomLeft) SetStance(Stances.basic); 
@@ -196,8 +202,8 @@ public class SwordController : MonoBehaviour
             case States.fighting:
                 if (weaponInput.x < 0) sword.SetForceDirection(Vector3.right * -1);
                 else sword.SetForceDirection(Vector3.right);
-                RotateRight(weaponInput);
-                RotateLeft(weaponInput);
+                RotateRight(weaponInput * swordSpeed);
+                RotateLeft(weaponInput * swordSpeed);
                 break;
             
             case States.rebounding:
@@ -261,6 +267,7 @@ public class SwordController : MonoBehaviour
         sword.SetDamage(newStance.GetDamage());
         swingCost = newStance.GetSwingCost();
         staminaCooldown = newStance.GetStaminaCooldown();
+        swordSpeed = newStance.GetSpeed();
     }
 
     //Set the target position to match the direction of the input at the size of the characters step distance relative to the player
@@ -350,8 +357,12 @@ public class SwordController : MonoBehaviour
     public void OnOffensive(InputAction.CallbackContext action) { HandleStanceChange(action, Stances.offensive); }
     public void OnDefensive(InputAction.CallbackContext action) { HandleStanceChange(action, Stances.defensive); }
 
+    float resetTimer = 0;
     //Restart Game
-    public void OnBottomLeft(InputAction.CallbackContext action) { if((state == States.dead || state == States.won) && action.performed) SceneManager.LoadScene("Menu"); }
+    public void OnBottomLeft(InputAction.CallbackContext action) 
+    { 
+        if ((state == States.dead || state == States.won) && action.performed) SceneManager.LoadScene("Menu");
+    }
 
 
 
