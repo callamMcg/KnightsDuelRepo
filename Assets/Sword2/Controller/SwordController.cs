@@ -351,12 +351,7 @@ public class SwordController : MonoBehaviour
         SetStance(Stances.bottomLeft);
     }
 
-
-
-
-
-
-    //-------------INPUT METHODS------------\\
+    //-----------------------INPUT METHODS----------------------\\
 
     //Change the weapon input
     public void OnMoveWeapon(InputAction.CallbackContext action) { weaponInput = action.ReadValue<Vector2>(); }
@@ -374,7 +369,7 @@ public class SwordController : MonoBehaviour
 
 
 
-    //-------------UNITY METHODS------------\\
+    //-----------------------UNITY METHODS------------\\
     void Awake()
     {
         SetState(States.ready);
@@ -402,15 +397,11 @@ public class SwordController : MonoBehaviour
         if (state == States.won )
             return;
 
-
         if (readyTimer > 0 && state != States.ready)
             SetState(States.ready);
         if (stepping)
             MoveBody();
 
-
         RegainStamina();
-
-        
     }
 }

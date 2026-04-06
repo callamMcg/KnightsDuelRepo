@@ -10419,7 +10419,7 @@ MonoBehaviour:
   right: {fileID: 1708839905}
   level: Jousting
   controller: {fileID: 2013875284}
-  menu: 1
+  menu: 4
 --- !u!4 &929347307 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 4795912466797668068, guid: c60d61773c407db4f9224e806a8bbb6b, type: 3}
