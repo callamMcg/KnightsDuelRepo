@@ -104,7 +104,11 @@ public class SwordController : MonoBehaviour
     //Set Function
     public void SetControl(bool inControl = true) { controlling = inControl; }
     public void SetFocus(GameObject newFocus) { focus = newFocus; }
-    public void TakeDamage(float damage) { health -= damage; if (health < 0) SetState(States.dead); }
+    public void TakeDamage(float damage) 
+    { 
+        health -= damage;
+        if (health < 0) SetState(States.dead); 
+    }
     public void LoseStamina(float loss) { stamina -= loss; staminaTimer = staminaCooldown; if (stamina < stats.GetMinStamina()) SetStance(Stances.tired); }
 
     //State Change Function
@@ -279,6 +283,13 @@ public class SwordController : MonoBehaviour
         LoseStamina(stats.GetStepCost());
     }
 
+    public void Push(Vector3 movement)
+    {
+        movement.y = 0;
+        movement.Normalize();
+        targetPosition = transform.position + movement;
+    }
+
     //Smoothly move towards the target and, if near the target, stop stepping
     void MoveBody()
     {
@@ -357,12 +368,8 @@ public class SwordController : MonoBehaviour
     public void OnOffensive(InputAction.CallbackContext action) { HandleStanceChange(action, Stances.offensive); }
     public void OnDefensive(InputAction.CallbackContext action) { HandleStanceChange(action, Stances.defensive); }
 
-    float resetTimer = 0;
     //Restart Game
-    public void OnBottomLeft(InputAction.CallbackContext action) 
-    { 
-        if ((state == States.dead || state == States.won) && action.performed) SceneManager.LoadScene("Menu");
-    }
+    public void OnBottomLeft(InputAction.CallbackContext action) { if ((state == States.dead || state == States.won) && action.performed) SceneManager.LoadScene("Menu"); }
 
 
 

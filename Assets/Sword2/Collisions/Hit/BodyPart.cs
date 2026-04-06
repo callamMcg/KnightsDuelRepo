@@ -6,6 +6,7 @@ public class BodyPart : Hit2
 {
     [SerializeField] float maxHealth;
     [SerializeField] VisualEffect blood;
+    [SerializeField] GameObject joint;
     private float health;
     private bool exposed;
     private bool severed;
@@ -13,7 +14,7 @@ public class BodyPart : Hit2
 
     private void Start()
     {
-        rb = GetComponent<Rigidbody>();
+        rb = joint.GetComponent<Rigidbody>();
         health = maxHealth;
         blood.SetBool("Start", false);
     }
@@ -27,11 +28,14 @@ public class BodyPart : Hit2
         if(!exposed || severed) return;
         
         health -= sword.GetDamage();
-
+        Debug.Log(sword.GetDamage());
+        controller.TakeDamage(sword.GetDamage());
+        controller.Push(sword.GetForceDirection());
         if (health < 0)
         {
-            rb.constraints = RigidbodyConstraints.None;
-            transform.parent = null;
+            if(rb != null)
+                rb.constraints = RigidbodyConstraints.None;
+            joint.transform.parent = null;
             StartCoroutine(Die());
         }
     }

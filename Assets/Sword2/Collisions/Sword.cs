@@ -27,6 +27,10 @@ public class Sword2 : CollisionManager
         //Debug.Log(s);
         return damage; 
     }
+    public Vector3 GetForceDirection()
+    {
+        return transform.rotation * forceDirection;
+    }
 
     public void SetDamage(float newDamage) { damage = newDamage; }
     private float damage;
