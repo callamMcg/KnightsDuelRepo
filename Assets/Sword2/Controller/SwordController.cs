@@ -350,13 +350,14 @@ public class SwordController : MonoBehaviour
     {
         shaking = true;
         shakeTimer = 0;
+        shakeSize = 0.05f + (0.1f * (1 - GetHealth() / 100));
     }
 
     void Shake()
     {
         eyes.transform.position = eyes.transform.position + Random.insideUnitSphere * shakeSize;
         shakeTimer += Time.deltaTime;
-        if(shakeTimer > 0.1f)
+        if(shakeTimer > 0.15f)
         {
             shaking = false;
             eyes.transform.position = transform.position + eyePos;
