@@ -91,7 +91,8 @@ public class SwordController : MonoBehaviour
     public enum States { ready, fighting, rebounding, dead, won }
     public States state;
 
-
+    //Audio
+    AudioController audioController;
 
 
     //-------------FUNCTIONS------------\\
@@ -113,6 +114,7 @@ public class SwordController : MonoBehaviour
     { 
         health -= damage;
         if (health < 0) SetState(States.dead);
+        audioController.Pain();
     }
     public void LoseStamina(float loss) { stamina -= loss; staminaTimer = staminaCooldown; if (stamina < stats.GetMinStamina()) SetStance(Stances.tired); }
 
@@ -177,6 +179,8 @@ public class SwordController : MonoBehaviour
                 break;
             case States.dead:
                 health = 0;
+                if(!gameMode.head)
+                    audioController.Scream();
                 StartCoroutine(Dying());
                 if (bodyAngle == Vector3.zero) bodyAngle = transform.rotation.eulerAngles + Vector3.right * -90;
                 enemy.SetState(States.won);
@@ -199,7 +203,7 @@ public class SwordController : MonoBehaviour
         switch (state)
         {
             case States.ready:
-                if (readyTimer < 0) { SetState(States.fighting); SetStance(Stances.basic); }
+                if (readyTimer < 0) { SetState(States.fighting); SetStance(Stances.basic); audioController.DrawWeapon(); }
                 else if (weaponInput.y > 0) readyTimer -= Time.deltaTime;
                 else readyTimer += Time.deltaTime;
                 readyTimer = Mathf.Clamp(readyTimer, -0.1f, readyTimerMax);
@@ -282,6 +286,7 @@ public class SwordController : MonoBehaviour
     //Set the target position to match the direction of the input at the size of the characters step distance relative to the player
     void Step(Vector2 movement) 
     { 
+        audioController.Step();
         movement *= stats.GetStepDistance();  
         targetPosition = transform.position + transform.forward * movement.y + transform.right * movement.x; 
         stepping = true;
@@ -290,7 +295,6 @@ public class SwordController : MonoBehaviour
 
     public void Push(Vector3 movement)
     {
-        Debug.Log("push");
         pushed = true;
         movement.y = 0;
         //movement *= 10;
@@ -327,8 +331,9 @@ public class SwordController : MonoBehaviour
         reboundInput = new Vector2(relativeNormal.x, relativeNormal.y) * coefficiency;
 
         reboundTimer = time;
-        rRebound = right;
         lRebound = left;
+        rRebound = right;
+        if (stance == Stances.defensive) lRebound = false;
     }
 
     //Regain stamina if the buffer is over
@@ -358,10 +363,23 @@ public class SwordController : MonoBehaviour
         }
     }
 
+    public void Ting()
+    {
+        audioController.Ting();
+    }
+    public void Clud()
+    {
+        audioController.Clud();
+    }
+    public void MyArm()
+    {
+        audioController.MyArm();
+    }
+
     IEnumerator Dying()
     {
         yield return new WaitForSeconds(6);
-        gameMode.EndGame();
+        //gameMode.EndGame();
     }
 
     IEnumerator Winning()
@@ -370,11 +388,22 @@ public class SwordController : MonoBehaviour
         SetStance(Stances.topRight);
         yield return new WaitForSeconds(2);
         SetFocus(king);
-        Debug.Log("Bow");
-        yield return new WaitForSeconds(2);
+        float timeDelay = audioController.Win();
+        yield return new WaitForSeconds(timeDelay);
         SetStance(Stances.bottomLeft);
+        yield return new WaitForSeconds(timeDelay);
+        gameMode.EndGame();
+
     }
 
+    public void Decapitate()
+    {
+        gameMode.head = true;
+    }
+    public void SeverLimb()
+    {
+        gameMode.arm = true;
+    }
     //-----------------------INPUT METHODS----------------------\\
 
     //Change the weapon input
@@ -396,6 +425,7 @@ public class SwordController : MonoBehaviour
     //-----------------------UNITY METHODS------------\\
     void Awake()
     {
+        audioController = GetComponent<AudioController>();
         SetState(States.ready);
         health = stats.GetMaxHealth();
         stamina = stats.GetMaxStamina();

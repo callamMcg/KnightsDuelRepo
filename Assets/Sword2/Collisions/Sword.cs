@@ -59,21 +59,25 @@ public class Sword2 : CollisionManager
                 sparks.transform.position = hit.contacts[0].point;
                 sparks.transform.rotation = Quaternion.Euler(transform.rotation * forceDirection);
                 sparks.SetBool("Start", true);
+                controller.Ting();
                 break;
             case collisionTypes.shield:
                 wood.transform.position = hit.contacts[0].point;
                 wood.transform.rotation = Quaternion.Euler(transform.rotation * forceDirection);
                 wood.SetBool("Start", true);
+                controller.Clud();
                 break;
             case collisionTypes.limb:
                 blood.transform.position = hit.contacts[0].point;
                 blood.transform.rotation = Quaternion.Euler(transform.rotation * -forceDirection);
-                blood.SetBool("Start", true);
+                if(hit.gameObject.GetComponent<BodyPart>().IsExposed())
+                    blood.SetBool("Start", true);
                 break;
             case collisionTypes.armour:
                 steel.transform.position = hit.contacts[0].point;
                 steel.transform.rotation = Quaternion.Euler(transform.rotation * forceDirection);
                 steel.SetBool("Start", true);
+                controller.Clud();
                 break;
             default:
                 break;
