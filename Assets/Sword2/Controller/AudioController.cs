@@ -22,7 +22,7 @@ public class AudioController : MonoBehaviour
     {
         int ran = Random.Range(0, steps.Length -1);
         feet.clip = steps[ran];
-        //feet.Play();
+        feet.Play();
     }
 
     public void Pain()
