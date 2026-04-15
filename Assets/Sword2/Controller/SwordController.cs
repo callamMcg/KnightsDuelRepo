@@ -93,7 +93,8 @@ public class SwordController : MonoBehaviour
 
     //Audio
     AudioController audioController;
-
+    [SerializeField] CameraManager kingCam;
+    
 
     //-------------FUNCTIONS------------\\
 
@@ -236,6 +237,7 @@ public class SwordController : MonoBehaviour
             case States.won:
                 RotateRight(Vector2.zero);
                 RotateLeft(Vector2.zero);
+                kingCam.ManagePlayback(weaponInput.x);
                 break;
 
             default:
