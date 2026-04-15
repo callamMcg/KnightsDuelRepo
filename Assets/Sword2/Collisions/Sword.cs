@@ -4,6 +4,9 @@ using UnityEngine.VFX;
 public class Sword2 : CollisionManager
 {
     [SerializeField] VisualEffect sparks;
+    [SerializeField] VisualEffect blood;
+    [SerializeField] VisualEffect wood;
+    [SerializeField] VisualEffect steel;
     public SwordController controller;
     private Vector3 forceDirection;
     public void SetForceDirection(Vector3 direction) { forceDirection = direction; }
@@ -23,10 +26,11 @@ public class Sword2 : CollisionManager
 
     public float GetDamage() 
     {
-        //float s = (earlyPos - latePos).magnitude;
-        //Debug.Log(s);
-        return damage; 
+        float s = (earlyPos - latePos).magnitude;
+        s = Mathf.Clamp(s, 0.5f, 2);
+        return damage * s; 
     }
+
     public Vector3 GetForceDirection()
     {
         return transform.rotation * forceDirection;
@@ -35,7 +39,14 @@ public class Sword2 : CollisionManager
     public void SetDamage(float newDamage) { damage = newDamage; }
     private float damage;
 
-    void Start() { collisionType = collisionTypes.sword; reboundTimer = 0.05f; sparks.SetBool("Start", false);}
+    void Start() 
+    { 
+        collisionType = collisionTypes.sword; 
+        sparks.SetBool("Start", false);
+        blood.SetBool("Start", false);
+        wood.SetBool("Start", false);
+        steel.SetBool("Start", false);
+    }
 
     public override void HandleCollisionEnter(Collision hit)
     {
@@ -46,13 +57,23 @@ public class Sword2 : CollisionManager
         {
             case collisionTypes.sword:
                 sparks.transform.position = hit.contacts[0].point;
+                sparks.transform.rotation = Quaternion.Euler(transform.rotation * forceDirection);
                 sparks.SetBool("Start", true);
                 break;
             case collisionTypes.shield:
+                wood.transform.position = hit.contacts[0].point;
+                wood.transform.rotation = Quaternion.Euler(transform.rotation * forceDirection);
+                wood.SetBool("Start", true);
                 break;
             case collisionTypes.limb:
+                blood.transform.position = hit.contacts[0].point;
+                blood.transform.rotation = Quaternion.Euler(transform.rotation * -forceDirection);
+                blood.SetBool("Start", true);
                 break;
             case collisionTypes.armour:
+                steel.transform.position = hit.contacts[0].point;
+                steel.transform.rotation = Quaternion.Euler(transform.rotation * forceDirection);
+                steel.SetBool("Start", true);
                 break;
             default:
                 break;
@@ -69,6 +90,9 @@ public class Sword2 : CollisionManager
     public override void HandleCollisionExit(Collision hit)
     {
         sparks.SetBool("Start", false);
+        blood.SetBool("Start", false);
+        wood.SetBool("Start", false);
+        steel.SetBool("Start", false);
     }
 
 }

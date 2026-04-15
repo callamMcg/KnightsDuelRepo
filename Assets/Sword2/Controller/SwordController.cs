@@ -71,9 +71,13 @@ public class SwordController : MonoBehaviour
     private Vector3 bodyAngle;
 
     //Camera
-    private Camera eyes;
+    [SerializeField] Camera eyes;
     private GameObject focus;
     private Vector3 look;
+    private bool shaking = false;
+    [SerializeField] float shakeSize = 0.05f;
+    private float shakeTimer = 0;
+    private Vector3 eyePos;
 
     //Control logic variables
     private bool controlling;
@@ -108,7 +112,7 @@ public class SwordController : MonoBehaviour
     public void TakeDamage(float damage) 
     { 
         health -= damage;
-        if (health < 0) SetState(States.dead); 
+        if (health < 0) SetState(States.dead);
     }
     public void LoseStamina(float loss) { stamina -= loss; staminaTimer = staminaCooldown; if (stamina < stats.GetMinStamina()) SetStance(Stances.tired); }
 
@@ -337,6 +341,23 @@ public class SwordController : MonoBehaviour
             SetStance(Stances.basic);
     }
 
+    public void StartShake()
+    {
+        shaking = true;
+        shakeTimer = 0;
+    }
+
+    void Shake()
+    {
+        eyes.transform.position = eyes.transform.position + Random.insideUnitSphere * shakeSize;
+        shakeTimer += Time.deltaTime;
+        if(shakeTimer > 0.1f)
+        {
+            shaking = false;
+            eyes.transform.position = transform.position + eyePos;
+        }
+    }
+
     IEnumerator Dying()
     {
         yield return new WaitForSeconds(6);
@@ -379,6 +400,7 @@ public class SwordController : MonoBehaviour
         health = stats.GetMaxHealth();
         stamina = stats.GetMaxStamina();
         readyTimer = readyTimerMax;
+        eyePos = eyes.transform.position - transform.position;
 
         if (king != null)
             SetFocus(king);        
@@ -404,6 +426,8 @@ public class SwordController : MonoBehaviour
             SetState(States.ready);
         if (stepping || pushed)
             MoveBody();
+        if (shaking)
+            Shake();
 
         RegainStamina();
     }
