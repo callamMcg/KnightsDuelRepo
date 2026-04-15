@@ -51,7 +51,7 @@ public class BodyPart : Hit2
     IEnumerator Die()
     {
         blood.SetBool("Start", true);
-        controller.MyArm();
+        if(!head) controller.MyArm();
         yield return new WaitForSeconds(2);
         controller.SetState(SwordController.States.dead);
         yield return new WaitForSeconds(5);
