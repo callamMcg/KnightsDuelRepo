@@ -77,6 +77,7 @@ public class SwordController : MonoBehaviour
 
     //Control logic variables
     private bool controlling;
+    private bool pushed;
     private bool stepping;
     private bool recoiling;
 
@@ -285,8 +286,10 @@ public class SwordController : MonoBehaviour
 
     public void Push(Vector3 movement)
     {
+        Debug.Log("push");
+        pushed = true;
         movement.y = 0;
-        movement.Normalize();
+        //movement *= 10;
         targetPosition = transform.position + movement;
     }
 
@@ -294,7 +297,7 @@ public class SwordController : MonoBehaviour
     void MoveBody()
     {
             transform.position = Vector3.Lerp(transform.position, targetPosition, stats.GetStepSpeed() * Time.deltaTime);
-            if ((transform.position - targetPosition).magnitude < 0.1f) stepping = false;
+            if ((transform.position - targetPosition).magnitude < 0.1f) { stepping = false; pushed = false; }
     }
 
     void DeadBody()
@@ -399,7 +402,7 @@ public class SwordController : MonoBehaviour
 
         if (readyTimer > 0 && state != States.ready)
             SetState(States.ready);
-        if (stepping)
+        if (stepping || pushed)
             MoveBody();
 
         RegainStamina();
