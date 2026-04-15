@@ -1805,6 +1805,10 @@ PrefabInstance:
       propertyPath: m_Color.a
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5528888563587566356, guid: dde18b8944534fc4c91575c9f61bab35, type: 3}
+      propertyPath: m_CullingMask.m_Bits
+      value: 183
+      objectReference: {fileID: 0}
     - target: {fileID: 5729385660404601384, guid: dde18b8944534fc4c91575c9f61bab35, type: 3}
       propertyPath: m_IsActive
       value: 0
@@ -2024,6 +2028,10 @@ PrefabInstance:
     - target: {fileID: 8716454512365157373, guid: dde18b8944534fc4c91575c9f61bab35, type: 3}
       propertyPath: m_AnchorMin.x
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8827493859449425279, guid: dde18b8944534fc4c91575c9f61bab35, type: 3}
+      propertyPath: m_Layer
+      value: 6
       objectReference: {fileID: 0}
     - target: {fileID: 8828893857335117713, guid: dde18b8944534fc4c91575c9f61bab35, type: 3}
       propertyPath: m_AnchorMax.x
@@ -17148,6 +17156,10 @@ PrefabInstance:
       propertyPath: m_UseSpriteMesh
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5528888563587566356, guid: dde18b8944534fc4c91575c9f61bab35, type: 3}
+      propertyPath: m_CullingMask.m_Bits
+      value: 119
+      objectReference: {fileID: 0}
     - target: {fileID: 5729385660404601384, guid: dde18b8944534fc4c91575c9f61bab35, type: 3}
       propertyPath: m_IsActive
       value: 0
@@ -17367,6 +17379,10 @@ PrefabInstance:
     - target: {fileID: 8716454512365157373, guid: dde18b8944534fc4c91575c9f61bab35, type: 3}
       propertyPath: m_AnchorMin.x
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8827493859449425279, guid: dde18b8944534fc4c91575c9f61bab35, type: 3}
+      propertyPath: m_Layer
+      value: 7
       objectReference: {fileID: 0}
     - target: {fileID: 8828893857335117713, guid: dde18b8944534fc4c91575c9f61bab35, type: 3}
       propertyPath: m_AnchorMax.x
