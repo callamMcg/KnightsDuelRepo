@@ -29,6 +29,9 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Sword2/SwordFighting.unity
     guid: b07e4c9ba1560b04c89ac8a365f82a70
+  - enabled: 1
+    path: Assets/Jousting2/Jousting.unity
+    guid: daaa7ef9d27e6ea4ea837b7e6ab5cc00
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   m_UseUCBPForAssetBundles: 0

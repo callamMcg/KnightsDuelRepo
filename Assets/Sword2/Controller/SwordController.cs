@@ -77,6 +77,7 @@ public class SwordController : MonoBehaviour
 
     //Control logic variables
     private bool controlling;
+    private bool pushed;
     private bool stepping;
     private bool recoiling;
 
@@ -104,7 +105,11 @@ public class SwordController : MonoBehaviour
     //Set Function
     public void SetControl(bool inControl = true) { controlling = inControl; }
     public void SetFocus(GameObject newFocus) { focus = newFocus; }
-    public void TakeDamage(float damage) { health -= damage; if (health < 0) SetState(States.dead); }
+    public void TakeDamage(float damage) 
+    { 
+        health -= damage;
+        if (health < 0) SetState(States.dead); 
+    }
     public void LoseStamina(float loss) { stamina -= loss; staminaTimer = staminaCooldown; if (stamina < stats.GetMinStamina()) SetStance(Stances.tired); }
 
     //State Change Function
@@ -279,11 +284,20 @@ public class SwordController : MonoBehaviour
         LoseStamina(stats.GetStepCost());
     }
 
+    public void Push(Vector3 movement)
+    {
+        Debug.Log("push");
+        pushed = true;
+        movement.y = 0;
+        //movement *= 10;
+        targetPosition = transform.position + movement;
+    }
+
     //Smoothly move towards the target and, if near the target, stop stepping
     void MoveBody()
     {
             transform.position = Vector3.Lerp(transform.position, targetPosition, stats.GetStepSpeed() * Time.deltaTime);
-            if ((transform.position - targetPosition).magnitude < 0.1f) stepping = false;
+            if ((transform.position - targetPosition).magnitude < 0.1f) { stepping = false; pushed = false; }
     }
 
     void DeadBody()
@@ -340,12 +354,7 @@ public class SwordController : MonoBehaviour
         SetStance(Stances.bottomLeft);
     }
 
-
-
-
-
-
-    //-------------INPUT METHODS------------\\
+    //-----------------------INPUT METHODS----------------------\\
 
     //Change the weapon input
     public void OnMoveWeapon(InputAction.CallbackContext action) { weaponInput = action.ReadValue<Vector2>(); }
@@ -357,17 +366,13 @@ public class SwordController : MonoBehaviour
     public void OnOffensive(InputAction.CallbackContext action) { HandleStanceChange(action, Stances.offensive); }
     public void OnDefensive(InputAction.CallbackContext action) { HandleStanceChange(action, Stances.defensive); }
 
-    float resetTimer = 0;
     //Restart Game
-    public void OnBottomLeft(InputAction.CallbackContext action) 
-    { 
-        if ((state == States.dead || state == States.won) && action.performed) SceneManager.LoadScene("Menu");
-    }
+    public void OnBottomLeft(InputAction.CallbackContext action) { if ((state == States.dead || state == States.won) && action.performed) SceneManager.LoadScene("Menu"); }
 
 
 
 
-    //-------------UNITY METHODS------------\\
+    //-----------------------UNITY METHODS------------\\
     void Awake()
     {
         SetState(States.ready);
@@ -395,15 +400,11 @@ public class SwordController : MonoBehaviour
         if (state == States.won )
             return;
 
-
         if (readyTimer > 0 && state != States.ready)
             SetState(States.ready);
-        if (stepping)
+        if (stepping || pushed)
             MoveBody();
 
-
         RegainStamina();
-
-        
     }
 }

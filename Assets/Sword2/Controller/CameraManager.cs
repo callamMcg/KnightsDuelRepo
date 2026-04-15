@@ -8,7 +8,7 @@ public class CameraManager : MonoBehaviour
     Camera cam;
     public Transform focus;
     public float delayBetweenFrames = 0.05f;
-    private List<Texture2D> frames = new List<Texture2D>();
+    private Queue<Texture2D> frames = new Queue<Texture2D>();
     public bool isRecording = false;
     private bool isPlaying = false;
     public RawImage display;
@@ -28,8 +28,6 @@ public class CameraManager : MonoBehaviour
 
     public void StopRecording()
     {
-        for (int i = 0; i < 50; i++)
-            frames.RemoveAt(frames.Count - (i + 1));
         isRecording = false;
     }
 
@@ -38,9 +36,10 @@ public class CameraManager : MonoBehaviour
         Vector3 look = focus.transform.position + Vector3.up;
         transform.LookAt(look);
         if (isRecording)
-            frames.Add(CaptureFrame());
-        if (frames.Count > 50 * 11)
-            frames.RemoveAt(0);
+            frames.Enqueue(CaptureFrame());
+
+        while (frames.Count > 50 * 11)
+            frames.Dequeue();
     }
 
     Texture2D CaptureFrame()
@@ -72,10 +71,13 @@ public class CameraManager : MonoBehaviour
     IEnumerator Playback()
     {
         isPlaying = true;
+        Texture2D curFrame;
         for (int i = 0; i < frames.Count; i++)
         {
-            DisplayFrame(frames[i]);
+            curFrame = frames.Dequeue();
+            DisplayFrame(curFrame);
             yield return new WaitForSeconds(delayBetweenFrames);
+            frames.Enqueue(curFrame);
         }
 
         isPlaying = false;

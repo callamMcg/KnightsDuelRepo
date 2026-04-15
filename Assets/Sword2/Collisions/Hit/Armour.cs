@@ -5,6 +5,7 @@ public class Armour : Hit2
     [SerializeField] float maxArmour;
     [SerializeField] float armourStrength;
     [SerializeField] BodyPart body;
+    [SerializeField] bool breakable = true;
     private float armour;
     private Rigidbody rb;
 
@@ -16,15 +17,20 @@ public class Armour : Hit2
 
     public override void HandleHit(Sword2 sword)
     {
+        float dmg = sword.GetDamage() / armourStrength;
         armour -= sword.GetDamage() / armourStrength;
-        if(armour < 0)
+        controller.Push(sword.GetForceDirection());
+
+        armour = Mathf.Clamp(armour, 0, maxArmour);
+
+        if (armour <= 0 && breakable)
         {
             transform.parent = null;
             rb.constraints = RigidbodyConstraints.None;
             body.Expose();
         }
         if(armour / maxArmour < 0.5f)
-            controller.TakeDamage(sword.GetDamage() / armourStrength);
+            controller.TakeDamage(dmg * (1 - armour / maxArmour));
     }
 
     public float GetArmourPercent()

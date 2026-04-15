@@ -134,7 +134,7 @@ public partial class @InputSystem_Actions: IInputActionCollection2, IDisposable
                     ""id"": ""1ac59d38-7f57-4cf1-961e-60ba6d1b0724"",
                     ""expectedControlType"": """",
                     ""processors"": """",
-                    ""interactions"": """",
+                    ""interactions"": ""Hold(duration=1,pressPoint=0.5)"",
                     ""initialStateCheck"": false
                 }
             ],

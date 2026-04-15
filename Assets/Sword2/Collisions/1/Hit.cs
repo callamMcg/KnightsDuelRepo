@@ -10,7 +10,7 @@ public abstract class Hit : CollisionManager
     [SerializeField] float maxHealth;
     [SerializeField] float maxArmour;
     public Rigidbody armourRb;
-    private bool severed = false;
+    //private bool severed = false;
     private float health;
     private float armour;
 
@@ -53,16 +53,16 @@ public abstract class Hit : CollisionManager
     {
     }
 
-    public void Sever()
-    {
-        joint.transform.parent = null;
-        if (rb != null) 
-            rb.constraints = RigidbodyConstraints.None;
-        if(blood != null)
-            blood.SetBool("Start", true);
-        StartCoroutine(Die(10));
-        severed = true;
-    }
+    //public void Sever()
+    //{
+    //    joint.transform.parent = null;
+    //    if (rb != null)  
+    //        rb.constraints = RigidbodyConstraints.None;
+    //    if(blood != null)
+    //        blood.SetBool("Start", true);
+    //    StartCoroutine(Die(10));
+    //    severed = true;
+    //}
 
     private void CalculateDamage(float damage)
     {
@@ -74,18 +74,18 @@ public abstract class Hit : CollisionManager
             if (health - damage < 0)
             {
                 health = 0;
-                controller.TakeDamage(damage * 2);
+                //controller.TakeDamage(damage * 2);
             }
             else
             {
-                controller.TakeDamage(damage);
+                //controller.TakeDamage(damage);
                 health -= damage;
             }
         }
         else
         {
             armour -= damage;
-            controller.TakeDamage(damage * (armour / maxArmour));
+            //controller.TakeDamage(damage * (armour / maxArmour));
         }
     }
 
