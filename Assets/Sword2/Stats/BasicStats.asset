@@ -20,6 +20,6 @@ MonoBehaviour:
   swingCost: 10
   swingThreshold: 0.75
   stepDistance: 2
-  stepSpeed: 2
-  stepCost: 10
-  lookSpeed: 10
+  stepSpeed: 4
+  stepCost: 4
+  lookSpeed: 5

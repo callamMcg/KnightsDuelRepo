@@ -16,6 +16,7 @@ public class SwordStance : ScriptableObject
     [SerializeField] float swingCost = 2;
     [SerializeField] float staminaCooldown = 0.5f;
 
+
     //Get functions
     public MovingLimbObj GetLShoulderMovement() { return lShoulder; }
     public MovingLimbObj GetLElbowMovement() { return lElbow; }

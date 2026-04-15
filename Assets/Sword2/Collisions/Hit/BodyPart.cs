@@ -35,7 +35,10 @@ public class BodyPart : Hit2
         if (health < 0)
         {
             if(rb != null)
+            {
                 rb.constraints = RigidbodyConstraints.None;
+                rb.AddForce(sword.GetForceDirection() * sword.GetDamage());
+            }
             joint.transform.parent = null;
             StartCoroutine(Die());
             if (head)

@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e23cc436926f8974e8a9c333052f8f73, type: 3}
+  m_Name: DarkKnightStats
+  m_EditorClassIdentifier: Assembly-CSharp::SwordFighterStats
+  maxHealth: 150
+  maxStamina: 200
+  minStamina: 20
+  staminaRechargeRate: 30
+  staminaRechargeBuffer: 0.2
+  swingCost: 10
+  swingThreshold: 0.75
+  stepDistance: 2
+  stepSpeed: 1
+  stepCost: 20
+  lookSpeed: 1.5

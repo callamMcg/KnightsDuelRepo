@@ -67,6 +67,7 @@ public class SwordController : MonoBehaviour
 
     //Body
     [SerializeField] GameObject body;
+    [SerializeField] float maxDistance;
     private Rigidbody rb;
     private Vector3 bodyAngle;
 
@@ -290,7 +291,11 @@ public class SwordController : MonoBehaviour
     { 
         audioController.Step();
         movement *= stats.GetStepDistance();  
-        targetPosition = transform.position + transform.forward * movement.y + transform.right * movement.x; 
+        if((targetPosition- enemy.transform.position).magnitude < maxDistance)
+            movement.y = Mathf.Clamp(movement.y, -stats.GetStepDistance(), 0);
+        targetPosition = transform.position + transform.forward * movement.y + transform.right * movement.x;
+        targetPosition.z = Mathf.Clamp(targetPosition.z, -4, 11);
+        targetPosition.x = Mathf.Clamp(targetPosition.x, -20, 20);
         stepping = true;
         LoseStamina(stats.GetStepCost());
     }
@@ -299,8 +304,9 @@ public class SwordController : MonoBehaviour
     {
         pushed = true;
         movement.y = 0;
-        //movement *= 10;
         targetPosition = transform.position + movement;
+        targetPosition.z = Mathf.Clamp(targetPosition.z, -4, 11);
+        targetPosition.x = Mathf.Clamp(targetPosition.x, -20, 20);
     }
 
     //Smoothly move towards the target and, if near the target, stop stepping

@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7755b48bc3cc25344a2c58254df0ee01, type: 3}
   m_Name: LShoulder
   m_EditorClassIdentifier: Assembly-CSharp::MovingLimbObj
-  minRot: {x: -10, y: -45, z: 0}
-  maxRot: {x: 0, y: -45, z: 0}
+  minRot: {x: 0, y: -90, z: 0}
+  maxRot: {x: 0, y: -90, z: 0}
   angularV: {x: 10, y: -0.5}
   zRotSpeed: 0
   smoothness: 0.5

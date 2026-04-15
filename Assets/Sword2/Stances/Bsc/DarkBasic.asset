@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 92277f9ef33d2204b9be126c1fe67a9b, type: 3}
+  m_Name: DarkBasic
+  m_EditorClassIdentifier: Assembly-CSharp::SwordStance
+  lShoulder: {fileID: 11400000, guid: ad5946c5b5dc5744bb9da6b8aa8fba5b, type: 2}
+  lElbow: {fileID: 11400000, guid: 3ad2f4949cc1d8a47ba7b9147fb6a8cc, type: 2}
+  lWrist: {fileID: 11400000, guid: db27359d513fbd54c9857933adc41eb4, type: 2}
+  rShoulder: {fileID: 11400000, guid: 30e506a8d77ecaf48959a049dce0ecf4, type: 2}
+  rElbow: {fileID: 11400000, guid: ffb218be0e3543449a0f624679f6cd3c, type: 2}
+  rWrist: {fileID: 11400000, guid: 77aa42ec87b3e9c4bb4e0e58a9606f25, type: 2}
+  force: 3
+  damage: 3
+  speed: 0.75
+  swingCost: 2
+  staminaCooldown: 0.075
