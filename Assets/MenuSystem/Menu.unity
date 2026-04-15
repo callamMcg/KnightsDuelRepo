@@ -6911,7 +6911,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Archery (Under Dev)
+  m_text: "The Black Knight\nVs \nThe Black Knight"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: ea1e1f3059f230a4e9321efb211b4fcb, type: 2}
   m_sharedMaterial: {fileID: -1059224099821129681, guid: ea1e1f3059f230a4e9321efb211b4fcb, type: 2}
@@ -6941,7 +6941,7 @@ MonoBehaviour:
   m_fontSize: 36
   m_fontSizeBase: 36
   m_fontWeight: 400
-  m_enableAutoSizing: 1
+  m_enableAutoSizing: 0
   m_fontSizeMin: 22
   m_fontSizeMax: 80
   m_fontStyle: 0
@@ -8782,7 +8782,11 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Sword Fighting
+  m_text: 'Prince Charming
+
+    Vs
+
+    The Black Knight'
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: ea1e1f3059f230a4e9321efb211b4fcb, type: 2}
   m_sharedMaterial: {fileID: -1059224099821129681, guid: ea1e1f3059f230a4e9321efb211b4fcb, type: 2}
@@ -9629,7 +9633,11 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Jousting (Under Dev)
+  m_text: 'Prince Charming
+
+    Vs
+
+    Prince Charming'
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: ea1e1f3059f230a4e9321efb211b4fcb, type: 2}
   m_sharedMaterial: {fileID: -1059224099821129681, guid: ea1e1f3059f230a4e9321efb211b4fcb, type: 2}
@@ -9659,7 +9667,7 @@ MonoBehaviour:
   m_fontSize: 36
   m_fontSizeBase: 36
   m_fontWeight: 400
-  m_enableAutoSizing: 1
+  m_enableAutoSizing: 0
   m_fontSizeMin: 22
   m_fontSizeMax: 80
   m_fontStyle: 0
@@ -10417,9 +10425,9 @@ MonoBehaviour:
   down: {fileID: 176240557}
   left: {fileID: 63284369}
   right: {fileID: 1708839905}
-  level: Jousting
+  level: Alpha2
   controller: {fileID: 2013875284}
-  menu: 2
+  menu: 4
 --- !u!4 &929347307 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 4795912466797668068, guid: c60d61773c407db4f9224e806a8bbb6b, type: 3}
@@ -17859,9 +17867,9 @@ MonoBehaviour:
   down: {fileID: 176240557}
   left: {fileID: 926549285}
   right: {fileID: 63284369}
-  level: ArcheryTest
+  level: Alpha1
   controller: {fileID: 2013875284}
-  menu: 2
+  menu: 4
 --- !u!1001 &1711929188
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -22112,7 +22120,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &2062762208
 RectTransform:
   m_ObjectHideFlags: 0
