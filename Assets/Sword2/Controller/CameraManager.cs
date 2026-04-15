@@ -7,7 +7,8 @@ public class CameraManager : MonoBehaviour
 {
     Camera cam;
     public Transform focus;
-    public float delayBetweenFrames = 0.05f;
+    public float normalDelayBetweenFrames = 0.001f;
+    private float delayBetweenFrames;
     private Queue<Texture2D> frames = new Queue<Texture2D>();
     public bool isRecording = false;
     private bool isPlaying = false;
@@ -17,6 +18,14 @@ public class CameraManager : MonoBehaviour
     void Start()
     {
         cam = GetComponent<Camera>();
+        delayBetweenFrames = normalDelayBetweenFrames;
+    }
+
+    public void ManagePlayback(float mod)
+    {
+        delayBetweenFrames -= mod / 1000;
+        delayBetweenFrames = Mathf.Clamp(delayBetweenFrames, 0.00001f, 0.075f);
+        if (mod == 0) delayBetweenFrames = normalDelayBetweenFrames;
     }
 
     public void StartRecording()

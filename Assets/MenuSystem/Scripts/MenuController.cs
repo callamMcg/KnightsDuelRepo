@@ -229,6 +229,9 @@ public class MenuController : MonoBehaviour
      */
     void Navigate(Vector2 direction)
     {
+        if(button == null)
+            return;
+        
         if(button.GetNextBtn(direction) != null)
         {
             //1

@@ -71,9 +71,13 @@ public class SwordController : MonoBehaviour
     private Vector3 bodyAngle;
 
     //Camera
-    private Camera eyes;
+    [SerializeField] Camera eyes;
     private GameObject focus;
     private Vector3 look;
+    private bool shaking = false;
+    [SerializeField] float shakeSize = 0.05f;
+    private float shakeTimer = 0;
+    private Vector3 eyePos;
 
     //Control logic variables
     private bool controlling;
@@ -87,8 +91,10 @@ public class SwordController : MonoBehaviour
     public enum States { ready, fighting, rebounding, dead, won }
     public States state;
 
-
-
+    //Audio
+    AudioController audioController;
+    [SerializeField] CameraManager kingCam;
+    
 
     //-------------FUNCTIONS------------\\
 
@@ -108,7 +114,8 @@ public class SwordController : MonoBehaviour
     public void TakeDamage(float damage) 
     { 
         health -= damage;
-        if (health < 0) SetState(States.dead); 
+        if (health < 0) SetState(States.dead);
+        audioController.Pain();
     }
     public void LoseStamina(float loss) { stamina -= loss; staminaTimer = staminaCooldown; if (stamina < stats.GetMinStamina()) SetStance(Stances.tired); }
 
@@ -173,6 +180,8 @@ public class SwordController : MonoBehaviour
                 break;
             case States.dead:
                 health = 0;
+                if(!gameMode.head)
+                    audioController.Scream();
                 StartCoroutine(Dying());
                 if (bodyAngle == Vector3.zero) bodyAngle = transform.rotation.eulerAngles + Vector3.right * -90;
                 enemy.SetState(States.won);
@@ -195,7 +204,7 @@ public class SwordController : MonoBehaviour
         switch (state)
         {
             case States.ready:
-                if (readyTimer < 0) { SetState(States.fighting); SetStance(Stances.basic); }
+                if (readyTimer < 0) { SetState(States.fighting); SetStance(Stances.basic); audioController.DrawWeapon(); }
                 else if (weaponInput.y > 0) readyTimer -= Time.deltaTime;
                 else readyTimer += Time.deltaTime;
                 readyTimer = Mathf.Clamp(readyTimer, -0.1f, readyTimerMax);
@@ -228,6 +237,7 @@ public class SwordController : MonoBehaviour
             case States.won:
                 RotateRight(Vector2.zero);
                 RotateLeft(Vector2.zero);
+                kingCam.ManagePlayback(weaponInput.x);
                 break;
 
             default:
@@ -278,6 +288,7 @@ public class SwordController : MonoBehaviour
     //Set the target position to match the direction of the input at the size of the characters step distance relative to the player
     void Step(Vector2 movement) 
     { 
+        audioController.Step();
         movement *= stats.GetStepDistance();  
         targetPosition = transform.position + transform.forward * movement.y + transform.right * movement.x; 
         stepping = true;
@@ -286,7 +297,6 @@ public class SwordController : MonoBehaviour
 
     public void Push(Vector3 movement)
     {
-        Debug.Log("push");
         pushed = true;
         movement.y = 0;
         //movement *= 10;
@@ -323,8 +333,9 @@ public class SwordController : MonoBehaviour
         reboundInput = new Vector2(relativeNormal.x, relativeNormal.y) * coefficiency;
 
         reboundTimer = time;
-        rRebound = right;
         lRebound = left;
+        rRebound = right;
+        if (stance == Stances.defensive) lRebound = false;
     }
 
     //Regain stamina if the buffer is over
@@ -337,10 +348,41 @@ public class SwordController : MonoBehaviour
             SetStance(Stances.basic);
     }
 
+    public void StartShake()
+    {
+        shaking = true;
+        shakeTimer = 0;
+        shakeSize = 0.05f + (0.1f * (1 - GetHealth() / 100));
+    }
+
+    void Shake()
+    {
+        eyes.transform.position = eyes.transform.position + Random.insideUnitSphere * shakeSize;
+        shakeTimer += Time.deltaTime;
+        if(shakeTimer > 0.15f)
+        {
+            shaking = false;
+            eyes.transform.position = transform.position + eyePos;
+        }
+    }
+
+    public void Ting()
+    {
+        audioController.Ting();
+    }
+    public void Clud()
+    {
+        audioController.Clud();
+    }
+    public void MyArm()
+    {
+        audioController.MyArm();
+    }
+
     IEnumerator Dying()
     {
         yield return new WaitForSeconds(6);
-        gameMode.EndGame();
+        //gameMode.EndGame();
     }
 
     IEnumerator Winning()
@@ -349,11 +391,22 @@ public class SwordController : MonoBehaviour
         SetStance(Stances.topRight);
         yield return new WaitForSeconds(2);
         SetFocus(king);
-        Debug.Log("Bow");
-        yield return new WaitForSeconds(2);
+        float timeDelay = audioController.Win();
+        yield return new WaitForSeconds(timeDelay);
         SetStance(Stances.bottomLeft);
+        yield return new WaitForSeconds(timeDelay);
+        gameMode.EndGame();
+
     }
 
+    public void Decapitate()
+    {
+        gameMode.head = true;
+    }
+    public void SeverLimb()
+    {
+        gameMode.arm = true;
+    }
     //-----------------------INPUT METHODS----------------------\\
 
     //Change the weapon input
@@ -375,10 +428,12 @@ public class SwordController : MonoBehaviour
     //-----------------------UNITY METHODS------------\\
     void Awake()
     {
+        audioController = GetComponent<AudioController>();
         SetState(States.ready);
         health = stats.GetMaxHealth();
         stamina = stats.GetMaxStamina();
         readyTimer = readyTimerMax;
+        eyePos = eyes.transform.position - transform.position;
 
         if (king != null)
             SetFocus(king);        
@@ -404,6 +459,8 @@ public class SwordController : MonoBehaviour
             SetState(States.ready);
         if (stepping || pushed)
             MoveBody();
+        if (shaking)
+            Shake();
 
         RegainStamina();
     }

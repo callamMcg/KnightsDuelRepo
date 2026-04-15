@@ -16,4 +16,4 @@ MonoBehaviour:
   maxRot: {x: 60, y: 0, z: 0}
   angularV: {x: 3, y: 3}
   zRotSpeed: 1
-  smoothness: 0.0375
+  smoothness: 0.01
