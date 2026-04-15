@@ -18,8 +18,8 @@ MonoBehaviour:
   rShoulder: {fileID: 11400000, guid: dc93affde4b95824f9233c18a0719e8e, type: 2}
   rElbow: {fileID: 11400000, guid: f89549f376e3d3b47a3c20b268177f3b, type: 2}
   rWrist: {fileID: 11400000, guid: 244314942daba664cab3dd8eef49fdf2, type: 2}
-  force: 4.5
+  force: 5
   damage: 15
-  speed: 1.5
+  speed: 2
   swingCost: 22.5
   staminaCooldown: 0.075

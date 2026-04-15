@@ -372,6 +372,11 @@ public class SwordController : MonoBehaviour
         }
     }
 
+    public void SignalHit(int UIIndex)
+    {
+        StartCoroutine(GetComponent<SwordUI>().SignalHit(UIIndex));
+    }
+
     public void Ting()
     {
         audioController.Ting();

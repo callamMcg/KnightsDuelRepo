@@ -1,4 +1,5 @@
 using UnityEngine;
+using System.Collections;
 using UnityEngine.UI;
 
 public class SwordUI : MonoBehaviour
@@ -13,6 +14,11 @@ public class SwordUI : MonoBehaviour
     [SerializeField] GameObject rightBracerUI;
     [SerializeField] GameObject rightShoulderUI;
     [SerializeField] GameObject staminaSignalUI;
+    [SerializeField] GameObject healthSignalUI;
+    [SerializeField] GameObject healthSignalUIHead;
+    [SerializeField] GameObject healthSignalUILeft;
+    [SerializeField] GameObject healthSignalUIRight;
+    [SerializeField] GameObject healthSignalUIBody;
     [SerializeField] GameObject winUI;
     [SerializeField] GameObject loseUI;
     [SerializeField] GameObject getReadyUI;
@@ -54,10 +60,46 @@ public class SwordUI : MonoBehaviour
             getReadyUI.SetActive(false);
     }
 
-    float alpha = 0;
+    float alphaSta = 0;
+    float alphaHP = 0;
+
+    public IEnumerator SignalHit(int index)
+    {
+        GameObject targetUI = healthSignalUIHead;
+
+        switch (index)
+        {
+            case 0:
+                targetUI = healthSignalUIHead;
+                break;
+            case 1:
+                targetUI = healthSignalUILeft;
+                break;
+            case 2:
+                targetUI = healthSignalUIRight;
+                break;
+            case 3:
+                targetUI = healthSignalUIBody;
+                break;
+        }
+
+        Color newColor = targetUI.GetComponent<Image>().color;
+        newColor.a = 0.4f;
+        targetUI.GetComponent<Image>().color = newColor;
+
+        yield return new WaitForSeconds(0.2f);
+
+        newColor.a = 0.15f;
+        targetUI.GetComponent<Image>().color = newColor;
+
+        yield return new WaitForSeconds(0.2f);
+
+        newColor.a = 0f;
+        targetUI.GetComponent<Image>().color = newColor;
+    }
+
     void SignalStamina(float sta)
     {
-        
         float alphaTarget;
 
         if (sta == 0)
@@ -73,12 +115,34 @@ public class SwordUI : MonoBehaviour
         else
             alphaTarget = 0;
 
-        alpha = Mathf.Lerp(alpha, alphaTarget, Time.deltaTime);
+        alphaHP = Mathf.Lerp(alphaHP, alphaTarget, Time.deltaTime);
 
         Color newColor = staminaSignalUI.GetComponent<Image>().color;
-        newColor.a = alpha;
+        newColor.a = alphaHP;
         staminaSignalUI.GetComponent<Image>().color = newColor;
+    }
+    void SignalHealth(float hp)
+    {
+        float alphaTarget;
 
+        if (hp == 0)
+            alphaTarget = 0.6f;
+        else if (hp < 10)
+            alphaTarget = 0.4f;
+        else if (hp < 20)
+            alphaTarget = 0.25f;
+        else if (hp < 30)
+            alphaTarget = 0.15f;
+        else if (hp < 35)
+            alphaTarget = 0.05f;
+        else
+            alphaTarget = 0;
+
+        alphaSta = Mathf.Lerp(alphaSta, alphaTarget, Time.deltaTime);
+
+        Color newColor = staminaSignalUI.GetComponent<Image>().color;
+        newColor.a = alphaSta;
+        healthSignalUI.GetComponent<Image>().color = newColor;
     }
 
     /* SET UI

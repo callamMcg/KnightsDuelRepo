@@ -8,6 +8,7 @@ public class BodyPart : Hit2
     [SerializeField] VisualEffect blood;
     [SerializeField] GameObject joint;
     [SerializeField] bool head;
+    [SerializeField] int UIIndex;
     private float health;
     private bool exposed;
     private bool severed;
@@ -32,6 +33,7 @@ public class BodyPart : Hit2
         health -= sword.GetDamage();
         controller.TakeDamage(sword.GetDamage());
         controller.Push(sword.GetForceDirection());
+        controller.SignalHit(UIIndex);
         if (health < 0)
         {
             if(rb != null)

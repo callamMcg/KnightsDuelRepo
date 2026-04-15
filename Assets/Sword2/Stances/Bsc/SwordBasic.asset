@@ -19,7 +19,7 @@ MonoBehaviour:
   rElbow: {fileID: 11400000, guid: 1ab12af02fa88824bacb2bd04b114b49, type: 2}
   rWrist: {fileID: 11400000, guid: 8406a3c567034cc4eb282e74a5ae1dff, type: 2}
   force: 1
-  damage: 1
+  damage: 8
   speed: 1
   swingCost: 1
   staminaCooldown: 0.05

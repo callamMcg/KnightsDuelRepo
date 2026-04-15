@@ -7,8 +7,10 @@ public class Armour : Hit2
     [SerializeField] float armourStrength;
     [SerializeField] BodyPart body;
     [SerializeField] bool breakable = true;
+    [SerializeField] int UIIndex;
     private float armour;
     private Rigidbody rb;
+
 
     void Start()
     {
@@ -23,6 +25,7 @@ public class Armour : Hit2
         controller.Push(sword.GetForceDirection());
 
         armour = Mathf.Clamp(armour, 0, maxArmour);
+        controller.SignalHit(UIIndex);
 
         if (armour <= 0 && breakable)
         {

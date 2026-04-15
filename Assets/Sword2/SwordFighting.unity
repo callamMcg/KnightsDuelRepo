@@ -1579,6 +1579,14 @@ PrefabInstance:
       propertyPath: m_AnchorMin.x
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 826682274908883309, guid: dde18b8944534fc4c91575c9f61bab35, type: 3}
+      propertyPath: coefficiency
+      value: 40
+      objectReference: {fileID: 0}
+    - target: {fileID: 826682274908883309, guid: dde18b8944534fc4c91575c9f61bab35, type: 3}
+      propertyPath: reboundTimer
+      value: 0.6
+      objectReference: {fileID: 0}
     - target: {fileID: 992938460193658390, guid: dde18b8944534fc4c91575c9f61bab35, type: 3}
       propertyPath: coefficiency
       value: 150
@@ -1819,6 +1827,14 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.x
       value: -233.30176
       objectReference: {fileID: 0}
+    - target: {fileID: 4091741763826972444, guid: dde18b8944534fc4c91575c9f61bab35, type: 3}
+      propertyPath: coefficiency
+      value: 40
+      objectReference: {fileID: 0}
+    - target: {fileID: 4091741763826972444, guid: dde18b8944534fc4c91575c9f61bab35, type: 3}
+      propertyPath: reboundTimer
+      value: 0.6
+      objectReference: {fileID: 0}
     - target: {fileID: 4537194425490094064, guid: dde18b8944534fc4c91575c9f61bab35, type: 3}
       propertyPath: m_IsActive
       value: 0
@@ -1858,6 +1874,14 @@ PrefabInstance:
     - target: {fileID: 5009235115328998448, guid: dde18b8944534fc4c91575c9f61bab35, type: 3}
       propertyPath: maxArmour
       value: 40
+      objectReference: {fileID: 0}
+    - target: {fileID: 5009235115328998448, guid: dde18b8944534fc4c91575c9f61bab35, type: 3}
+      propertyPath: coefficiency
+      value: 40
+      objectReference: {fileID: 0}
+    - target: {fileID: 5009235115328998448, guid: dde18b8944534fc4c91575c9f61bab35, type: 3}
+      propertyPath: reboundTimer
+      value: 0.6
       objectReference: {fileID: 0}
     - target: {fileID: 5009235115328998448, guid: dde18b8944534fc4c91575c9f61bab35, type: 3}
       propertyPath: armourStrength
@@ -1987,6 +2011,14 @@ PrefabInstance:
       propertyPath: m_AnchorMax.y
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 7162101776904572793, guid: dde18b8944534fc4c91575c9f61bab35, type: 3}
+      propertyPath: coefficiency
+      value: 40
+      objectReference: {fileID: 0}
+    - target: {fileID: 7162101776904572793, guid: dde18b8944534fc4c91575c9f61bab35, type: 3}
+      propertyPath: reboundTimer
+      value: 0.6
+      objectReference: {fileID: 0}
     - target: {fileID: 7244259831401149855, guid: dde18b8944534fc4c91575c9f61bab35, type: 3}
       propertyPath: m_AnchorMax.x
       value: 1
@@ -2082,6 +2114,14 @@ PrefabInstance:
     - target: {fileID: 8222474548226394424, guid: dde18b8944534fc4c91575c9f61bab35, type: 3}
       propertyPath: breakable
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8222474548226394424, guid: dde18b8944534fc4c91575c9f61bab35, type: 3}
+      propertyPath: coefficiency
+      value: 40
+      objectReference: {fileID: 0}
+    - target: {fileID: 8222474548226394424, guid: dde18b8944534fc4c91575c9f61bab35, type: 3}
+      propertyPath: reboundTimer
+      value: 0.6
       objectReference: {fileID: 0}
     - target: {fileID: 8226455595341205294, guid: dde18b8944534fc4c91575c9f61bab35, type: 3}
       propertyPath: m_AnchorMax.x
