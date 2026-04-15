@@ -1,4 +1,5 @@
 using UnityEngine;
+using System.Collections;
 
 public class Armour : Hit2
 {
@@ -6,8 +7,10 @@ public class Armour : Hit2
     [SerializeField] float armourStrength;
     [SerializeField] BodyPart body;
     [SerializeField] bool breakable = true;
+    [SerializeField] int UIIndex;
     private float armour;
     private Rigidbody rb;
+
 
     void Start()
     {
@@ -22,6 +25,7 @@ public class Armour : Hit2
         controller.Push(sword.GetForceDirection());
 
         armour = Mathf.Clamp(armour, 0, maxArmour);
+        controller.SignalHit(UIIndex);
 
         if (armour <= 0 && breakable)
         {
@@ -29,7 +33,10 @@ public class Armour : Hit2
             rb.constraints = RigidbodyConstraints.None;
             body.Expose();
         }
-        if(armour / maxArmour < 0.5f)
+        if(armour < -maxArmour / 2 && !breakable)
+            StartCoroutine(Die());
+
+        if (armour / maxArmour < 0.5f)
             controller.TakeDamage(dmg * (1 - armour / maxArmour));
     }
 
@@ -38,4 +45,10 @@ public class Armour : Hit2
         return armour * 100 / maxArmour;
     }
 
+    IEnumerator Die()
+    {
+        yield return new WaitForSeconds(2);
+        controller.SetState(SwordController.States.dead);
+        yield return new WaitForSeconds(5);
+    }
 }

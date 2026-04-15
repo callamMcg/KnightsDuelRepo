@@ -13,13 +13,13 @@ MonoBehaviour:
   m_Name: DarkKnightStats
   m_EditorClassIdentifier: Assembly-CSharp::SwordFighterStats
   maxHealth: 150
-  maxStamina: 200
+  maxStamina: 300
   minStamina: 20
-  staminaRechargeRate: 30
+  staminaRechargeRate: 50
   staminaRechargeBuffer: 0.2
   swingCost: 10
   swingThreshold: 0.75
   stepDistance: 2
-  stepSpeed: 1
-  stepCost: 20
-  lookSpeed: 1.5
+  stepSpeed: 1.5
+  stepCost: 10
+  lookSpeed: 1
