@@ -401,6 +401,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2146455390011659348}
+  - component: {fileID: 2494897644111671887}
   m_Layer: 0
   m_Name: Horse
   m_TagString: Untagged
@@ -422,8 +423,22 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 3398404841494494891}
+  - {fileID: 4419262062720210874}
   m_Father: {fileID: 1532244726249468260}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2494897644111671887
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1005960939381694779}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ee26c7ca76d419f49b482b4e31e31198, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MovingLimb
+  movementObj: {fileID: 11400000, guid: d94f487bce27f554aa450231f7c19f9e, type: 2}
 --- !u!1 &1062080902489727909
 GameObject:
   m_ObjectHideFlags: 0
@@ -760,8 +775,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1519283439056400350}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 3, z: 0.02}
+  m_LocalRotation: {x: -0, y: 1, z: -0, w: 0}
+  m_LocalPosition: {x: 0, y: 3, z: -0.22}
   m_LocalScale: {x: 0.4, y: 0.45000002, z: 0.4}
   m_ConstrainProportionsScale: 1
   m_Children:
@@ -769,7 +784,7 @@ Transform:
   - {fileID: 9047437199367904957}
   - {fileID: 7297838524698809483}
   - {fileID: 5536470473495592986}
-  m_Father: {fileID: 1532244726249468260}
+  m_Father: {fileID: 4419262062720210874}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!33 &6933191020417195640
 MeshFilter:
@@ -2241,6 +2256,39 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 150}
   m_SizeDelta: {x: 0, y: 300}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!1 &3645481954495624542
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 4419262062720210874}
+  m_Layer: 0
+  m_Name: Rider
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &4419262062720210874
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3645481954495624542}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 6029566829836851639}
+  - {fileID: 853069216884619033}
+  m_Father: {fileID: 2146455390011659348}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &3754404644059884192
 GameObject:
   m_ObjectHideFlags: 0
@@ -2272,8 +2320,6 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 6029566829836851639}
-  - {fileID: 853069216884619033}
   - {fileID: 2138026346236036073}
   - {fileID: 2146455390011659348}
   m_Father: {fileID: 0}
@@ -2441,13 +2487,23 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::JoustingController
   stats: {fileID: 11400000, guid: 23253129c2686e745995ec911e02e650, type: 2}
+  enemy: {fileID: 0}
   rShoulder: {fileID: 2688116893276260548}
   rElbow: {fileID: 3989068005119590652}
   rWrist: {fileID: 8535672242260859864}
   lShoulder: {fileID: 6236871141524293050}
   lElbow: {fileID: 5763854795913964270}
   lWrist: {fileID: 9024722704889688826}
+  horse: {fileID: 2494897644111671887}
+  horseMaxSpeed: 10
+  horseMinSpeed: 4
+  horseAcc: 0.75
+  horseDec: 3
+  horseControl: 40
+  horseKick: 0.5
   basicStance: {fileID: 11400000, guid: e708fb95e46ba1f49a9a674d691d269a, type: 2}
+  horseMovement: {fileID: 11400000, guid: d94f487bce27f554aa450231f7c19f9e, type: 2}
+  horseStill: {fileID: 11400000, guid: 588219fc6687e8a4c872319c642e4b89, type: 2}
 --- !u!1 &4208591991815316526
 GameObject:
   m_ObjectHideFlags: 0
@@ -3483,12 +3539,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4928354311745511730}
   serializedVersion: 2
-  m_LocalRotation: {x: -0.7071068, y: -0, z: -0, w: 0.7071068}
-  m_LocalPosition: {x: 0, y: 2.541, z: 0.9300005}
+  m_LocalRotation: {x: -0, y: 0.7071068, z: 0.7071068, w: 0}
+  m_LocalPosition: {x: 0, y: 2.541, z: -1.1300005}
   m_LocalScale: {x: 2, y: 2, z: 2.25}
   m_ConstrainProportionsScale: 1
   m_Children: []
-  m_Father: {fileID: 1532244726249468260}
+  m_Father: {fileID: 4419262062720210874}
   m_LocalEulerAnglesHint: {x: -90, y: 0, z: 0}
 --- !u!33 &2139064351555455879
 MeshFilter:

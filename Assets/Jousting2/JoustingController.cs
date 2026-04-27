@@ -4,6 +4,7 @@ using UnityEngine;
 public class JoustingController : MonoBehaviour
 {
     [SerializeField] SwordFighterStats stats;
+    [SerializeField] JoustingController enemy;
 
     //Moving Limbs
     [SerializeField] MovingLimb rShoulder;
@@ -12,10 +13,29 @@ public class JoustingController : MonoBehaviour
     [SerializeField] MovingLimb lShoulder;
     [SerializeField] MovingLimb lElbow;
     [SerializeField] MovingLimb lWrist;
+    [SerializeField] MovingLimb horse;
+
+    [SerializeField] float horseMaxSpeed;
+    [SerializeField] float horseMinSpeed;
+    [SerializeField] float horseAcc;
+    [SerializeField] float horseDec;
+    [SerializeField] float horseControl;
+    [SerializeField] float horseKick;
+    private float horseSpeed;
+    private float horseTargetSpeed;
+    private float horseRot;
+    private float ridingTimer;
+
+    private Vector3 startingPos;
 
     private Vector2 weaponInput;
 
     [SerializeField] SwordStance basicStance;
+
+    [SerializeField] MovingLimbObj horseMovement;
+    [SerializeField] MovingLimbObj horseStill;
+
+    bool isRiding = false;
 
     private enum Stances
     {
@@ -23,7 +43,11 @@ public class JoustingController : MonoBehaviour
     }
     private Stances stance;
 
-
+    private enum States
+    {
+        ready, riding, hit, fallen, loss, won
+    }
+    private States state;
 
     //Rotate limbs using a 2D Vector
     void RotateRight(Vector2 rotation)
@@ -39,6 +63,14 @@ public class JoustingController : MonoBehaviour
         lShoulder.Rotate(rotation, transform.eulerAngles);
     }
 
+    void RotateHorse()
+    {
+        ridingTimer += Time.deltaTime * (horseMaxSpeed + horseSpeed / 2);
+        Vector2 rotation = Vector2.up * horseRot;
+        horseRot = Mathf.Cos(ridingTimer);
+        horse.Rotate(rotation, transform.eulerAngles);
+    }
+
     //State Change Function
     private void SetStance(Stances newStance)
     {
@@ -48,6 +80,36 @@ public class JoustingController : MonoBehaviour
         {
             case Stances.basic:
                 ManageLimbMovements(basicStance);
+                break;
+            default:
+                Debug.Log(newStance);
+                break;
+        }
+    }
+
+
+    //State Change Function
+    private void SetState(States newState)
+    {
+        state = newState;
+
+        switch (state)
+        {
+            case States.ready:
+                isRiding = false;
+                horseSpeed = 0;
+                horseTargetSpeed = 0;
+                transform.position = startingPos;
+                horse.ChangeMovement(horseStill);
+                break;
+            case States.riding:
+                isRiding = true;
+                horseTargetSpeed = horseMinSpeed;
+                horseSpeed = horseMinSpeed;
+                horse.ChangeMovement(horseMovement);
+                break;
+            default:
+                Debug.Log(newState);
                 break;
         }
     }
@@ -63,6 +125,26 @@ public class JoustingController : MonoBehaviour
         lWrist.ChangeMovement(newStance.GetLWristMovement());
     }
 
+    void Ride()
+    {
+        horseSpeed = Mathf.Lerp(horseSpeed, horseTargetSpeed, horseAcc);
+        transform.position = transform.position + transform.forward * Time.deltaTime * horseSpeed;
+        horseTargetSpeed -= horseDec * Time.deltaTime;
+        horseTargetSpeed = Mathf.Clamp(horseTargetSpeed, horseMinSpeed, horseMaxSpeed);
+        if(enemy != null)
+        {
+            if((transform.rotation * (transform.position - enemy.gameObject.transform.position)).z < -4)
+            {
+                SetState(States.ready);
+            }
+        }
+    }
+
+    void KickHorse()
+    {
+        horseTargetSpeed += horseKick;
+    }
+
     //-----------------------INPUT METHODS----------------------\\
 
     //Change the weapon input
@@ -72,19 +154,35 @@ public class JoustingController : MonoBehaviour
     public void OnMoveBody(InputAction.CallbackContext action) { }
 
     //Change to the right stance
-    public void OnOffensive(InputAction.CallbackContext action) {  }
-    public void OnDefensive(InputAction.CallbackContext action) {  }
+    public void OnOffensive(InputAction.CallbackContext action) 
+    {
+        if (state == States.ready)
+            SetState(States.riding);
+        else
+            KickHorse();
+    }
+    public void OnDefensive(InputAction.CallbackContext action) 
+    {
+        isRiding = false;
+    }
 
     //Restart Game
     public void OnBottomLeft(InputAction.CallbackContext action) {  }
 
     void Start()
     {
+        startingPos = transform.position;
         SetStance(Stances.basic);
+        SetState(States.ready);
     }
+
     void Update()
     { 
         RotateLeft(weaponInput);
         RotateRight(weaponInput);
+        if (isRiding)
+            Ride();
+
+        RotateHorse();
     }
 }

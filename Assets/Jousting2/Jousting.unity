@@ -10927,7 +10927,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!114 &1414127769
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -10943,6 +10943,12 @@ MonoBehaviour:
   replayCam: {fileID: 1434175426}
   replayView: {fileID: 294397561}
   cameraManager: {fileID: 1434175426}
+  KingsMouth: {fileID: 0}
+  armLines: []
+  headLines: []
+  normalLines: []
+  arm: 0
+  head: 0
 --- !u!4 &1414127770
 Transform:
   m_ObjectHideFlags: 0
@@ -11231,7 +11237,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &1434175425
 Transform:
   m_ObjectHideFlags: 0
@@ -11260,7 +11266,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CameraManager
   focus: {fileID: 31071078}
-  delayBetweenFrames: 0.001
+  normalDelayBetweenFrames: 0.001
   isRecording: 0
   display: {fileID: 493948965}
 --- !u!114 &1434175427
