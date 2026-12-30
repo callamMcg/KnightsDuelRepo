@@ -3,13 +3,6 @@ using UnityEngine;
 [CreateAssetMenu(fileName = "SwordStance", menuName = "Stance/SwordStance")]
 public class SwordStance : ScriptableObject
 {
-    //Movement stats of each limb. Not used any more, the arms follow the hand positions
-    [SerializeField] MovingLimbObj lShoulder;
-    [SerializeField] MovingLimbObj lElbow;
-    [SerializeField] MovingLimbObj lWrist;
-    [SerializeField] MovingLimbObj rShoulder;
-    [SerializeField] MovingLimbObj rElbow;
-    [SerializeField] MovingLimbObj rWrist;
     //Where the hands can go, and how fast
     [SerializeField] HandPositions swordPositions;
     [SerializeField] HandPositions shieldPositions;
@@ -23,12 +16,6 @@ public class SwordStance : ScriptableObject
 
 
     //Get functions
-    public MovingLimbObj GetLShoulderMovement() { return lShoulder; }
-    public MovingLimbObj GetLElbowMovement() { return lElbow; }
-    public MovingLimbObj GetLWristMovement() { return lWrist; }
-    public MovingLimbObj GetRShoulderMovement() { return rShoulder; }
-    public MovingLimbObj GetRElbowMovement() { return rElbow; }
-    public MovingLimbObj GetRWristMovement() { return rWrist; }
     public HandPositions GetSwordPositions() { return swordPositions; }
     public HandPositions GetShieldPositions() { return shieldPositions; }
     public float GetForce() { return force; }

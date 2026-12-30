@@ -12,12 +12,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 92277f9ef33d2204b9be126c1fe67a9b, type: 3}
   m_Name: SwordOff
   m_EditorClassIdentifier: Assembly-CSharp::SwordStance
-  lShoulder: {fileID: 11400000, guid: d902ef6feec5d934cb47afbaa4d62ec0, type: 2}
-  lElbow: {fileID: 11400000, guid: d2d5a39cfa0b07b4e85ef12f6e887d83, type: 2}
-  lWrist: {fileID: 11400000, guid: 143aa87d9fad0444c80a661e3fee74b3, type: 2}
-  rShoulder: {fileID: 11400000, guid: 3ee7b2a477a5b28498d050bfbf2efa53, type: 2}
-  rElbow: {fileID: 11400000, guid: f68bd5c850f049445bef5a12ce271588, type: 2}
-  rWrist: {fileID: 11400000, guid: 1ea6691cef6dce44db60792a2f864bdf, type: 2}
   swordPositions:
     topLeft:
       position: {x: -0.08, y: 0.758, z: 0.096}
