@@ -24,7 +24,9 @@ public class Armour : Hit2
         armour -= sword.GetDamage() / armourStrength;
         controller.Push(sword.GetForceDirection());
 
-        armour = Mathf.Clamp(armour, 0, maxArmour);
+        //Unbreakable armour can be beaten past 0, down to the point where the blows kill
+        float minArmour = breakable ? 0 : -maxArmour / 2;
+        armour = Mathf.Clamp(armour, minArmour, maxArmour);
         controller.SignalHit(UIIndex);
 
         if (armour <= 0 && breakable)
@@ -33,16 +35,17 @@ public class Armour : Hit2
             rb.constraints = RigidbodyConstraints.None;
             body.Expose();
         }
-        if(armour < -maxArmour / 2 && !breakable)
+        if (armour <= minArmour && !breakable)
             StartCoroutine(Die());
 
-        if (armour / maxArmour < 0.5f)
-            controller.TakeDamage(dmg * (1 - armour / maxArmour));
+        float armourLeft = GetArmourPercent() / 100;
+        if (armourLeft < 0.5f)
+            controller.TakeDamage(dmg * (1 - armourLeft));
     }
 
     public float GetArmourPercent()
     {
-        return armour * 100 / maxArmour;
+        return Mathf.Max(armour, 0) * 100 / maxArmour;
     }
 
     IEnumerator Die()
