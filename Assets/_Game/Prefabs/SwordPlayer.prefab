@@ -2422,7 +2422,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8650182617835182518}
-  - component: {fileID: 7203915106207094569}
   m_Layer: 0
   m_Name: LWrist
   m_TagString: Untagged
@@ -2446,19 +2445,6 @@ Transform:
   - {fileID: 8580474818303916506}
   m_Father: {fileID: 4419904225603722285}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &7203915106207094569
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2345298946393090400}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ee26c7ca76d419f49b482b4e31e31198, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::MovingLimb
-  movementObj: {fileID: 11400000, guid: ed6dea02005e69841b80a2defd8addbb, type: 2}
 --- !u!1 &2387616537015946144
 GameObject:
   m_ObjectHideFlags: 0
@@ -3450,7 +3436,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4825304976956266849}
-  - component: {fileID: 5599869823402049796}
   m_Layer: 0
   m_Name: RWrist
   m_TagString: Untagged
@@ -3474,19 +3459,6 @@ Transform:
   - {fileID: 4792463483626102737}
   m_Father: {fileID: 5138486193748911372}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &5599869823402049796
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4056944690567604998}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ee26c7ca76d419f49b482b4e31e31198, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::MovingLimb
-  movementObj: {fileID: 11400000, guid: ed6dea02005e69841b80a2defd8addbb, type: 2}
 --- !u!1 &4075281428830906136
 GameObject:
   m_ObjectHideFlags: 0
@@ -4479,7 +4451,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8609994749551512672}
-  - component: {fileID: 5603297848983580829}
   - component: {fileID: 5965528336435862111}
   m_Layer: 0
   m_Name: RShoulder
@@ -4507,19 +4478,6 @@ Transform:
   - {fileID: 8370753783728402761}
   m_Father: {fileID: 3967030594670061977}
   m_LocalEulerAnglesHint: {x: 35, y: 0, z: 0}
---- !u!114 &5603297848983580829
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5187527978695378109}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ee26c7ca76d419f49b482b4e31e31198, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::MovingLimb
-  movementObj: {fileID: 11400000, guid: b6360489230d6384fae85942f3d3aa22, type: 2}
 --- !u!54 &5965528336435862111
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -4631,7 +4589,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4419904225603722285}
-  - component: {fileID: 2910318735635862661}
   - component: {fileID: 4081648764146728291}
   m_Layer: 0
   m_Name: LElbow
@@ -4658,19 +4615,6 @@ Transform:
   - {fileID: 2949301373892130077}
   m_Father: {fileID: 7999803539600789891}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &2910318735635862661
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5380623972509641781}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ee26c7ca76d419f49b482b4e31e31198, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::MovingLimb
-  movementObj: {fileID: 11400000, guid: dce6f5af4962be44d9d2464373dfdfc3, type: 2}
 --- !u!54 &4081648764146728291
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -5718,7 +5662,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7999803539600789891}
-  - component: {fileID: 4686949153241904662}
   - component: {fileID: 6383955183398113971}
   m_Layer: 0
   m_Name: LShoulder
@@ -5746,19 +5689,6 @@ Transform:
   - {fileID: 4299018871049267301}
   m_Father: {fileID: 3967030594670061977}
   m_LocalEulerAnglesHint: {x: -10, y: 0, z: 0}
---- !u!114 &4686949153241904662
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6612441632777479566}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ee26c7ca76d419f49b482b4e31e31198, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::MovingLimb
-  movementObj: {fileID: 11400000, guid: b6360489230d6384fae85942f3d3aa22, type: 2}
 --- !u!54 &6383955183398113971
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -7742,7 +7672,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5138486193748911372}
-  - component: {fileID: 762146141442198120}
   - component: {fileID: 6349301984435680853}
   m_Layer: 0
   m_Name: RElbow
@@ -7769,19 +7698,6 @@ Transform:
   - {fileID: 6614561112076447442}
   m_Father: {fileID: 8609994749551512672}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &762146141442198120
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8139100831872609812}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ee26c7ca76d419f49b482b4e31e31198, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::MovingLimb
-  movementObj: {fileID: 11400000, guid: dce6f5af4962be44d9d2464373dfdfc3, type: 2}
 --- !u!54 &6349301984435680853
 Rigidbody:
   m_ObjectHideFlags: 0
