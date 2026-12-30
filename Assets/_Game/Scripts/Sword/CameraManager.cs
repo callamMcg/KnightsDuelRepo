@@ -9,6 +9,8 @@ public class CameraManager : MonoBehaviour
     public Transform focus;
     public float normalDelayBetweenFrames = 0.001f;
     private float delayBetweenFrames;
+    //11 seconds of footage at 50 physics steps per second
+    private const int maxFrames = 50 * 11;
     private Queue<Texture2D> frames = new Queue<Texture2D>();
     public bool isRecording = false;
     private bool isPlaying = false;
@@ -31,7 +33,7 @@ public class CameraManager : MonoBehaviour
     public void StartRecording()
     {
         if (isRecording) return;
-        frames.Clear();
+        ClearFrames();
         isRecording = true;
     }
 
@@ -46,17 +48,32 @@ public class CameraManager : MonoBehaviour
         transform.LookAt(look);
         if (isRecording)
             frames.Enqueue(CaptureFrame());
-
-        while (frames.Count > 50 * 11)
-            frames.Dequeue();
     }
 
+    //Textures are not garbage collected, so they have to be destroyed by hand
+    void ClearFrames()
+    {
+        foreach (Texture2D frame in frames)
+            Destroy(frame);
+        frames.Clear();
+    }
+
+    void OnDestroy()
+    {
+        ClearFrames();
+    }
+
+    //Once the recording is full, the oldest frame's texture is reused for the newest frame
     Texture2D CaptureFrame()
     {
         RenderTexture currentRT = RenderTexture.active;
         RenderTexture.active = cam.targetTexture;
 
-        Texture2D frame = new Texture2D(cam.targetTexture.width, cam.targetTexture.height);
+        Texture2D frame;
+        if (frames.Count >= maxFrames)
+            frame = frames.Dequeue();
+        else
+            frame = new Texture2D(cam.targetTexture.width, cam.targetTexture.height, TextureFormat.RGBA32, false);
         frame.ReadPixels(new Rect(0, 0, cam.targetTexture.width, cam.targetTexture.height), 0, 0);
         frame.Apply();
 
@@ -84,9 +101,9 @@ public class CameraManager : MonoBehaviour
         for (int i = 0; i < frames.Count; i++)
         {
             curFrame = frames.Dequeue();
+            frames.Enqueue(curFrame);
             DisplayFrame(curFrame);
             yield return new WaitForSeconds(delayBetweenFrames);
-            frames.Enqueue(curFrame);
         }
 
         isPlaying = false;
