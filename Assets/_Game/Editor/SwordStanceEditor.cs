@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using UnityEditor;
+using UnityEditor.SceneManagement;
 using UnityEngine;
 
 /* Shows a stance on a fighter in the Scene view, where the sword and shield positions can be dragged
