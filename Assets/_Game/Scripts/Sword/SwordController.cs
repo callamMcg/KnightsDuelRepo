@@ -40,6 +40,7 @@ public class SwordController : MonoBehaviour
     [SerializeField] float readyTimerMax;
 
     //Body
+    //The closest to the enemy that a step can end. The sword has to reach them from there
     [SerializeField] float maxDistance;
     [SerializeField] Camera eyes;
 
@@ -334,7 +335,7 @@ public class SwordController : MonoBehaviour
         if (FightIsOver) return;
 
         Stepped?.Invoke();
-        movement.Step(direction, enemy.transform.position, maxDistance);
+        movement.Step(direction, enemy.movement, maxDistance);
         SpendStamina(stats.GetStepCost());
     }
 

@@ -7077,7 +7077,7 @@ MonoBehaviour:
     wristMax: 100
   sword: {fileID: 1296813690632303187}
   readyTimerMax: 0.4
-  maxDistance: 2.5
+  maxDistance: 2
   eyes: {fileID: 5528888563587566356}
 --- !u!114 &4417902653381207946
 MonoBehaviour:
