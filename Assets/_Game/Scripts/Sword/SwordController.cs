@@ -368,7 +368,7 @@ public class SwordController : MonoBehaviour
         if(shakeTimer > 0.15f)
         {
             shaking = false;
-            eyes.transform.position = transform.position + eyePos;
+            eyes.transform.localPosition = eyePos;
         }
     }
 
@@ -444,7 +444,7 @@ public class SwordController : MonoBehaviour
         health = stats.GetMaxHealth();
         stamina = stats.GetMaxStamina();
         readyTimer = readyTimerMax;
-        eyePos = eyes.transform.position - transform.position;
+        eyePos = eyes.transform.localPosition;
 
         if (king != null)
             SetFocus(king);        
