@@ -63,6 +63,7 @@ public class SwordController : MonoBehaviour
     //State Machine
     public enum States { ready, fighting, rebounding, dead, won }
     private States state;
+    private bool FightIsOver { get { return state == States.dead || state == States.won; } }
 
     //Has this fighter lost their head
     public bool Beheaded { get; private set; }
@@ -238,7 +239,8 @@ public class SwordController : MonoBehaviour
                 break;
         }
 
-        if (weaponInput.magnitude > stats.GetSwingThreshold())
+        //After the fight the weapon input only controls the replay
+        if (!FightIsOver && weaponInput.magnitude > stats.GetSwingThreshold())
             SpendStamina(stance.Current.GetSwingCost() * Time.deltaTime);
     }
 
@@ -316,6 +318,8 @@ public class SwordController : MonoBehaviour
 
     public void Step(Vector2 direction)
     {
+        if (FightIsOver) return;
+
         Stepped?.Invoke();
         movement.Step(direction, enemy.transform.position, maxDistance);
         SpendStamina(stats.GetStepCost());
@@ -331,7 +335,7 @@ public class SwordController : MonoBehaviour
     //Only possible once the fight is over
     public void ReturnToMenu()
     {
-        if (state == States.dead || state == States.won)
+        if (FightIsOver)
             SceneManager.LoadScene("Menu");
     }
 }
