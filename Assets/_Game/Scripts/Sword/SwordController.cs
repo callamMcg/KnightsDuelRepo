@@ -310,12 +310,18 @@ public class SwordController : MonoBehaviour
         SetState(States.rebounding);
         if (state != States.rebounding) return;
 
-        Vector3 relativeNormal = transform.TransformDirection(normal);
-        reboundInput = new Vector2(relativeNormal.x, relativeNormal.y) * coefficiency;
+        reboundInput = GetReboundInput(transform, normal, coefficiency);
 
         reboundTimer = time;
         rRebound = right;
         lRebound = left && !stance.Current.GetHoldsShield();
+    }
+
+    //The weapon input that moves a hand away from what it hit. The normal is in the world, and the input is relative to the fighter
+    public static Vector2 GetReboundInput(Transform body, Vector3 normal, float coefficiency)
+    {
+        Vector3 relativeNormal = body.InverseTransformDirection(normal);
+        return new Vector2(relativeNormal.x, relativeNormal.y) * coefficiency;
     }
 
     //-------------COMMANDS------------\\
