@@ -27,11 +27,12 @@ public class Sword : CollisionManager
         lastTipPos = tipPos;
     }
 
+    public float GetDamage() { return damage * SpeedModifier(tipSpeed, normalTipSpeed); }
+
     //Slow touches deal half damage, fast swings deal up to double
-    public float GetDamage() 
+    public static float SpeedModifier(float speed, float normalSpeed)
     {
-        float s = Mathf.Clamp(tipSpeed / normalTipSpeed, 0.5f, 2);
-        return damage * s; 
+        return Mathf.Clamp(speed / normalSpeed, 0.5f, 2);
     }
 
     public Vector3 GetForceDirection()

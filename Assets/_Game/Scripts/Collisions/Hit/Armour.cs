@@ -5,14 +5,12 @@ public class Armour : HitBox
 {
     [SerializeField] BodyPart body;
     [SerializeField] int UIIndex;
-    private ArmourStats stats;
-    private float armour;
+    private ArmourHealth armour;
     private Rigidbody rb;
 
     public void Setup(ArmourStats armourStats)
     {
-        stats = armourStats;
-        armour = stats.max;
+        armour = new ArmourHealth(armourStats);
     }
 
     void Start()
@@ -22,32 +20,26 @@ public class Armour : HitBox
 
     public override void HandleHit(Sword sword)
     {
-        float dmg = sword.GetDamage() / stats.strength;
-        armour -= sword.GetDamage() / stats.strength;
+        float damage = armour.TakeDamage(sword.GetDamage());
         controller.Push(sword.GetForceDirection());
-
-        //Unbreakable armour can be beaten past 0, down to the point where the blows kill
-        float minArmour = stats.breakable ? 0 : -stats.max / 2;
-        armour = Mathf.Clamp(armour, minArmour, stats.max);
         controller.SignalHit(UIIndex);
 
-        if (armour <= 0 && stats.breakable)
+        if (armour.IsBroken)
         {
             transform.parent = null;
             rb.constraints = RigidbodyConstraints.None;
             body.Expose();
         }
-        if (armour <= minArmour && !stats.breakable)
+        if (armour.IsFatal)
             StartCoroutine(Die());
 
-        float armourLeft = GetArmourPercent() / 100;
-        if (armourLeft < 0.5f)
-            controller.TakeDamage(dmg * (1 - armourLeft));
+        if (damage > 0)
+            controller.TakeDamage(damage);
     }
 
     public float GetArmourPercent()
     {
-        return Mathf.Max(armour, 0) * 100 / stats.max;
+        return armour.Percent;
     }
 
     IEnumerator Die()
