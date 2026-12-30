@@ -26,6 +26,7 @@ public class MatchSetup : MonoBehaviour
     private SwordController playerTwo;
 
     public SwordGameMode GetGameMode() { return gameMode; }
+    public Transform GetPlayerOneStart() { return playerOneStart; }
     public GameObject GetKing() { return king; }
     public CameraManager GetKingCam() { return kingCam; }
     public SwordController GetFighter(Players player) { return player == Players.one ? playerOne : playerTwo; }

@@ -28,6 +28,17 @@ public class HandMover
         area = newArea;
     }
 
+    //Be at a place in an area right away
+    public void Jump(HandPositions newArea, Vector2 newPlace)
+    {
+        area = newArea;
+        place = newPlace;
+        roll = 0;
+        started = false;
+        ElbowDirection = Vector3.zero;
+        Move(Vector2.zero, 0);
+    }
+
     /* MOVE
      * 1 - Move the target
      * 2 - Roll the edge of the blade towards the swing

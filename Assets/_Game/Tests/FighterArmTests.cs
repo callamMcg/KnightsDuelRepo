@@ -120,4 +120,76 @@ public class FighterArmTests
         Assert.Less(Quaternion.Angle(upperArm, shoulder.rotation), 0.1f);
         Assert.Less(Quaternion.Angle(forearm, elbow.rotation), 0.1f);
     }
+
+    //An area with a different position and rotation in each corner
+    static HandPositions Wide()
+    {
+        return new HandPositions
+        {
+            topLeft = new HandPosition { position = new Vector3(-0.3f, 0.4f, 0.6f), rotation = new Vector3(-60, -30, 0) },
+            topRight = new HandPosition { position = new Vector3(0.5f, 0.4f, 0.6f), rotation = new Vector3(-60, 30, 0) },
+            bottomLeft = new HandPosition { position = new Vector3(-0.3f, -0.4f, 0.6f), rotation = new Vector3(10, -30, 0) },
+            bottomRight = new HandPosition { position = new Vector3(0.5f, -0.4f, 0.6f), rotation = new Vector3(10, 30, 0) },
+            delay = 0.1f
+        };
+    }
+
+    [Test]
+    public void ShowPutsTheHandThereRightAway()
+    {
+        HandPositions area = Wide();
+        Hold(1);
+
+        arm.Show(area, new Vector2(1, 0));
+        AreClose(arm.ToWorld(area.bottomRight.position), wrist.position);
+        AreClose(Quaternion.Euler(area.bottomRight.rotation) * Vector3.forward, wrist.rotation * Vector3.forward);
+        arm.Show(area, new Vector2(0, 1));
+        AreClose(arm.ToWorld(area.topLeft.position), wrist.position);
+    }
+
+    [Test]
+    public void ShowPutsTheElbowOnItsSideRightAway()
+    {
+        HandPositions area = Holding(new Vector3(0, 0, 0.7f));
+        Hold(1);
+
+        area.elbowDirection = Vector3.right;
+        arm.Show(area, Vector2.zero);
+        Assert.Greater(elbow.position.x, shoulder.position.x + 0.2f);
+        AreClose(new Vector3(elbow.position.x, shoulder.position.y, elbow.position.z), elbow.position);
+    }
+
+    [Test]
+    public void WorldPositionsFollowTheSizeAndTurnOfTheCharacter([Values(1f, 1.25f)] float size)
+    {
+        TearDown();
+        Build(size);
+        body.position = new Vector3(3, 0.7f, -2);
+        body.rotation = Quaternion.Euler(0, 180, 0);
+
+        AreClose(shoulder.position + new Vector3(0, 0, -1.1f * size), arm.ToWorld(Vector3.forward));
+        AreClose(new Vector3(0.2f, -0.3f, 0.5f), arm.FromWorld(arm.ToWorld(new Vector3(0.2f, -0.3f, 0.5f))));
+    }
+
+    [Test]
+    public void MissIsHowFarTheHandStaysAway()
+    {
+        Assert.IsTrue(arm.GetMiss(Holding(new Vector3(0, 0, 0.8f)), Vector2.zero).IsReached());
+
+        ArmMiss miss = arm.GetMiss(Holding(new Vector3(0, 0, 1.5f)), Vector2.zero);
+        Assert.AreEqual(0.55f, miss.distance, 0.01f);
+        Assert.IsFalse(miss.IsReached());
+    }
+
+    [Test]
+    public void MissIsHowFarTheWristStaysAway()
+    {
+        HandPositions backwards = Holding(new Vector3(0, 0, 0.99f));
+        backwards.topLeft.rotation = new Vector3(0, 180, 0);
+
+        ArmMiss miss = arm.GetMiss(backwards, Vector2.zero);
+        Assert.Less(miss.distance, 0.01f);
+        Assert.AreEqual(80, miss.angle, 15);
+        Assert.IsFalse(miss.IsReached());
+    }
 }

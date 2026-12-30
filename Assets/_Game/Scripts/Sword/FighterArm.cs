@@ -34,16 +34,46 @@ public class FighterArm
     //Set where the hand can go
     public void ChangeArea(HandPositions area) { hand.ChangeArea(area); }
 
-    /* MOVE
-     * 1 - Move the hand, and work out how the arm has to bend for it
+    //Put the arm at a place in an area right away, for showing a stance
+    public void Show(HandPositions area, Vector2 place)
+    {
+        hand.Jump(area, place);
+        Pose();
+    }
+
+    //Where a hand position is in the world, and the other way around
+    public Vector3 ToWorld(Vector3 position) { return shoulder.position + body.rotation * position * length; }
+    public Vector3 FromWorld(Vector3 position) { return Quaternion.Inverse(body.rotation) * (position - shoulder.position) / length; }
+
+    //How far the limits of the arm keep it from a place in an area
+    public ArmMiss GetMiss(HandPositions area, Vector2 place)
+    {
+        Vector3 position = area.GetPosition(place) * length;
+        Vector3 pointing = Quaternion.Euler(area.GetRotation(place)) * Vector3.forward;
+        ArmPose pose = solver.Solve(Vector3.zero, position, pointing, area.elbowDirection);
+
+        ArmMiss miss;
+        miss.distance = Vector3.Distance(position, pose.hand);
+        miss.angle = Vector3.Angle(pointing, pose.pointing);
+        return miss;
+    }
+
+    //Move the hand, and bend the arm to follow it
+    public void Move(Vector2 input, float deltaTime)
+    {
+        hand.Move(input, deltaTime);
+        Pose();
+    }
+
+    /* POSE
+     * 1 - Work out how the arm has to bend for the hand
      * 2 - Turn the parts of the arm. The forearm turns the shortest way from the upper arm, so that it doesn't twist
      * 3 - Turn the hand. This can be less than the stance asks for if the wrist is at its limit
      * A part that has been severed isn't moved any more
      */
-    public void Move(Vector2 input, float deltaTime)
+    void Pose()
     {
         //1
-        hand.Move(input, deltaTime);
         Vector3 pointing = hand.Rotation * Vector3.forward;
         ArmPose pose = solver.Solve(Vector3.zero, hand.Position * length, pointing, hand.ElbowDirection);
 

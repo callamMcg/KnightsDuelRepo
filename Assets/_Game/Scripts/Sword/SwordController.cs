@@ -131,6 +131,10 @@ public class SwordController : MonoBehaviour
         eyes.GetComponent<AudioListener>().enabled = listens;
     }
 
+    //Also used in the editor, to show stances
+    public FighterArm MakeSwordArm() { return new FighterArm(transform, rShoulder, rElbow, rWrist, rArmLimits); }
+    public FighterArm MakeShieldArm() { return new FighterArm(transform, lShoulder, lElbow, lWrist, lArmLimits); }
+
     //-------------UNITY METHODS------------\\
 
     void Awake()
@@ -141,8 +145,8 @@ public class SwordController : MonoBehaviour
         movement = new FighterMovement(transform, stats, gameMode);
         view = new FighterCamera(eyes.transform);
         stance = new StanceController(
-            new FighterArm(transform, rShoulder, rElbow, rWrist, rArmLimits),
-            new FighterArm(transform, lShoulder, lElbow, lWrist, lArmLimits),
+            MakeSwordArm(),
+            MakeShieldArm(),
             sword);
 
         readyTimer = readyTimerMax;
