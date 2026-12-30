@@ -1,17 +1,23 @@
 using UnityEngine;
 
-public abstract class Hit2 : CollisionManager
+public abstract class HitBox : CollisionManager
 {
     public SwordController controller;
 
+    //Has this come off the fighter? They don't feel hits on it any more
+    private bool detached;
+    public void Detach() { detached = true; }
+
     public override void HandleCollisionEnter(Collision hit)
     {
+        if (detached) return;
+
         CollisionManager otherManager = hit.gameObject.GetComponent<CollisionManager>();
         if (otherManager != null)
         {
             if (otherManager.collisionType == collisionTypes.sword)
             {
-                Sword2 sword =  hit.gameObject.GetComponent<Sword2>();
+                Sword sword =  hit.gameObject.GetComponent<Sword>();
                 controller.StartShake();
                 HandleHit(sword);
             }
@@ -27,6 +33,6 @@ public abstract class Hit2 : CollisionManager
     {
     }
 
-    public abstract void HandleHit(Sword2 sword);
+    public abstract void HandleHit(Sword sword);
 
 }

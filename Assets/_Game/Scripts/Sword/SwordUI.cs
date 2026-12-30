@@ -23,6 +23,17 @@ public class SwordUI : MonoBehaviour
     [SerializeField] GameObject loseUI;
     [SerializeField] GameObject getReadyUI;
 
+    //Sliders and images of the UI components, so they are only looked up once
+    Slider healthSlider;
+    Slider staminaSlider;
+    Slider helmSlider;
+    Slider brestSlider;
+    Slider leftBracerSlider;
+    Slider leftShoulderSlider;
+    Slider rightBracerSlider;
+    Slider rightShoulderSlider;
+    Image staminaSignal;
+
     //Controller
     SwordController controller;
 
@@ -32,38 +43,73 @@ public class SwordUI : MonoBehaviour
         game, none, win, lose
     }
 
-    //Get Controller
+    //Get Controller and UI components
     private void Awake()
     {
         controller = GetComponent<SwordController>();
+        healthSlider = healthUI.GetComponent<Slider>();
+        staminaSlider = staminaUI.GetComponent<Slider>();
+        helmSlider = helmUI.GetComponent<Slider>();
+        brestSlider = brestUI.GetComponent<Slider>();
+        leftBracerSlider = leftBracerUI.GetComponent<Slider>();
+        leftShoulderSlider = leftShoulderUI.GetComponent<Slider>();
+        rightBracerSlider = rightBracerUI.GetComponent<Slider>();
+        rightShoulderSlider = rightShoulderUI.GetComponent<Slider>();
+        staminaSignal = staminaSignalUI.GetComponent<Image>();
         SetUI(Screens.game);
     }
 
-    //Update each UI using the values in the controller
+    //Show the starting values, then only update them when something changes
+    void Start()
+    {
+        controller.Health.Changed += ShowHealth;
+        controller.Stamina.Changed += ShowStamina;
+        controller.Hit += OnHit;
+        controller.WeaponDrawn += HideGetReady;
+        controller.StateChanged += OnStateChanged;
+
+        ShowHealth();
+        ShowStamina();
+        ShowArmour();
+    }
+
+    void ShowHealth() { healthSlider.value = controller.Health.Percent; }
+    void ShowStamina() { staminaSlider.value = controller.Stamina.Percent; }
+
+    void ShowArmour()
+    {
+        helmSlider.value = controller.GetHelm();
+        brestSlider.value = controller.GetBrest();
+        leftBracerSlider.value = controller.GetLeftBracer();
+        leftShoulderSlider.value = controller.GetLeftShoulder();
+        rightBracerSlider.value = controller.GetRightBracer();
+        rightShoulderSlider.value = controller.GetRightShoulder();
+    }
+
+    void OnHit(int UIIndex)
+    {
+        ShowArmour();
+        StartCoroutine(SignalHit(UIIndex));
+    }
+
+    void HideGetReady() { getReadyUI.SetActive(false); }
+
+    void OnStateChanged(SwordController.States state)
+    {
+        if (state == SwordController.States.dead)
+            SetUI(Screens.lose);
+    }
+
+    //Fade the stamina warning
     void Update()
     {
-        float sta = controller.GetStamina();
-        staminaUI.GetComponent<Slider>().value = sta;
-        healthUI.GetComponent<Slider>().value = controller.GetHealth();
-        helmUI.GetComponent<Slider>().value = controller.GetHelm();
-        brestUI.GetComponent<Slider>().value = controller.GetBrest();
-        leftBracerUI.GetComponent<Slider>().value = controller.GetLeftBracer();
-        leftShoulderUI.GetComponent<Slider>().value = controller.GetLeftShoulder();
-        rightBracerUI.GetComponent<Slider>().value = controller.GetRightBracer();
-        rightShoulderUI.GetComponent<Slider>().value = controller.GetRightShoulder();
-        SignalStamina(sta);
-
-        if(controller.GetHealth() <= 0)
-            SetUI(Screens.lose);
-
-        if(!controller.sheathed)
-            getReadyUI.SetActive(false);
+        SignalStamina(controller.Stamina.Percent);
     }
 
     float alphaSta = 0;
     float alphaHP = 0;
 
-    public IEnumerator SignalHit(int index)
+    IEnumerator SignalHit(int index)
     {
         GameObject targetUI = healthSignalUIHead;
 
@@ -117,9 +163,9 @@ public class SwordUI : MonoBehaviour
 
         alphaHP = Mathf.Lerp(alphaHP, alphaTarget, Time.deltaTime);
 
-        Color newColor = staminaSignalUI.GetComponent<Image>().color;
+        Color newColor = staminaSignal.color;
         newColor.a = alphaHP;
-        staminaSignalUI.GetComponent<Image>().color = newColor;
+        staminaSignal.color = newColor;
     }
     void SignalHealth(float hp)
     {

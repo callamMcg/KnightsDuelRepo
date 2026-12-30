@@ -7,80 +7,98 @@ public class AudioController : MonoBehaviour
     [SerializeField] AudioSource sword;
     [SerializeField] AudioSource armour;
 
-    [SerializeField] AudioClip[] steps;
-    [SerializeField] AudioClip[] drawWeapon;
-    [SerializeField] AudioClip[] pain;
-    [SerializeField] AudioClip[] myArm;
-    [SerializeField] AudioClip[] scream;
-    [SerializeField] AudioClip[] ting;
-    [SerializeField] AudioClip[] clud;
-    [SerializeField] AudioClip[] win;
-
     private bool screaming = false;
+    private SwordController controller;
+    private FighterSounds sounds;
 
-    public void Step()
+    //Make a sound whenever something happens to the fighter
+    void Start()
     {
-        int ran = Random.Range(0, steps.Length -1);
-        feet.clip = steps[ran];
+        controller = GetComponent<SwordController>();
+        sounds = controller.Definition.GetSounds();
+        controller.Health.Damaged += Pain;
+        controller.StateChanged += OnStateChanged;
+        controller.WeaponDrawn += DrawWeapon;
+        controller.Stepped += Step;
+        controller.LimbSevered += MyArm;
+        controller.SwordHit += OnSwordHit;
+    }
+
+    void OnStateChanged(SwordController.States state)
+    {
+        if (state == SwordController.States.dead && !controller.Beheaded)
+            Scream();
+    }
+
+    void OnSwordHit(CollisionManager.collisionTypes target)
+    {
+        switch (target)
+        {
+            case CollisionManager.collisionTypes.sword:
+                Ting();
+                break;
+            case CollisionManager.collisionTypes.shield:
+            case CollisionManager.collisionTypes.armour:
+                Clud();
+                break;
+        }
+    }
+
+    void Step()
+    {
+        feet.clip = sounds.GetStep();
         feet.Play();
     }
 
-    public void Pain()
+    void Pain()
     {
-        if (screaming) return;
-        int ran = Random.Range(0, pain.Length - 1);
-        mouth.clip = pain[ran];
+        if (screaming || controller.Beheaded) return;
+        mouth.clip = sounds.GetPain();
         mouth.volume = 0.8f;
         mouth.Play();
     }
 
-    public void Scream()
+    void Scream()
     {
-        if(!screaming) return;
-        int ran = Random.Range(0, scream.Length - 1);
-        mouth.clip = scream[ran];
+        if (screaming) return;
+        mouth.clip = sounds.GetScream();
         mouth.volume = 1f;
         screaming = true;
         mouth.Play();
     }
 
-    public void MyArm()
+    void MyArm()
     {
-        int ran = Random.Range(0, myArm.Length - 1);
-        mouth.clip = myArm[ran];
+        mouth.clip = sounds.GetMyArm();
         mouth.volume = 1f;
         screaming = true;
         mouth.Play();
     }
 
-    public void Ting()
+    void Ting()
     {
-        int ran = Random.Range(0, ting.Length - 1);
-        armour.clip = ting[ran];
+        armour.clip = sounds.GetTing();
         armour.Play();
     }
 
-    public void Clud()
+    void Clud()
     {
-        int ran = Random.Range(0, clud.Length - 1);
-        armour.clip = clud[ran];
+        armour.clip = sounds.GetClud();
         armour.Play();
     }
 
     public float Win()
     {
-        int ran = Random.Range(0, win.Length - 1);
-        mouth.clip = win[ran];
+        mouth.clip = sounds.GetWin();
         mouth.volume = 1f;
         screaming = true;
         //mouth.Play();
-        return win[ran].length;
+        return mouth.clip.length;
     }
 
-    public void DrawWeapon()
+    void DrawWeapon()
     {
-        int ran = Random.Range(0, drawWeapon.Length - 1);
-        sword.clip = drawWeapon[ran];
+        sword.clip = sounds.GetDrawWeapon();
         sword.Play();
     }
 }

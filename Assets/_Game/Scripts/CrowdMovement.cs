@@ -1,20 +1,13 @@
 using UnityEngine;
 
+//Someone in the crowd who watches one of the fighters
 public class CrowdMovement : MonoBehaviour
 {
-    [SerializeField] GameObject player;
+    [SerializeField] MatchSetup match;
+    [SerializeField] MatchSetup.Players watching;
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        
-    }
-
-    // Update is called once per frame
     void Update()
     {
-        Vector3 lookDirection = transform.position - player.transform.position;
-        //transform.eulerAngles = lookDirection;
-        transform.LookAt(player.transform);
+        transform.LookAt(match.GetFighter(watching).transform);
     }
 }

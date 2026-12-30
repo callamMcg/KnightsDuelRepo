@@ -2,7 +2,7 @@ using UnityEngine;
 using System.Collections;
 using UnityEngine.VFX;
 
-public class BodyPart : Hit2
+public class BodyPart : HitBox
 {
     [SerializeField] float maxHealth;
     [SerializeField] VisualEffect blood;
@@ -11,7 +11,6 @@ public class BodyPart : Hit2
     [SerializeField] int UIIndex;
     private float health;
     private bool exposed;
-    private bool severed;
     private Rigidbody rb;
 
     private void Start()
@@ -26,11 +25,14 @@ public class BodyPart : Hit2
     }
     public bool IsExposed() { return exposed; }
 
-    public override void HandleHit(Sword2 sword)
+    public override void HandleHit(Sword sword)
     {
-        if(!exposed || severed) return;
+        if(!exposed) return;
         
         health -= sword.GetDamage();
+        //Before the damage is dealt, so that a killing blow to the neck doesn't scream
+        if (health < 0 && head)
+            controller.Decapitate();
         controller.TakeDamage(sword.GetDamage());
         controller.Push(sword.GetForceDirection());
         controller.SignalHit(UIIndex);
@@ -42,10 +44,11 @@ public class BodyPart : Hit2
                 rb.AddForce(sword.GetForceDirection() * sword.GetDamage());
             }
             joint.transform.parent = null;
+            //Everything on the severed limb comes off with it, armour included
+            foreach (HitBox part in joint.GetComponentsInChildren<HitBox>())
+                part.Detach();
             StartCoroutine(Die());
-            if (head)
-                controller.Decapitate();
-            else
+            if (!head)
                 controller.SeverLimb();
         }
     }
@@ -53,7 +56,6 @@ public class BodyPart : Hit2
     IEnumerator Die()
     {
         blood.SetBool("Start", true);
-        if(!head) controller.MyArm();
         yield return new WaitForSeconds(2);
         controller.SetState(SwordController.States.dead);
         yield return new WaitForSeconds(5);

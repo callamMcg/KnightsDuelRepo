@@ -1,48 +1,46 @@
 using UnityEngine;
 using System.Collections;
 
-public class Armour : Hit2
+public class Armour : HitBox
 {
-    [SerializeField] float maxArmour;
-    [SerializeField] float armourStrength;
     [SerializeField] BodyPart body;
-    [SerializeField] bool breakable = true;
     [SerializeField] int UIIndex;
-    private float armour;
+    private ArmourHealth armour;
     private Rigidbody rb;
 
+    public void Setup(ArmourStats armourStats)
+    {
+        armour = new ArmourHealth(armourStats);
+    }
 
     void Start()
     {
-        armour = maxArmour;
         rb = GetComponent<Rigidbody>();
     }
 
-    public override void HandleHit(Sword2 sword)
+    public override void HandleHit(Sword sword)
     {
-        float dmg = sword.GetDamage() / armourStrength;
-        armour -= sword.GetDamage() / armourStrength;
+        float damage = armour.TakeDamage(sword.GetDamage());
         controller.Push(sword.GetForceDirection());
-
-        armour = Mathf.Clamp(armour, 0, maxArmour);
         controller.SignalHit(UIIndex);
 
-        if (armour <= 0 && breakable)
+        if (armour.IsBroken)
         {
+            Detach();
             transform.parent = null;
             rb.constraints = RigidbodyConstraints.None;
             body.Expose();
         }
-        if(armour < -maxArmour / 2 && !breakable)
+        if (armour.IsFatal)
             StartCoroutine(Die());
 
-        if (armour / maxArmour < 0.5f)
-            controller.TakeDamage(dmg * (1 - armour / maxArmour));
+        if (damage > 0)
+            controller.TakeDamage(damage);
     }
 
     public float GetArmourPercent()
     {
-        return armour * 100 / maxArmour;
+        return armour.Percent;
     }
 
     IEnumerator Die()
