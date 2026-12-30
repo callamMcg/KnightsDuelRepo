@@ -10,24 +10,27 @@ public class Sword2 : CollisionManager
     public SwordController controller;
     private Vector3 forceDirection;
     public void SetForceDirection(Vector3 direction) { forceDirection = direction; }
-    private Vector3 earlyPos;
-    private Vector3 latePos;
 
-    private void EarlyUpdate()
-    {
-        earlyPos = transform.position + transform.up * 1.5f;
-    }
+    //Speed of the blade's tip (m/s) that deals the stance's damage unmodified
+    [SerializeField] float normalTipSpeed = 5f;
+    private Vector3 lastTipPos;
+    private float tipSpeed;
 
+    private Vector3 GetTipPos() { return transform.position + transform.up * 1.5f; }
+
+    //Measure how fast the blade moved this frame, after the limbs have been rotated
     private void LateUpdate()
     {
-        latePos = transform.position + transform.up * 1.5f;
+        Vector3 tipPos = GetTipPos();
+        if (Time.deltaTime > 0)
+            tipSpeed = (tipPos - lastTipPos).magnitude / Time.deltaTime;
+        lastTipPos = tipPos;
     }
 
-
+    //Slow touches deal half damage, fast swings deal up to double
     public float GetDamage() 
     {
-        float s = (earlyPos - latePos).magnitude;
-        s = Mathf.Clamp(s, 0.5f, 2);
+        float s = Mathf.Clamp(tipSpeed / normalTipSpeed, 0.5f, 2);
         return damage * s; 
     }
 
@@ -42,6 +45,7 @@ public class Sword2 : CollisionManager
     void Start() 
     { 
         collisionType = collisionTypes.sword; 
+        lastTipPos = GetTipPos();
         sparks.SetBool("Start", false);
         blood.SetBool("Start", false);
         wood.SetBool("Start", false);
