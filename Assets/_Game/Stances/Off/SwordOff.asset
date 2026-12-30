@@ -33,6 +33,8 @@ MonoBehaviour:
       rotation: {x: 0, y: 20, z: 0}
     elbowDirection: {x: 0, y: -1, z: 0}
     maxRoll: 90
+    speed: {x: 6.7, y: 9.2}
+    delay: 0.14
   shieldPositions:
     topLeft:
       position: {x: -0.644, y: -0.186, z: 0.234}
@@ -48,6 +50,8 @@ MonoBehaviour:
       rotation: {x: 30, y: -55, z: 0}
     elbowDirection: {x: 0, y: -1, z: 0}
     maxRoll: 0
+    speed: {x: 21, y: 21}
+    delay: 0.14
   force: 2
   damage: 12
   speed: 3
