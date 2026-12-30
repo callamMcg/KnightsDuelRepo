@@ -7206,7 +7206,7 @@ MonoBehaviour:
   - m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 4417902653381207946}
-        m_TargetAssemblyTypeName: FighterInput, Assembly-CSharp
+        m_TargetAssemblyTypeName: FighterInput, KnightsDuel
         m_MethodName: OnMoveBody
         m_Mode: 0
         m_Arguments:
@@ -7222,7 +7222,7 @@ MonoBehaviour:
   - m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 4417902653381207946}
-        m_TargetAssemblyTypeName: FighterInput, Assembly-CSharp
+        m_TargetAssemblyTypeName: FighterInput, KnightsDuel
         m_MethodName: OnMoveWeapon
         m_Mode: 0
         m_Arguments:
@@ -7238,7 +7238,7 @@ MonoBehaviour:
   - m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 4417902653381207946}
-        m_TargetAssemblyTypeName: FighterInput, Assembly-CSharp
+        m_TargetAssemblyTypeName: FighterInput, KnightsDuel
         m_MethodName: OnHoldStance
         m_Mode: 0
         m_Arguments:
@@ -7254,7 +7254,7 @@ MonoBehaviour:
   - m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 4417902653381207946}
-        m_TargetAssemblyTypeName: FighterInput, Assembly-CSharp
+        m_TargetAssemblyTypeName: FighterInput, KnightsDuel
         m_MethodName: OnHoldStance
         m_Mode: 0
         m_Arguments:
@@ -7270,7 +7270,7 @@ MonoBehaviour:
   - m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 4417902653381207946}
-        m_TargetAssemblyTypeName: FighterInput, Assembly-CSharp
+        m_TargetAssemblyTypeName: FighterInput, KnightsDuel
         m_MethodName: OnBottomLeft
         m_Mode: 0
         m_Arguments:
