@@ -11,6 +11,11 @@ public class SwordGameMode : MonoBehaviour
     [SerializeField] AudioClip[] headLines;
     [SerializeField] AudioClip[] normalLines;
 
+    //Limits of where the fighters can stand
+    [SerializeField] float arenaMinX = -20;
+    [SerializeField] float arenaMaxX = 20;
+    [SerializeField] float arenaMinZ = -4;
+    [SerializeField] float arenaMaxZ = 11;
 
     public bool arm = false;
     public bool head = false;
@@ -37,6 +42,13 @@ public class SwordGameMode : MonoBehaviour
         }
         KingsMouth.Play();
 
+    }
+
+    public Vector3 ClampToArena(Vector3 position)
+    {
+        position.x = Mathf.Clamp(position.x, arenaMinX, arenaMaxX);
+        position.z = Mathf.Clamp(position.z, arenaMinZ, arenaMaxZ);
+        return position;
     }
 
     public void StartRecording()
