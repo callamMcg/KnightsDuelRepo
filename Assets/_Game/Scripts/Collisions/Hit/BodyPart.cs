@@ -11,7 +11,6 @@ public class BodyPart : HitBox
     [SerializeField] int UIIndex;
     private float health;
     private bool exposed;
-    private bool severed;
     private Rigidbody rb;
 
     private void Start()
@@ -28,7 +27,7 @@ public class BodyPart : HitBox
 
     public override void HandleHit(Sword sword)
     {
-        if(!exposed || severed) return;
+        if(!exposed) return;
         
         health -= sword.GetDamage();
         //Before the damage is dealt, so that a killing blow to the neck doesn't scream
@@ -45,9 +44,9 @@ public class BodyPart : HitBox
                 rb.AddForce(sword.GetForceDirection() * sword.GetDamage());
             }
             joint.transform.parent = null;
-            //Everything on the severed limb stops counting as part of the body
-            foreach (BodyPart part in joint.GetComponentsInChildren<BodyPart>())
-                part.severed = true;
+            //Everything on the severed limb comes off with it, armour included
+            foreach (HitBox part in joint.GetComponentsInChildren<HitBox>())
+                part.Detach();
             StartCoroutine(Die());
             if (!head)
                 controller.SeverLimb();

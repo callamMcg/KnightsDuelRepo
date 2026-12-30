@@ -4,8 +4,14 @@ public abstract class HitBox : CollisionManager
 {
     public SwordController controller;
 
+    //Has this come off the fighter? They don't feel hits on it any more
+    private bool detached;
+    public void Detach() { detached = true; }
+
     public override void HandleCollisionEnter(Collision hit)
     {
+        if (detached) return;
+
         CollisionManager otherManager = hit.gameObject.GetComponent<CollisionManager>();
         if (otherManager != null)
         {

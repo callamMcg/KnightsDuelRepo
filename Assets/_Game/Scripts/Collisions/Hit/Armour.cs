@@ -26,6 +26,7 @@ public class Armour : HitBox
 
         if (armour.IsBroken)
         {
+            Detach();
             transform.parent = null;
             rb.constraints = RigidbodyConstraints.None;
             body.Expose();
