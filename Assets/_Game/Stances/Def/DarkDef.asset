@@ -18,6 +18,36 @@ MonoBehaviour:
   rShoulder: {fileID: 11400000, guid: 4f6f771c0d6b0ee4db02b4e1fc68c8d8, type: 2}
   rElbow: {fileID: 11400000, guid: 27836211eed7a0242bbce6657353d08c, type: 2}
   rWrist: {fileID: 11400000, guid: ed621d15f8e6ad34fbb6365ef01c2ce2, type: 2}
+  swordPositions:
+    topLeft:
+      position: {x: -0.136, y: 0.596, z: 0.509}
+      rotation: {x: -90, y: -15, z: 0}
+    topRight:
+      position: {x: 0.302, y: 0.596, z: 0.432}
+      rotation: {x: -90, y: 35, z: 0}
+    bottomLeft:
+      position: {x: -0.213, y: -0.503, z: 0.797}
+      rotation: {x: -75, y: -15, z: 0}
+    bottomRight:
+      position: {x: 0.473, y: -0.503, z: 0.676}
+      rotation: {x: -75, y: 35, z: 0}
+    elbowDirection: {x: 0, y: -1, z: 0}
+    maxRoll: 90
+  shieldPositions:
+    topLeft:
+      position: {x: -0.424, y: 0.49, z: 0.735}
+      rotation: {x: -20, y: -30, z: 0}
+    topRight:
+      position: {x: 0.424, y: 0.49, z: 0.735}
+      rotation: {x: -20, y: 30, z: 0}
+    bottomLeft:
+      position: {x: -0.399, y: -0.339, z: 0.691}
+      rotation: {x: 0, y: -30, z: 0}
+    bottomRight:
+      position: {x: 0.399, y: -0.339, z: 0.691}
+      rotation: {x: 0, y: 30, z: 0}
+    elbowDirection: {x: 0, y: -1, z: 0}
+    maxRoll: 0
   force: 17
   damage: 2
   speed: 1.5
