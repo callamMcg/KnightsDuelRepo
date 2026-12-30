@@ -36,7 +36,7 @@ public class AudioController : MonoBehaviour
 
     public void Scream()
     {
-        if(!screaming) return;
+        if (screaming) return;
         int ran = Random.Range(0, scream.Length);
         mouth.clip = scream[ran];
         mouth.volume = 1f;

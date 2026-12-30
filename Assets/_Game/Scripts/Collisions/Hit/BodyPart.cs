@@ -31,6 +31,9 @@ public class BodyPart : Hit2
         if(!exposed || severed) return;
         
         health -= sword.GetDamage();
+        //Before the damage is dealt, so that a killing blow to the neck doesn't scream
+        if (health < 0 && head)
+            controller.Decapitate();
         controller.TakeDamage(sword.GetDamage());
         controller.Push(sword.GetForceDirection());
         controller.SignalHit(UIIndex);
@@ -43,9 +46,7 @@ public class BodyPart : Hit2
             }
             joint.transform.parent = null;
             StartCoroutine(Die());
-            if (head)
-                controller.Decapitate();
-            else
+            if (!head)
                 controller.SeverLimb();
         }
     }
