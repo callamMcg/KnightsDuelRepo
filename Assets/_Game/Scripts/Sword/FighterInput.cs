@@ -1,6 +1,5 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
-using Stances = StanceController.Stances;
 
 //Turns the inputs of a player into commands for their fighter. An AI could give a fighter the same commands
 public class FighterInput : MonoBehaviour
@@ -18,9 +17,14 @@ public class FighterInput : MonoBehaviour
     //When first pressed, step
     public void OnMoveBody(InputAction.CallbackContext action) { if (action.started) fighter.Step(action.ReadValue<Vector2>()); }
 
-    //Change to the stance while the button is held
-    public void OnOffensive(InputAction.CallbackContext action) { fighter.ChangeStance(action.canceled ? Stances.basic : Stances.offensive); }
-    public void OnDefensive(InputAction.CallbackContext action) { fighter.ChangeStance(action.canceled ? Stances.basic : Stances.defensive); }
+    //Change to a stance while its button is held. Every stance button uses this, and the fighter's definition says which stance it is
+    public void OnHoldStance(InputAction.CallbackContext action)
+    {
+        SwordStance stance = fighter.Definition.GetHeldStance(action.action.name);
+        if (stance == null) return;
+
+        fighter.ChangeStance(action.canceled ? fighter.Definition.GetBasicStance() : stance);
+    }
 
     //Restart Game
     public void OnBottomLeft(InputAction.CallbackContext action) { if (action.performed) fighter.ReturnToMenu(); }

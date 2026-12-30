@@ -1,11 +1,10 @@
 using System;
 using UnityEngine;
 using System.Collections;
-using System.Collections.Generic;
 using UnityEngine.SceneManagement;
-using Stances = StanceController.Stances;
 
-/* A sword fighter. This holds the fighter's Inspector values and decides what the fighter does in each state
+/* A sword fighter. This decides what the fighter does in each state
+ * Who the fighter is comes from their FighterDefinition, and MatchSetup puts them in the arena
  * The work itself is done by:
  * FighterHealth, FighterStamina - how much is left
  * StanceController, FighterArm - how the arms and the sword move
@@ -17,18 +16,6 @@ using Stances = StanceController.Stances;
 public class SwordController : MonoBehaviour
 {
     //-------------INSPECTOR VALUES-------------\\
-
-    //Stats Object
-    [SerializeField] SwordFighterStats stats;
-
-    //UI Assignment
-    [SerializeField] Canvas UI;
-
-    //Game World References
-    [SerializeField] SwordGameMode gameMode;
-    [SerializeField] SwordController enemy;
-    [SerializeField] GameObject king;
-    [SerializeField] CameraManager kingCam;
 
     //Hit Boxes
     [SerializeField] Armour helm;
@@ -46,26 +33,25 @@ public class SwordController : MonoBehaviour
     [SerializeField] MovingLimb lElbow;
     [SerializeField] MovingLimb lWrist;
 
-    //Stances
-    [SerializeField] SwordStance basicStance;
-    [SerializeField] SwordStance offensiveStance;
-    [SerializeField] SwordStance defensiveStance;
-    [SerializeField] SwordStance topLeftStance;
-    [SerializeField] SwordStance topRightStance;
-    [SerializeField] SwordStance bottomLeftStance;
-    [SerializeField] SwordStance bottomRightStance;
-    [SerializeField] SwordStance tiredStance;
-
     //Sword
     [SerializeField] Sword2 sword;
     [SerializeField] float readyTimerMax;
 
     //Body
-    [SerializeField] GameObject body;
     [SerializeField] float maxDistance;
     [SerializeField] Camera eyes;
 
     //-------------VARIABLES-------------\\
+
+    //Who this fighter is
+    public FighterDefinition Definition { get; private set; }
+    private SwordFighterStats stats;
+
+    //The match they are in
+    private SwordController enemy;
+    private SwordGameMode gameMode;
+    private GameObject king;
+    private CameraManager kingCam;
 
     //Parts of the fighter
     public FighterHealth Health { get; private set; }
@@ -114,6 +100,34 @@ public class SwordController : MonoBehaviour
     public float GetRightShoulder() { return rShoulderPlate.GetArmourPercent(); }
     public float GetRightBracer() { return rBracer.GetArmourPercent(); }
 
+    //-------------SETUP------------\\
+
+    //This has to be called before the fighter wakes up
+    public void Setup(FighterDefinition definition, SwordController opponent, MatchSetup match)
+    {
+        Definition = definition;
+        stats = definition.GetStats();
+        enemy = opponent;
+        gameMode = match.GetGameMode();
+        king = match.GetKing();
+        kingCam = match.GetKingCam();
+
+        helm.Setup(definition.GetHelm());
+        brestPlate.Setup(definition.GetBrestPlate());
+        rShoulderPlate.Setup(definition.GetRShoulderPlate());
+        rBracer.Setup(definition.GetRBracer());
+        lShoulderPlate.Setup(definition.GetLShoulderPlate());
+        lBracer.Setup(definition.GetLBracer());
+    }
+
+    //Leave the fighter's own helmet out of their view, and choose if the sound is heard from here
+    public void SetView(int helmetLayer, bool listens)
+    {
+        helm.gameObject.layer = helmetLayer;
+        eyes.cullingMask &= ~(1 << helmetLayer);
+        eyes.GetComponent<AudioListener>().enabled = listens;
+    }
+
     //-------------UNITY METHODS------------\\
 
     void Awake()
@@ -124,17 +138,6 @@ public class SwordController : MonoBehaviour
         movement = new FighterMovement(transform, stats, gameMode);
         view = new FighterCamera(eyes.transform);
         stance = new StanceController(
-            new Dictionary<Stances, SwordStance>
-            {
-                { Stances.basic, basicStance },
-                { Stances.offensive, offensiveStance },
-                { Stances.defensive, defensiveStance },
-                { Stances.topLeft, topLeftStance },
-                { Stances.topRight, topRightStance },
-                { Stances.bottomLeft, bottomLeftStance },
-                { Stances.bottomRight, bottomRightStance },
-                { Stances.tired, tiredStance }
-            },
             new FighterArm(transform, rShoulder, rElbow, rWrist),
             new FighterArm(transform, lShoulder, lElbow, lWrist),
             sword);
@@ -165,8 +168,8 @@ public class SwordController : MonoBehaviour
         view.Shake();
 
         Stamina.Recharge(Time.deltaTime);
-        if (stance.Current == Stances.tired && !Stamina.IsLow)
-            stance.Set(Stances.basic);
+        if (stance.Current == Definition.GetTiredStance() && !Stamina.IsLow)
+            stance.Set(Definition.GetBasicStance());
     }
 
     //-------------STATE MACHINE------------\\
@@ -180,15 +183,15 @@ public class SwordController : MonoBehaviour
         switch (state)
         {
             case States.ready:
-                stance.Set(Stances.bottomLeft);
+                stance.Set(Definition.GetReadyStance());
                 if (king != null)
                     focus = king;
                 break;
             case States.fighting:
                 if (enemy != null)
                     focus = enemy.gameObject;
-                if (stance.Current == Stances.bottomLeft)
-                    stance.Set(Stances.basic);
+                if (stance.Current == Definition.GetReadyStance())
+                    stance.Set(Definition.GetBasicStance());
                 break;
             case States.rebounding:
                 break;
@@ -219,7 +222,7 @@ public class SwordController : MonoBehaviour
 
             case States.fighting:
                 sword.SetForceDirection(weaponInput.x < 0 ? Vector3.left : Vector3.right);
-                stance.Rotate(weaponInput * stance.SwordSpeed, weaponInput * stance.SwordSpeed);
+                stance.Rotate(weaponInput * stance.Current.GetSpeed(), weaponInput * stance.Current.GetSpeed());
                 break;
 
             case States.rebounding:
@@ -236,7 +239,7 @@ public class SwordController : MonoBehaviour
         }
 
         if (weaponInput.magnitude > stats.GetSwingThreshold())
-            SpendStamina(stance.SwingCost * Time.deltaTime);
+            SpendStamina(stance.Current.GetSwingCost() * Time.deltaTime);
     }
 
     //Draw the sword once the weapon has been held up for long enough
@@ -245,7 +248,7 @@ public class SwordController : MonoBehaviour
         if (readyTimer < 0)
         {
             SetState(States.fighting);
-            stance.Set(Stances.basic);
+            stance.Set(Definition.GetBasicStance());
             WeaponDrawn?.Invoke();
         }
         else if (weaponInput.y > 0) readyTimer -= Time.deltaTime;
@@ -255,19 +258,19 @@ public class SwordController : MonoBehaviour
 
     void SpendStamina(float cost)
     {
-        Stamina.Spend(cost, stance.StaminaCooldown);
+        Stamina.Spend(cost, stance.Current.GetStaminaCooldown());
         if (Stamina.IsLow)
-            stance.Set(Stances.tired);
+            stance.Set(Definition.GetTiredStance());
     }
 
     IEnumerator Winning()
     {
-        stance.Set(Stances.topRight);
+        stance.Set(Definition.GetVictoryStance());
         yield return new WaitForSeconds(2);
         focus = king;
         float timeDelay = GetComponent<AudioController>().Win();
         yield return new WaitForSeconds(timeDelay);
-        stance.Set(Stances.bottomLeft);
+        stance.Set(Definition.GetReadyStance());
         yield return new WaitForSeconds(timeDelay);
         gameMode.EndGame();
     }
@@ -303,7 +306,7 @@ public class SwordController : MonoBehaviour
 
         reboundTimer = time;
         rRebound = right;
-        lRebound = left && stance.Current != Stances.defensive;
+        lRebound = left && !stance.Current.GetHoldsShield();
     }
 
     //-------------COMMANDS------------\\
@@ -319,9 +322,9 @@ public class SwordController : MonoBehaviour
     }
 
     //Only possible while fighting and not tired
-    public void ChangeStance(Stances newStance)
+    public void ChangeStance(SwordStance newStance)
     {
-        if (stance.Current == Stances.tired || state != States.fighting) return;
+        if (stance.Current == Definition.GetTiredStance() || state != States.fighting) return;
         stance.Set(newStance);
     }
 

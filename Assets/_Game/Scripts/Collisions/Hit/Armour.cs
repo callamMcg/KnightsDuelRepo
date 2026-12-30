@@ -3,40 +3,41 @@ using System.Collections;
 
 public class Armour : Hit2
 {
-    [SerializeField] float maxArmour;
-    [SerializeField] float armourStrength;
     [SerializeField] BodyPart body;
-    [SerializeField] bool breakable = true;
     [SerializeField] int UIIndex;
+    private ArmourStats stats;
     private float armour;
     private Rigidbody rb;
 
-
-    //Awake so that the armour is ready when the UI first shows it
-    void Awake()
+    public void Setup(ArmourStats armourStats)
     {
-        armour = maxArmour;
+        stats = armourStats;
+        armour = stats.max;
+    }
+
+    void Start()
+    {
         rb = GetComponent<Rigidbody>();
     }
 
     public override void HandleHit(Sword2 sword)
     {
-        float dmg = sword.GetDamage() / armourStrength;
-        armour -= sword.GetDamage() / armourStrength;
+        float dmg = sword.GetDamage() / stats.strength;
+        armour -= sword.GetDamage() / stats.strength;
         controller.Push(sword.GetForceDirection());
 
         //Unbreakable armour can be beaten past 0, down to the point where the blows kill
-        float minArmour = breakable ? 0 : -maxArmour / 2;
-        armour = Mathf.Clamp(armour, minArmour, maxArmour);
+        float minArmour = stats.breakable ? 0 : -stats.max / 2;
+        armour = Mathf.Clamp(armour, minArmour, stats.max);
         controller.SignalHit(UIIndex);
 
-        if (armour <= 0 && breakable)
+        if (armour <= 0 && stats.breakable)
         {
             transform.parent = null;
             rb.constraints = RigidbodyConstraints.None;
             body.Expose();
         }
-        if (armour <= minArmour && !breakable)
+        if (armour <= minArmour && !stats.breakable)
             StartCoroutine(Die());
 
         float armourLeft = GetArmourPercent() / 100;
@@ -46,7 +47,7 @@ public class Armour : Hit2
 
     public float GetArmourPercent()
     {
-        return Mathf.Max(armour, 0) * 100 / maxArmour;
+        return Mathf.Max(armour, 0) * 100 / stats.max;
     }
 
     IEnumerator Die()
