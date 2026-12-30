@@ -22,17 +22,17 @@ public class SwordGameMode : MonoBehaviour
         replayCam.StartPlayback();
         if(arm)
         {
-            int ran = Random.Range(0, armLines.Length - 1);
+            int ran = Random.Range(0, armLines.Length);
             KingsMouth.clip = armLines[ran];
         }
         else if(head)
         {
-            int ran = Random.Range(0, headLines.Length - 1);
+            int ran = Random.Range(0, headLines.Length);
             KingsMouth.clip = headLines[ran];
         }
         else
         {
-            int ran = Random.Range(0, normalLines.Length - 1);
+            int ran = Random.Range(0, normalLines.Length);
             KingsMouth.clip = normalLines[ran];
         }
         KingsMouth.Play();
