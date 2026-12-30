@@ -1204,6 +1204,7 @@ MonoBehaviour:
   left: {fileID: 1708839905}
   right: {fileID: 926549285}
   level: SwordFighting
+  match: {fileID: 11400000, guid: 56905dabf70d4dc69ef03b695d937650, type: 2}
   controller: {fileID: 2013875284}
   menu: 4
 --- !u!1001 &71317690
@@ -10425,7 +10426,8 @@ MonoBehaviour:
   down: {fileID: 176240557}
   left: {fileID: 63284369}
   right: {fileID: 1708839905}
-  level: Alpha2
+  level: SwordFighting
+  match: {fileID: 11400000, guid: 5842d83cbd654d97975dce9029996b33, type: 2}
   controller: {fileID: 2013875284}
   menu: 4
 --- !u!4 &929347307 stripped
@@ -17867,7 +17869,8 @@ MonoBehaviour:
   down: {fileID: 176240557}
   left: {fileID: 926549285}
   right: {fileID: 63284369}
-  level: Alpha1
+  level: SwordFighting
+  match: {fileID: 11400000, guid: 792f725f281b4a3da86748d0e3181400, type: 2}
   controller: {fileID: 2013875284}
   menu: 4
 --- !u!1001 &1711929188
