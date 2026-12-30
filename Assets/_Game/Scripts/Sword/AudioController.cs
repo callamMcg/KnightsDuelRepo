@@ -17,15 +17,48 @@ public class AudioController : MonoBehaviour
     [SerializeField] AudioClip[] win;
 
     private bool screaming = false;
+    private SwordController controller;
 
-    public void Step()
+    //Make a sound whenever something happens to the fighter
+    void Start()
+    {
+        controller = GetComponent<SwordController>();
+        controller.Health.Damaged += Pain;
+        controller.StateChanged += OnStateChanged;
+        controller.WeaponDrawn += DrawWeapon;
+        controller.Stepped += Step;
+        controller.LimbSevered += MyArm;
+        controller.SwordHit += OnSwordHit;
+    }
+
+    void OnStateChanged(SwordController.States state)
+    {
+        if (state == SwordController.States.dead && !controller.Beheaded)
+            Scream();
+    }
+
+    void OnSwordHit(CollisionManager.collisionTypes target)
+    {
+        switch (target)
+        {
+            case CollisionManager.collisionTypes.sword:
+                Ting();
+                break;
+            case CollisionManager.collisionTypes.shield:
+            case CollisionManager.collisionTypes.armour:
+                Clud();
+                break;
+        }
+    }
+
+    void Step()
     {
         int ran = Random.Range(0, steps.Length);
         feet.clip = steps[ran];
         feet.Play();
     }
 
-    public void Pain()
+    void Pain()
     {
         if (screaming) return;
         int ran = Random.Range(0, pain.Length);
@@ -34,7 +67,7 @@ public class AudioController : MonoBehaviour
         mouth.Play();
     }
 
-    public void Scream()
+    void Scream()
     {
         if (screaming) return;
         int ran = Random.Range(0, scream.Length);
@@ -44,7 +77,7 @@ public class AudioController : MonoBehaviour
         mouth.Play();
     }
 
-    public void MyArm()
+    void MyArm()
     {
         int ran = Random.Range(0, myArm.Length);
         mouth.clip = myArm[ran];
@@ -53,14 +86,14 @@ public class AudioController : MonoBehaviour
         mouth.Play();
     }
 
-    public void Ting()
+    void Ting()
     {
         int ran = Random.Range(0, ting.Length);
         armour.clip = ting[ran];
         armour.Play();
     }
 
-    public void Clud()
+    void Clud()
     {
         int ran = Random.Range(0, clud.Length);
         armour.clip = clud[ran];
@@ -77,7 +110,7 @@ public class AudioController : MonoBehaviour
         return win[ran].length;
     }
 
-    public void DrawWeapon()
+    void DrawWeapon()
     {
         int ran = Random.Range(0, drawWeapon.Length);
         sword.clip = drawWeapon[ran];

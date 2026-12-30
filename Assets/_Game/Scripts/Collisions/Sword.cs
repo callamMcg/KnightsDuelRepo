@@ -56,6 +56,7 @@ public class Sword2 : CollisionManager
     {
         CollisionManager otherManager = hit.gameObject.GetComponent<CollisionManager>();
         controller.Rebound(hit.contacts[0].normal, otherManager.coefficiency, otherManager.reboundTimer, true, false);
+        controller.SignalSwordHit(otherManager.collisionType);
 
         switch (otherManager.collisionType)
         {
@@ -63,13 +64,11 @@ public class Sword2 : CollisionManager
                 sparks.transform.position = hit.contacts[0].point;
                 sparks.transform.rotation = Quaternion.Euler(transform.rotation * forceDirection);
                 sparks.SetBool("Start", true);
-                controller.Ting();
                 break;
             case collisionTypes.shield:
                 wood.transform.position = hit.contacts[0].point;
                 wood.transform.rotation = Quaternion.Euler(transform.rotation * forceDirection);
                 wood.SetBool("Start", true);
-                controller.Clud();
                 break;
             case collisionTypes.limb:
                 blood.transform.position = hit.contacts[0].point;
@@ -81,7 +80,6 @@ public class Sword2 : CollisionManager
                 steel.transform.position = hit.contacts[0].point;
                 steel.transform.rotation = Quaternion.Euler(transform.rotation * forceDirection);
                 steel.SetBool("Start", true);
-                controller.Clud();
                 break;
             default:
                 break;

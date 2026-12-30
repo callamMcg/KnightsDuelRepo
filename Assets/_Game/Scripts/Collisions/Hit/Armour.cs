@@ -12,7 +12,8 @@ public class Armour : Hit2
     private Rigidbody rb;
 
 
-    void Start()
+    //Awake so that the armour is ready when the UI first shows it
+    void Awake()
     {
         armour = maxArmour;
         rb = GetComponent<Rigidbody>();

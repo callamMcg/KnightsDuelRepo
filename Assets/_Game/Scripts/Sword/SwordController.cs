@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 using System.Collections;
 using System.Collections.Generic;
@@ -11,6 +12,7 @@ using Stances = StanceController.Stances;
  * StanceController, FighterArm - how the arms and the sword move
  * FighterMovement - where the body is and which way it faces
  * FighterCamera - the fighter's view
+ * SwordUI and AudioController listen to the events
  */
 public class SwordController : MonoBehaviour
 {
@@ -57,7 +59,6 @@ public class SwordController : MonoBehaviour
     //Sword
     [SerializeField] Sword2 sword;
     [SerializeField] float readyTimerMax;
-    public bool sheathed = true;
 
     //Body
     [SerializeField] GameObject body;
@@ -67,16 +68,18 @@ public class SwordController : MonoBehaviour
     //-------------VARIABLES-------------\\
 
     //Parts of the fighter
-    private FighterHealth health;
-    private FighterStamina stamina;
+    public FighterHealth Health { get; private set; }
+    public FighterStamina Stamina { get; private set; }
     private StanceController stance;
     private FighterMovement movement;
     private FighterCamera view;
-    private AudioController audioController;
 
     //State Machine
     public enum States { ready, fighting, rebounding, dead, won }
     private States state;
+
+    //Has this fighter lost their head
+    public bool Beheaded { get; private set; }
 
     //What the fighter is looking at
     private GameObject focus;
@@ -91,10 +94,19 @@ public class SwordController : MonoBehaviour
     private bool rRebound;
     private bool lRebound;
 
+    //-------------EVENTS------------\\
+
+    public event Action<States> StateChanged;
+    public event Action WeaponDrawn;
+    public event Action Stepped;
+    public event Action LimbSevered;
+    //This fighter was hit, with the index of the UI that shows where
+    public event Action<int> Hit;
+    //This fighter's sword hit something
+    public event Action<CollisionManager.collisionTypes> SwordHit;
+
     //-------------GET FUNCTIONS------------\\
 
-    public float GetStamina() { return stamina.Percent; }
-    public float GetHealth() { return health.Percent; }
     public float GetHelm() { return helm.GetArmourPercent(); }
     public float GetBrest() { return brestPlate.GetArmourPercent(); }
     public float GetLeftShoulder() { return lShoulderPlate.GetArmourPercent(); }
@@ -106,12 +118,9 @@ public class SwordController : MonoBehaviour
 
     void Awake()
     {
-        audioController = GetComponent<AudioController>();
-
-        health = new FighterHealth(stats.GetMaxHealth());
-        health.Damaged += audioController.Pain;
-        health.Died += () => SetState(States.dead);
-        stamina = new FighterStamina(stats);
+        Health = new FighterHealth(stats.GetMaxHealth());
+        Health.Died += () => SetState(States.dead);
+        Stamina = new FighterStamina(stats);
         movement = new FighterMovement(transform, stats, gameMode);
         view = new FighterCamera(eyes.transform);
         stance = new StanceController(
@@ -155,8 +164,8 @@ public class SwordController : MonoBehaviour
         movement.Move();
         view.Shake();
 
-        stamina.Recharge(Time.deltaTime);
-        if (stance.Current == Stances.tired && !stamina.IsLow)
+        Stamina.Recharge(Time.deltaTime);
+        if (stance.Current == Stances.tired && !Stamina.IsLow)
             stance.Set(Stances.basic);
     }
 
@@ -176,7 +185,6 @@ public class SwordController : MonoBehaviour
                     focus = king;
                 break;
             case States.fighting:
-                sheathed = false;
                 if (enemy != null)
                     focus = enemy.gameObject;
                 if (stance.Current == Stances.bottomLeft)
@@ -185,9 +193,7 @@ public class SwordController : MonoBehaviour
             case States.rebounding:
                 break;
             case States.dead:
-                health.Kill();
-                if (!gameMode.head)
-                    audioController.Scream();
+                Health.Kill();
                 movement.StartFall();
                 enemy.SetState(States.won);
                 break;
@@ -196,6 +202,8 @@ public class SwordController : MonoBehaviour
                     StartCoroutine(Winning());
                 break;
         }
+
+        StateChanged?.Invoke(state);
     }
 
     //Manage how the arms are rotated depending on the state
@@ -238,7 +246,7 @@ public class SwordController : MonoBehaviour
         {
             SetState(States.fighting);
             stance.Set(Stances.basic);
-            audioController.DrawWeapon();
+            WeaponDrawn?.Invoke();
         }
         else if (weaponInput.y > 0) readyTimer -= Time.deltaTime;
         else readyTimer += Time.deltaTime;
@@ -247,8 +255,8 @@ public class SwordController : MonoBehaviour
 
     void SpendStamina(float cost)
     {
-        stamina.Spend(cost, stance.StaminaCooldown);
-        if (stamina.IsLow)
+        Stamina.Spend(cost, stance.StaminaCooldown);
+        if (Stamina.IsLow)
             stance.Set(Stances.tired);
     }
 
@@ -257,7 +265,7 @@ public class SwordController : MonoBehaviour
         stance.Set(Stances.topRight);
         yield return new WaitForSeconds(2);
         focus = king;
-        float timeDelay = audioController.Win();
+        float timeDelay = GetComponent<AudioController>().Win();
         yield return new WaitForSeconds(timeDelay);
         stance.Set(Stances.bottomLeft);
         yield return new WaitForSeconds(timeDelay);
@@ -266,15 +274,23 @@ public class SwordController : MonoBehaviour
 
     //-------------HITS------------\\
 
-    public void TakeDamage(float damage) { health.TakeDamage(damage); }
+    public void TakeDamage(float damage) { Health.TakeDamage(damage); }
     public void Push(Vector3 force) { movement.Push(force); }
-    public void StartShake() { view.StartShake(health.Percent); }
-    public void SignalHit(int UIIndex) { StartCoroutine(GetComponent<SwordUI>().SignalHit(UIIndex)); }
-    public void Ting() { audioController.Ting(); }
-    public void Clud() { audioController.Clud(); }
-    public void MyArm() { audioController.MyArm(); }
-    public void Decapitate() { gameMode.head = true; }
-    public void SeverLimb() { gameMode.arm = true; }
+    public void StartShake() { view.StartShake(Health.Percent); }
+    public void SignalHit(int UIIndex) { Hit?.Invoke(UIIndex); }
+    public void SignalSwordHit(CollisionManager.collisionTypes target) { SwordHit?.Invoke(target); }
+
+    public void Decapitate()
+    {
+        Beheaded = true;
+        gameMode.head = true;
+    }
+
+    public void SeverLimb()
+    {
+        gameMode.arm = true;
+        LimbSevered?.Invoke();
+    }
 
     //Stop limb rotation and rebound off of something
     public void Rebound(Vector3 normal, float coefficiency, float time, bool right, bool left)
@@ -300,7 +316,7 @@ public class SwordController : MonoBehaviour
     {
         if (!action.started) return;
 
-        audioController.Step();
+        Stepped?.Invoke();
         movement.Step(action.ReadValue<Vector2>(), enemy.transform.position, maxDistance);
         SpendStamina(stats.GetStepCost());
     }
