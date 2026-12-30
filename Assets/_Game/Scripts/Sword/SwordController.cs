@@ -2,7 +2,6 @@ using System;
 using UnityEngine;
 using System.Collections;
 using System.Collections.Generic;
-using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
 using Stances = StanceController.Stances;
 
@@ -13,6 +12,7 @@ using Stances = StanceController.Stances;
  * FighterMovement - where the body is and which way it faces
  * FighterCamera - the fighter's view
  * SwordUI and AudioController listen to the events
+ * FighterInput gives the commands
  */
 public class SwordController : MonoBehaviour
 {
@@ -154,7 +154,7 @@ public class SwordController : MonoBehaviour
         }
 
         movement.LookTowards(focus.transform.position);
-        MoveWeapon();
+        RotateArms();
 
         if (state == States.won)
             return;
@@ -207,7 +207,7 @@ public class SwordController : MonoBehaviour
     }
 
     //Manage how the arms are rotated depending on the state
-    void MoveWeapon()
+    void RotateArms()
     {
         switch (state)
         {
@@ -306,36 +306,29 @@ public class SwordController : MonoBehaviour
         lRebound = left && stance.Current != Stances.defensive;
     }
 
-    //-----------------------INPUT METHODS----------------------\\
+    //-------------COMMANDS------------\\
 
-    //Change the weapon input
-    public void OnMoveWeapon(InputAction.CallbackContext action) { weaponInput = action.ReadValue<Vector2>(); }
+    //Set how the weapon is being moved
+    public void MoveWeapon(Vector2 direction) { weaponInput = direction; }
 
-    //When first pressed, step
-    public void OnMoveBody(InputAction.CallbackContext action)
+    public void Step(Vector2 direction)
     {
-        if (!action.started) return;
-
         Stepped?.Invoke();
-        movement.Step(action.ReadValue<Vector2>(), enemy.transform.position, maxDistance);
+        movement.Step(direction, enemy.transform.position, maxDistance);
         SpendStamina(stats.GetStepCost());
     }
 
-    //Change to the right stance
-    public void OnOffensive(InputAction.CallbackContext action) { HandleStanceChange(action, Stances.offensive); }
-    public void OnDefensive(InputAction.CallbackContext action) { HandleStanceChange(action, Stances.defensive); }
-
-    //If the stance was cancled set stance to basic, otherwise set stance to new stance
-    void HandleStanceChange(InputAction.CallbackContext action, Stances newStance)
+    //Only possible while fighting and not tired
+    public void ChangeStance(Stances newStance)
     {
         if (stance.Current == Stances.tired || state != States.fighting) return;
-        stance.Set(action.canceled ? Stances.basic : newStance);
+        stance.Set(newStance);
     }
 
-    //Restart Game
-    public void OnBottomLeft(InputAction.CallbackContext action)
+    //Only possible once the fight is over
+    public void ReturnToMenu()
     {
-        if ((state == States.dead || state == States.won) && action.performed)
+        if (state == States.dead || state == States.won)
             SceneManager.LoadScene("Menu");
     }
 }

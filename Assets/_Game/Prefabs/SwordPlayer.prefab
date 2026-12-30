@@ -7082,6 +7082,7 @@ GameObject:
   m_Component:
   - component: {fileID: 3967030594670061977}
   - component: {fileID: 5242181179565448760}
+  - component: {fileID: 4417902653381207946}
   - component: {fileID: 1384208282872243873}
   - component: {fileID: 295687311634551404}
   - component: {fileID: 4885599521379897852}
@@ -7157,6 +7158,18 @@ MonoBehaviour:
   shakeSize: 0.2
   state: 0
   kingCam: {fileID: 0}
+--- !u!114 &4417902653381207946
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8045306755266926823}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8633039667b7496990932f5a8c359a43, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FighterInput
 --- !u!114 &1384208282872243873
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -7213,8 +7226,8 @@ MonoBehaviour:
   m_ActionEvents:
   - m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 5242181179565448760}
-        m_TargetAssemblyTypeName: SwordController, Assembly-CSharp
+      - m_Target: {fileID: 4417902653381207946}
+        m_TargetAssemblyTypeName: FighterInput, Assembly-CSharp
         m_MethodName: OnMoveBody
         m_Mode: 0
         m_Arguments:
@@ -7229,8 +7242,8 @@ MonoBehaviour:
     m_ActionName: Player/MoveBody
   - m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 5242181179565448760}
-        m_TargetAssemblyTypeName: SwordController, Assembly-CSharp
+      - m_Target: {fileID: 4417902653381207946}
+        m_TargetAssemblyTypeName: FighterInput, Assembly-CSharp
         m_MethodName: OnMoveWeapon
         m_Mode: 0
         m_Arguments:
@@ -7245,8 +7258,8 @@ MonoBehaviour:
     m_ActionName: Player/MoveWeapon
   - m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 5242181179565448760}
-        m_TargetAssemblyTypeName: SwordController, Assembly-CSharp
+      - m_Target: {fileID: 4417902653381207946}
+        m_TargetAssemblyTypeName: FighterInput, Assembly-CSharp
         m_MethodName: OnDefensive
         m_Mode: 0
         m_Arguments:
@@ -7261,8 +7274,8 @@ MonoBehaviour:
     m_ActionName: Player/Defensive
   - m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 5242181179565448760}
-        m_TargetAssemblyTypeName: SwordController, Assembly-CSharp
+      - m_Target: {fileID: 4417902653381207946}
+        m_TargetAssemblyTypeName: FighterInput, Assembly-CSharp
         m_MethodName: OnOffensive
         m_Mode: 0
         m_Arguments:
@@ -7277,8 +7290,8 @@ MonoBehaviour:
     m_ActionName: Player/Offensive
   - m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 5242181179565448760}
-        m_TargetAssemblyTypeName: SwordController, Assembly-CSharp
+      - m_Target: {fileID: 4417902653381207946}
+        m_TargetAssemblyTypeName: FighterInput, Assembly-CSharp
         m_MethodName: OnBottomLeft
         m_Mode: 0
         m_Arguments:
