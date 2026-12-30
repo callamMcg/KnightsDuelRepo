@@ -20,15 +20,15 @@ public class StanceController
     {
         Current = stance;
 
-        rightArm.ChangeMovement(stance.GetRShoulderMovement(), stance.GetRElbowMovement(), stance.GetRWristMovement());
-        leftArm.ChangeMovement(stance.GetLShoulderMovement(), stance.GetLElbowMovement(), stance.GetLWristMovement());
+        rightArm.ChangeArea(stance.GetSwordPositions());
+        leftArm.ChangeArea(stance.GetShieldPositions());
         sword.coefficiency = stance.GetForce();
         sword.SetDamage(stance.GetDamage());
     }
 
-    public void Rotate(Vector2 right, Vector2 left)
+    public void MoveArms(Vector2 right, Vector2 left)
     {
-        rightArm.Rotate(right);
-        leftArm.Rotate(left);
+        rightArm.Move(right, Time.deltaTime);
+        leftArm.Move(left, Time.deltaTime);
     }
 }

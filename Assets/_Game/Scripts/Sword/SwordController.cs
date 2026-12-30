@@ -25,13 +25,15 @@ public class SwordController : MonoBehaviour
     [SerializeField] Armour lShoulderPlate;
     [SerializeField] Armour lBracer;
 
-    //Moving Limbs
-    [SerializeField] MovingLimb rShoulder;
-    [SerializeField] MovingLimb rElbow;
-    [SerializeField] MovingLimb rWrist;
-    [SerializeField] MovingLimb lShoulder;
-    [SerializeField] MovingLimb lElbow;
-    [SerializeField] MovingLimb lWrist;
+    //Joints of the arms
+    [SerializeField] Transform rShoulder;
+    [SerializeField] Transform rElbow;
+    [SerializeField] Transform rWrist;
+    [SerializeField] Transform lShoulder;
+    [SerializeField] Transform lElbow;
+    [SerializeField] Transform lWrist;
+    [SerializeField] ArmLimits rArmLimits;
+    [SerializeField] ArmLimits lArmLimits;
 
     //Sword
     [SerializeField] Sword sword;
@@ -139,8 +141,8 @@ public class SwordController : MonoBehaviour
         movement = new FighterMovement(transform, stats, gameMode);
         view = new FighterCamera(eyes.transform);
         stance = new StanceController(
-            new FighterArm(transform, rShoulder, rElbow, rWrist),
-            new FighterArm(transform, lShoulder, lElbow, lWrist),
+            new FighterArm(transform, rShoulder, rElbow, rWrist, rArmLimits),
+            new FighterArm(transform, lShoulder, lElbow, lWrist, lArmLimits),
             sword);
 
         readyTimer = readyTimerMax;
@@ -158,7 +160,7 @@ public class SwordController : MonoBehaviour
         }
 
         movement.LookTowards(focus.transform.position);
-        RotateArms();
+        MoveArms();
 
         if (state == States.won)
             return;
@@ -210,31 +212,31 @@ public class SwordController : MonoBehaviour
         StateChanged?.Invoke(state);
     }
 
-    //Manage how the arms are rotated depending on the state
-    void RotateArms()
+    //Manage how the arms are moved depending on the state
+    void MoveArms()
     {
         switch (state)
         {
             case States.ready:
                 PrepareToFight();
-                stance.Rotate(weaponInput, weaponInput);
+                stance.MoveArms(weaponInput, weaponInput);
                 gameMode.StartRecording();
                 break;
 
             case States.fighting:
                 sword.SetForceDirection(weaponInput.x < 0 ? Vector3.left : Vector3.right);
-                stance.Rotate(weaponInput * stance.Current.GetSpeed(), weaponInput * stance.Current.GetSpeed());
+                stance.MoveArms(weaponInput * stance.Current.GetSpeed(), weaponInput * stance.Current.GetSpeed());
                 break;
 
             case States.rebounding:
                 reboundTimer -= Time.deltaTime;
                 if (reboundTimer < 0)
                     SetState(States.fighting);
-                stance.Rotate(rRebound ? reboundInput : weaponInput, lRebound ? reboundInput : weaponInput);
+                stance.MoveArms(rRebound ? reboundInput : weaponInput, lRebound ? reboundInput : weaponInput);
                 break;
 
             case States.won:
-                stance.Rotate(Vector2.zero, Vector2.zero);
+                stance.MoveArms(Vector2.zero, Vector2.zero);
                 kingCam.ManagePlayback(weaponInput.x);
                 break;
         }
@@ -297,7 +299,7 @@ public class SwordController : MonoBehaviour
         LimbSevered?.Invoke();
     }
 
-    //Stop limb rotation and rebound off of something
+    //Stop following the weapon input and rebound off of something
     public void Rebound(Vector3 normal, float coefficiency, float time, bool right, bool left)
     {
         SetState(States.rebounding);

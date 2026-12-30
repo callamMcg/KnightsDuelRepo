@@ -1762,8 +1762,6 @@ Transform:
   m_LocalScale: {x: 0.4, y: 0.45000002, z: 0.4}
   m_ConstrainProportionsScale: 1
   m_Children:
-  - {fileID: 8609994749551512672}
-  - {fileID: 7999803539600789891}
   - {fileID: 5255269082751576474}
   - {fileID: 5602669249344693529}
   m_Father: {fileID: 3967030594670061977}
@@ -4499,15 +4497,15 @@ Transform:
   m_GameObject: {fileID: 5187527978695378109}
   serializedVersion: 2
   m_LocalRotation: {x: 0.30070576, y: 0, z: 0, w: 0.953717}
-  m_LocalPosition: {x: 1.4, y: 1.3, z: 0.3499998}
-  m_LocalScale: {x: 2.4999998, y: 2.2222223, z: 2.4999998}
+  m_LocalPosition: {x: 0.56, y: 1.585, z: 0.16}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 5138486193748911372}
   - {fileID: 5219174511260310368}
   - {fileID: 3587636245029655141}
   - {fileID: 8370753783728402761}
-  m_Father: {fileID: 6144540746037087237}
+  m_Father: {fileID: 3967030594670061977}
   m_LocalEulerAnglesHint: {x: 35, y: 0, z: 0}
 --- !u!114 &5603297848983580829
 MonoBehaviour:
@@ -5738,15 +5736,15 @@ Transform:
   m_GameObject: {fileID: 6612441632777479566}
   serializedVersion: 2
   m_LocalRotation: {x: -0.08715578, y: 0, z: 0, w: 0.9961947}
-  m_LocalPosition: {x: -1.3, y: 1.3, z: 0.3499999}
-  m_LocalScale: {x: 2.4999998, y: 2.2222223, z: 2.4999998}
+  m_LocalPosition: {x: -0.52, y: 1.585, z: 0.16}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 4419904225603722285}
   - {fileID: 2169969710307704398}
   - {fileID: 3018167556021329398}
   - {fileID: 4299018871049267301}
-  m_Father: {fileID: 6144540746037087237}
+  m_Father: {fileID: 3967030594670061977}
   m_LocalEulerAnglesHint: {x: -10, y: 0, z: 0}
 --- !u!114 &4686949153241904662
 MonoBehaviour:
@@ -7106,6 +7104,8 @@ Transform:
   m_Children:
   - {fileID: 5483658400043806332}
   - {fileID: 6144540746037087237}
+  - {fileID: 8609994749551512672}
+  - {fileID: 7999803539600789891}
   - {fileID: 1886221179639995502}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: -90, z: 0}
@@ -7127,12 +7127,24 @@ MonoBehaviour:
   rBracer: {fileID: 826682274908883309}
   lShoulderPlate: {fileID: 7162101776904572793}
   lBracer: {fileID: 5009235115328998448}
-  rShoulder: {fileID: 5603297848983580829}
-  rElbow: {fileID: 762146141442198120}
-  rWrist: {fileID: 5599869823402049796}
-  lShoulder: {fileID: 4686949153241904662}
-  lElbow: {fileID: 2910318735635862661}
-  lWrist: {fileID: 7203915106207094569}
+  rShoulder: {fileID: 8609994749551512672}
+  rElbow: {fileID: 5138486193748911372}
+  rWrist: {fileID: 4825304976956266849}
+  lShoulder: {fileID: 7999803539600789891}
+  lElbow: {fileID: 4419904225603722285}
+  lWrist: {fileID: 8650182617835182518}
+  rArmLimits:
+    shoulderCentre: {x: 0.1, y: -0.1, z: 1}
+    shoulderMax: 95
+    elbowMin: 5
+    elbowMax: 125
+    wristMax: 100
+  lArmLimits:
+    shoulderCentre: {x: -0.1, y: -0.1, z: 1}
+    shoulderMax: 95
+    elbowMin: 5
+    elbowMax: 125
+    wristMax: 100
   sword: {fileID: 1296813690632303187}
   readyTimerMax: 0.4
   maxDistance: 2.5
