@@ -199,6 +199,7 @@ public class SwordController : MonoBehaviour
                     focus = enemy.gameObject;
                 if (stance.Current == Definition.GetReadyStance())
                     stance.Set(Definition.GetBasicStance());
+                stance.SetWaiting();
                 break;
             case States.rebounding:
                 break;
@@ -331,11 +332,12 @@ public class SwordController : MonoBehaviour
         SpendStamina(stats.GetStepCost());
     }
 
-    //Only possible while fighting and not tired
+    //Only possible while fighting and not tired. During a rebound, the change waits until the rebound is over
     public void ChangeStance(SwordStance newStance)
     {
-        if (stance.Current == Definition.GetTiredStance() || state != States.fighting) return;
-        stance.Set(newStance);
+        if (stance.Current == Definition.GetTiredStance()) return;
+        if (state == States.fighting) stance.Set(newStance);
+        else if (state == States.rebounding) stance.SetLater(newStance);
     }
 
     //Only possible once the fight is over
