@@ -8,6 +8,9 @@ public class MovingLimb : MonoBehaviour
     //Change the Movement Stats
     public void ChangeMovement(MovingLimbObj newMovement) { movementObj = newMovement; }
 
+    //The frame rate that the angular speed and smoothness values are tuned for
+    const float tunedFrameRate = 60f;
+
     //Rotation Value
     Vector3 targetEulerRot;
 
@@ -18,7 +21,7 @@ public class MovingLimb : MonoBehaviour
     }
 
     /* ROTATE   
-     * 1 - Calculate the movement of the limb
+     * 1 - Calculate the movement of the limb, scaled so it is the same at any frame rate
      * 2 - Modify the target rotation value
      * 3 - Limit the target rotation value
      * 4 - Convert rotation value to Quaternion
@@ -27,7 +30,8 @@ public class MovingLimb : MonoBehaviour
     public void Rotate(Vector2 input, Vector3 forwardEuler)
     {
         //1
-        Vector2 movement = new Vector2(input.x * movementObj.GetAngularV().x, input.y * movementObj.GetAngularV().y);
+        float frames = Time.deltaTime * tunedFrameRate;
+        Vector2 movement = new Vector2(input.x * movementObj.GetAngularV().x, input.y * movementObj.GetAngularV().y) * frames;
         //2
         targetEulerRot.x += movement.y;
         targetEulerRot.y += movement.x;
@@ -41,6 +45,7 @@ public class MovingLimb : MonoBehaviour
         Quaternion targetRot = Quaternion.Euler(targetEulerRot);
         Quaternion curRot = transform.rotation;
         //5
-        transform.rotation = Quaternion.Slerp(curRot, targetRot, movementObj.GetSmoothness());
+        float smoothing = 1 - Mathf.Pow(1 - Mathf.Clamp01(movementObj.GetSmoothness()), frames);
+        transform.rotation = Quaternion.Slerp(curRot, targetRot, smoothing);
     }
 }
