@@ -10,6 +10,9 @@ public class SwordStance : ScriptableObject
     [SerializeField] MovingLimbObj rShoulder;
     [SerializeField] MovingLimbObj rElbow;
     [SerializeField] MovingLimbObj rWrist;
+    //Where the hands can go, for arms that are moved by an ArmSolver
+    [SerializeField] HandPositions swordPositions;
+    [SerializeField] HandPositions shieldPositions;
     [SerializeField] float force;
     [SerializeField] float damage;
     [SerializeField] float speed;
@@ -26,6 +29,8 @@ public class SwordStance : ScriptableObject
     public MovingLimbObj GetRShoulderMovement() { return rShoulder; }
     public MovingLimbObj GetRElbowMovement() { return rElbow; }
     public MovingLimbObj GetRWristMovement() { return rWrist; }
+    public HandPositions GetSwordPositions() { return swordPositions; }
+    public HandPositions GetShieldPositions() { return shieldPositions; }
     public float GetForce() { return force; }
     public float GetDamage() { return damage; }
     public float GetSpeed() { return speed; }
