@@ -45,6 +45,9 @@ public class BodyPart : Hit2
                 rb.AddForce(sword.GetForceDirection() * sword.GetDamage());
             }
             joint.transform.parent = null;
+            //Everything on the severed limb stops counting as part of the body
+            foreach (BodyPart part in joint.GetComponentsInChildren<BodyPart>())
+                part.severed = true;
             StartCoroutine(Die());
             if (!head)
                 controller.SeverLimb();

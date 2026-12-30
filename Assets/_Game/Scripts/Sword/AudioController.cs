@@ -60,7 +60,7 @@ public class AudioController : MonoBehaviour
 
     void Pain()
     {
-        if (screaming) return;
+        if (screaming || controller.Beheaded) return;
         int ran = Random.Range(0, pain.Length);
         mouth.clip = pain[ran];
         mouth.volume = 0.8f;
