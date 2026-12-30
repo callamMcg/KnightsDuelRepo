@@ -34,7 +34,7 @@ public class SwordController : MonoBehaviour
     [SerializeField] MovingLimb lWrist;
 
     //Sword
-    [SerializeField] Sword2 sword;
+    [SerializeField] Sword sword;
     [SerializeField] float readyTimerMax;
 
     //Body

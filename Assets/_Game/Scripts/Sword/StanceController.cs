@@ -5,11 +5,11 @@ public class StanceController
 {
     private readonly FighterArm rightArm;
     private readonly FighterArm leftArm;
-    private readonly Sword2 sword;
+    private readonly Sword sword;
 
     public SwordStance Current { get; private set; }
 
-    public StanceController(FighterArm rightArm, FighterArm leftArm, Sword2 sword)
+    public StanceController(FighterArm rightArm, FighterArm leftArm, Sword sword)
     {
         this.rightArm = rightArm;
         this.leftArm = leftArm;

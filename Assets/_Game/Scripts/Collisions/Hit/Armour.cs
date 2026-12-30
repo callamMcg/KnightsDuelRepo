@@ -1,7 +1,7 @@
 using UnityEngine;
 using System.Collections;
 
-public class Armour : Hit2
+public class Armour : HitBox
 {
     [SerializeField] BodyPart body;
     [SerializeField] int UIIndex;
@@ -20,7 +20,7 @@ public class Armour : Hit2
         rb = GetComponent<Rigidbody>();
     }
 
-    public override void HandleHit(Sword2 sword)
+    public override void HandleHit(Sword sword)
     {
         float dmg = sword.GetDamage() / stats.strength;
         armour -= sword.GetDamage() / stats.strength;

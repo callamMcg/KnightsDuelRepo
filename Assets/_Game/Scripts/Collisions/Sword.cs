@@ -1,7 +1,7 @@
 using UnityEngine;
 using UnityEngine.VFX;
 
-public class Sword2 : CollisionManager
+public class Sword : CollisionManager
 {
     [SerializeField] VisualEffect sparks;
     [SerializeField] VisualEffect blood;

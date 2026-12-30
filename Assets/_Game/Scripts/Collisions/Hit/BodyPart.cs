@@ -2,7 +2,7 @@ using UnityEngine;
 using System.Collections;
 using UnityEngine.VFX;
 
-public class BodyPart : Hit2
+public class BodyPart : HitBox
 {
     [SerializeField] float maxHealth;
     [SerializeField] VisualEffect blood;
@@ -26,7 +26,7 @@ public class BodyPart : Hit2
     }
     public bool IsExposed() { return exposed; }
 
-    public override void HandleHit(Sword2 sword)
+    public override void HandleHit(Sword sword)
     {
         if(!exposed || severed) return;
         

@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public abstract class Hit2 : CollisionManager
+public abstract class HitBox : CollisionManager
 {
     public SwordController controller;
 
@@ -11,7 +11,7 @@ public abstract class Hit2 : CollisionManager
         {
             if (otherManager.collisionType == collisionTypes.sword)
             {
-                Sword2 sword =  hit.gameObject.GetComponent<Sword2>();
+                Sword sword =  hit.gameObject.GetComponent<Sword>();
                 controller.StartShake();
                 HandleHit(sword);
             }
@@ -27,6 +27,6 @@ public abstract class Hit2 : CollisionManager
     {
     }
 
-    public abstract void HandleHit(Sword2 sword);
+    public abstract void HandleHit(Sword sword);
 
 }
